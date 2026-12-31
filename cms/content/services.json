@@ -1,0 +1,211 @@
+[
+  {
+    "slug": "ai-adoption-value-consulting",
+    "title": "AI Adoption & Value Consulting",
+    "track": "TRACK 01",
+    "order": 1,
+    "icon": "insights",
+    "status": "published",
+    "tag": "ai-adoption-value-consulting",
+    "tagline": "Assessments, measurement frameworks and adoption playbooks that turn AI pilots into production value.",
+    "summary": "Assessments, measurement frameworks, and adoption playbooks that turn speculative AI pilots into production value and verifiable business output.",
+    "highlights": [
+      "AI Readiness & Capability Diagnostic",
+      "Value Telemetry & Attribution Modeling",
+      "Role-Sequenced Prompting & Tooling Workflows"
+    ],
+    "overview": "Most organizations can tell you how many people are using AI. Few can tell you whether it is working.\n\nThis track moves engineering teams from **naive tool subscriptions** to **measurable business capability**. We benchmark where your teams actually stand against the ~6% of organisations that are AI high performers ([McKinsey, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)) — not the ~90% of technology professionals who simply use AI at work ([DORA, 2025](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)) — then build the measurement and playbooks to close the gap.\n\n## What makes it different\n\n- **Practitioner-led.** Senior engineers work inside your repositories and pipelines; we don't advise from a deck.\n- **Measured, not guessed.** Every engagement starts by defining what success looks like, in numbers.\n- **Built to last.** The scorecard we leave behind keeps progress visible every quarter instead of re-argued at the executive table.",
+    "image": "assets/img/process-4-step.png",
+    "image_alt": "Four-step AI adoption and value consulting flow",
+    "card_image": "assets/img/consulting-team-meeting-pixabay.jpg",
+    "card_image_alt": "Consultants reviewing a project plan together",
+    "phases": [
+      {
+        "kicker": "Step 1",
+        "title": "AI Maturity Assessment",
+        "text": "Evaluate where your engineering teams actually stand today, benchmarked against the ~6% of organisations that are AI high performers (McKinsey, 2026), not the ~90% of professionals who simply use AI (DORA, 2025)."
+      },
+      {
+        "kicker": "Step 2",
+        "title": "Value Measurement Framework",
+        "text": "Define the specific metrics that separate 'usage' from 'value' for your context, with telemetry that monitors quality, velocity and architectural impact."
+      },
+      {
+        "kicker": "Step 3",
+        "title": "Adoption Playbook",
+        "text": "A structured roadmap from pilot to production, sequenced by team and use case, with role-appropriate guardrails, templates and patterns."
+      },
+      {
+        "kicker": "Step 4",
+        "title": "Ongoing Scorecard",
+        "text": "The AI Maturity Scorecard tracks progress continuously, so results are reviewed on a cadence rather than debated each quarter."
+      }
+    ],
+    "deliverables": [
+      {
+        "title": "Readiness Audit Report",
+        "text": "Empirical gap analysis of infrastructure and team practices."
+      },
+      {
+        "title": "Custom Telemetry Instrumentation",
+        "text": "Automated pipelines tracking actual AI assistance utilization."
+      },
+      {
+        "title": "Role-Based Playbooks",
+        "text": "Tailored guidelines for Junior, Senior, and Staff engineers."
+      },
+      {
+        "title": "Quarterly Executive Cadence",
+        "text": "Board-level transparency on ROI and engineering efficiency."
+      }
+    ],
+    "outcomes": [
+      {
+        "value": "~90%",
+        "label": "Use AI at work",
+        "note": "DORA, 2025"
+      },
+      {
+        "value": "~6%",
+        "label": "Are AI high performers",
+        "note": "McKinsey, 2026"
+      },
+      {
+        "value": "4 steps",
+        "label": "From assessment to scorecard",
+        "note": "Repeatable framework"
+      }
+    ],
+    "ideal_for": [
+      "CTOs and VPs of Engineering who have rolled out AI tools but cannot show delivery impact",
+      "Organizations with several stalled AI pilots and no shared definition of success",
+      "Regulated teams that need evidence, not anecdotes, before scaling adoption"
+    ],
+    "engagement": [
+      "Typically 8–12 weeks for assessment, framework and first playbooks",
+      "Senior partner involvement throughout; embedded engineers where needed",
+      "Quarterly scorecard reviews after the initial engagement"
+    ],
+    "faqs": [
+      {
+        "q": "How is this different from a vendor usage dashboard?",
+        "a": "Vendor dashboards measure the tool: seats, suggestions, tokens. We measure the delivery system around the tool — cycle time, review latency, change failure rate — and attribute changes to adoption."
+      },
+      {
+        "q": "Do you need access to our repositories?",
+        "a": "For instrumentation, yes — read access to source-control and CI/CD metadata. We work under NDA and can operate inside your security boundary."
+      },
+      {
+        "q": "Can we start with one team?",
+        "a": "Yes. Many engagements begin with two or three pilot squads, then scale once the baseline and scorecard prove out."
+      }
+    ]
+  },
+  {
+    "slug": "engineering-excellence-consulting",
+    "title": "Engineering Excellence Consulting",
+    "track": "TRACK 02",
+    "order": 2,
+    "icon": "speed",
+    "status": "published",
+    "tag": "engineering-excellence-consulting",
+    "tagline": "Benchmark delivery performance and make sure your AI tooling actually multiplies output without degrading reliability.",
+    "summary": "Benchmark delivery performance and make sure your AI tooling actually multiplies throughput, eliminates pipeline friction, and improves time to restore.",
+    "highlights": [
+      "Empirical DORA Metrics Benchmarking",
+      "SDLC Latency & CI/CD Bottleneck Elimination",
+      "10x Engineer Operational Tooling Enablement"
+    ],
+    "overview": "AI tooling only matters if it makes delivery faster **and** keeps it safe. This track measures both.\n\nWe benchmark your four DORA metrics before and after AI rollout — not through survey impressions — then locate the exact handoffs, CI queues and review logjams that still slow you down, and fix them alongside your teams.\n\n## The four pillars of engineering modernization\n\n1. **DORA metrics benchmarking** — deployment frequency, lead time, change failure rate and time to restore.\n2. **Delivery bottleneck diagnosis** — where AI is, and is not, removing friction in the SDLC.\n3. **10x engineer enablement** — practices and architecture changes that turn \"AI-assisted\" into measurably faster delivery, cross-linked to our training tracks.\n4. **Leadership reporting** — scorecard-grade dashboards you can take to the board with confidence.",
+    "image": "assets/img/benchmark-before-after.png",
+    "image_alt": "Enterprise engineering metrics benchmark: before and after",
+    "card_image": "assets/img/delivery-analytics-pixabay.jpg",
+    "card_image_alt": "Analyst reviewing engineering delivery charts",
+    "phases": [
+      {
+        "kicker": "Pillar 1",
+        "title": "DORA Metrics Benchmarking",
+        "text": "Deployment frequency, lead time for changes, change failure rate and time to restore — measured before and after AI tooling rollout."
+      },
+      {
+        "kicker": "Pillar 2",
+        "title": "Delivery Bottleneck Diagnosis",
+        "text": "Uncover precisely where AI tooling is (and isn't) removing friction: hidden handoffs, CI queuing delays and QA review logjams."
+      },
+      {
+        "kicker": "Pillar 3",
+        "title": "10x Engineer Enablement",
+        "text": "The practices and architectural changes that turn 'AI-assisted' into measurably faster delivery, cross-linked to our hands-on training tracks."
+      },
+      {
+        "kicker": "Pillar 4",
+        "title": "Leadership Reporting",
+        "text": "A definitive, scorecard-grade dashboard that VPs and CTOs can take straight to the board with quantitative confidence."
+      }
+    ],
+    "deliverables": [
+      {
+        "title": "DORA baseline & benchmark",
+        "text": "Before/after measurements from source systems, not surveys."
+      },
+      {
+        "title": "Bottleneck map",
+        "text": "Ranked list of delivery constraints with estimated impact and fix effort."
+      },
+      {
+        "title": "Pipeline optimisation backlog",
+        "text": "Concrete CI/CD and review-process changes, implemented with your teams."
+      },
+      {
+        "title": "Executive scorecard",
+        "text": "Board-ready view of throughput, stability and AI attribution."
+      }
+    ],
+    "outcomes": [
+      {
+        "value": "+608%",
+        "label": "Deployment frequency",
+        "note": "Illustrative composite, not a client result"
+      },
+      {
+        "value": "-85%",
+        "label": "Lead time for changes",
+        "note": "Illustrative: 14 days to 2.1 days"
+      },
+      {
+        "value": "-82%",
+        "label": "Change failure rate",
+        "note": "Illustrative composite"
+      },
+      {
+        "value": "-87%",
+        "label": "Time to restore",
+        "note": "Illustrative: 4.5 hours to 35 minutes"
+      }
+    ],
+    "ideal_for": [
+      "Engineering leaders who need proof that AI tooling is improving throughput and stability",
+      "Teams with slow reviews, flaky pipelines or long lead times",
+      "Organizations preparing an engineering-efficiency story for the board"
+    ],
+    "engagement": [
+      "Typically 10–16 weeks: discovery, instrumentation, playbook rollout, tracking",
+      "Pair-programming with pilot squads; direct pipeline and review-gate changes",
+      "Can run jointly with AI Adoption & Value Consulting for a single continuous cycle"
+    ],
+    "faqs": [
+      {
+        "q": "Which metrics do you use?",
+        "a": "The four DORA metrics as the backbone, plus flow and quality indicators such as PR cycle time, review latency and escaped defects."
+      },
+      {
+        "q": "Will you change our pipelines yourselves?",
+        "a": "We work with your platform team — pairing on the changes, documenting decisions, and leaving your team able to run them."
+      },
+      {
+        "q": "How do you avoid gaming the metrics?",
+        "a": "We agree definitions up front, read metrics as a set (throughput and stability together) and track distributions, not just averages."
+      }
+    ]
+  }
+]

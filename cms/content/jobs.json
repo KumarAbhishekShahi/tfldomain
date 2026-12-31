@@ -1,0 +1,764 @@
+[
+    {
+        "title": "Forward-Deployed AI Engineer",
+        "summary": "Embed directly inside Tier-1 enterprise development teams to refactor CI/CD pipelines, integrate model gateways, and implement local dev agent harnesses.",
+        "about": "As a Forward-Deployed AI Engineer you work side by side with client engineering teams, turning AI tooling into measurable delivery improvements. You are hands-on in their repositories, pipelines and platforms — part engineer, part coach, part investigator.",
+        "resp": [
+            "Embed with client squads and pair with tech leads to introduce AI-assisted workflows into daily engineering practice.",
+            "Design and implement model gateways, evaluation harnesses and local developer agent tooling.",
+            "Refactor CI/CD pipelines so AI-generated changes are validated by automated tests, linting and security checks.",
+            "Instrument delivery metrics (cycle time, PR turnaround, change failure rate) and report progress to engineering leadership.",
+            "Run hands-on workshops and code reviews that transfer skills to client engineers.",
+            "Feed field learnings back into our playbooks, frameworks and training programs."
+        ],
+        "req": [
+            "4–8 years of professional software engineering experience, including production systems.",
+            "Strong Python; comfort reading and writing at least one systems language (Rust, Go or similar).",
+            "Practical experience with LLM APIs or self-hosted inference (for example vLLM) and agent frameworks such as LangGraph.",
+            "Solid understanding of CI/CD, testing strategy and code review practices.",
+            "Clear written and verbal communication with senior technical stakeholders.",
+            "Willingness to travel occasionally for client engagements."
+        ],
+        "nice": [
+            "Experience with regulated environments (banking, insurance, healthcare).",
+            "Familiarity with DORA metrics and engineering analytics.",
+            "Open-source contributions or technical writing."
+        ],
+        "offer": [],
+        "who": [],
+        "why": [],
+        "process": [],
+        "status": "draft",
+        "slug": "forward-deployed-ai-engineer",
+        "dept": "Engineering",
+        "type": "Full-time",
+        "loc": "Pune (HQ) / San Francisco / Hybrid",
+        "locs": [
+            "Pune",
+            "San Francisco",
+            "Hybrid"
+        ],
+        "exp": "4–8 years",
+        "stack": [
+            "Python",
+            "Rust",
+            "vLLM",
+            "LangGraph"
+        ],
+        "posted": "2026-09-15",
+        "icon": "terminal",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "DORA Metrics Lead Consultant",
+        "summary": "Architect real-time developer productivity observability suites. Correlate engineering throughput, change failure rates, and AI tool adoption for CTO governance.",
+        "about": "You will own the measurement backbone of our consulting engagements: the data pipelines, definitions and dashboards that show whether AI adoption is actually improving delivery. You will present directly to CTOs and VPs of Engineering.",
+        "resp": [
+            "Design metric definitions for the four DORA measures and complementary flow and quality indicators.",
+            "Build ingestion pipelines from Git, CI/CD, issue trackers and incident tools into an analytics store.",
+            "Create executive scorecards and team-level dashboards in Grafana or similar tools.",
+            "Correlate AI tool adoption data with delivery and quality outcomes, and document the findings.",
+            "Lead measurement workshops with client engineering managers and set up baselines before adoption begins.",
+            "Maintain our internal AI Engineering Maturity Index and benchmarking dataset."
+        ],
+        "req": [
+            "6+ years in engineering analytics, data engineering, platform engineering or a similar field.",
+            "Strong SQL and experience with a columnar analytics database (ClickHouse, BigQuery or similar).",
+            "Hands-on experience with GitHub / GitLab APIs and CI/CD data.",
+            "Deep understanding of DORA metrics, including their limitations and gaming risks.",
+            "Ability to explain statistical findings simply to non-technical executives.",
+            "Fluency in English; German is a plus."
+        ],
+        "nice": [
+            "Consulting or client-facing analytics experience.",
+            "Experience with causal inference or experiment design.",
+            "Prior work on developer experience programs."
+        ],
+        "offer": [],
+        "who": [],
+        "why": [],
+        "process": [],
+        "status": "draft",
+        "slug": "dora-metrics-lead-consultant",
+        "dept": "Advisory & Metrics",
+        "type": "Full-time",
+        "loc": "Frankfurt / Remote (EU)",
+        "locs": [
+            "Frankfurt",
+            "Remote (EU)"
+        ],
+        "exp": "6+ years",
+        "stack": [
+            "GitHub API",
+            "ClickHouse",
+            "Grafana",
+            "SQL"
+        ],
+        "posted": "2026-09-10",
+        "icon": "query_stats",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "AI Systems Architect",
+        "summary": "Design scalable, privacy-preserving LLM evaluation harnesses, offline agent testing protocols, and sovereign self-hosted infrastructure models.",
+        "about": "You will define reference architectures for AI production services in security-sensitive organizations — including self-hosted inference, evaluation pipelines and guardrails — and guide client teams through building them.",
+        "resp": [
+            "Produce reference architectures for RAG, agentic workflows and model gateways under strict compliance regimes.",
+            "Design evaluation harnesses and offline agent testing protocols that run in CI.",
+            "Architect self-hosted and air-gapped inference platforms on Kubernetes and public cloud.",
+            "Review client designs for privacy, reliability, cost and operability, and document trade-offs.",
+            "Partner with delivery teams to turn architecture into working, observable systems.",
+            "Mentor engineers and contribute to our published field guides."
+        ],
+        "req": [
+            "8+ years building distributed systems, with recent experience in ML or LLM platforms.",
+            "Hands-on with Kubernetes, containerization and at least one major cloud (AWS preferred).",
+            "Experience with PyTorch, Ray or comparable training / serving frameworks.",
+            "Understanding of security, privacy and compliance controls (SOC 2, GDPR).",
+            "Track record of clear architecture documentation and decision records."
+        ],
+        "nice": [
+            "Experience with GPU scheduling and inference optimization.",
+            "Background in financial services or aerospace.",
+            "Conference talks or published architecture write-ups."
+        ],
+        "offer": [],
+        "who": [],
+        "why": [],
+        "process": [],
+        "status": "draft",
+        "slug": "ai-systems-architect",
+        "dept": "Architecture",
+        "type": "Full-time",
+        "loc": "Auckland / Remote (APAC)",
+        "locs": [
+            "Auckland",
+            "Remote (APAC)"
+        ],
+        "exp": "8+ years",
+        "stack": [
+            "Kubernetes",
+            "PyTorch",
+            "Ray",
+            "AWS"
+        ],
+        "posted": "2026-09-02",
+        "icon": "schema",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "Technical Trainer — AI Engineering",
+        "summary": "Deliver hands-on cohorts for the FDE Launchpad and AI Specialist tracks, and help design labs, assessments and capstone projects.",
+        "about": "You will teach working engineers how to build and verify software with AI, using labs based on real client problems. You will also help evolve the curriculum from what you see in the classroom.",
+        "resp": [
+            "Deliver live and virtual cohorts for our engineering training tracks.",
+            "Develop labs, exercises and capstone projects grounded in real codebases and pipelines.",
+            "Assess learner progress with practical evaluations, not multiple-choice tests.",
+            "Coach participants after the program and help teams apply learning on the job.",
+            "Collect outcome data and improve content each cohort."
+        ],
+        "req": [
+            "5+ years as a software engineer, with recent hands-on AI-assisted development experience.",
+            "Prior teaching, mentoring or workshop facilitation experience.",
+            "Strong fundamentals in testing, version control and containerization.",
+            "Excellent presentation and communication skills."
+        ],
+        "nice": [
+            "Experience building course content or technical curricula.",
+            "Public speaking or community teaching.",
+            "Knowledge of enterprise engineering practices."
+        ],
+        "offer": [],
+        "who": [],
+        "why": [],
+        "process": [],
+        "status": "draft",
+        "slug": "technical-trainer-ai-engineering",
+        "dept": "Training",
+        "type": "Full-time",
+        "loc": "Pune / Remote (India)",
+        "locs": [
+            "Pune",
+            "Remote (India)"
+        ],
+        "exp": "5+ years",
+        "stack": [
+            "Python",
+            "Git",
+            "Docker",
+            "LLM APIs"
+        ],
+        "posted": "2026-08-28",
+        "icon": "school",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "Engagement Manager — AI Adoption",
+        "summary": "Lead client engagements end to end — from discovery and baseline through adoption playbooks and executive reporting.",
+        "about": "You are accountable for client outcomes. You will scope engagements, coordinate our consultants and trainers, and make sure every program is tied to measurable results the client's leadership cares about.",
+        "resp": [
+            "Run discovery with client CTOs and VPs and translate goals into a measurable engagement plan.",
+            "Coordinate consultants, trainers and analysts across time zones.",
+            "Own delivery timelines, risks, budgets and client communication.",
+            "Present progress and results to executive sponsors using our scorecards.",
+            "Identify follow-on opportunities grounded in demonstrated value."
+        ],
+        "req": [
+            "7+ years in technology consulting, program management or engineering management.",
+            "Comfort discussing software delivery practices with senior engineers.",
+            "Proven record of managing multi-stakeholder enterprise engagements.",
+            "Strong commercial judgement and clear executive communication."
+        ],
+        "nice": [
+            "Engineering background.",
+            "Experience with AI or developer productivity programs.",
+            "PMP, Scrum or similar credentials."
+        ],
+        "offer": [],
+        "who": [],
+        "why": [],
+        "process": [],
+        "status": "draft",
+        "slug": "engagement-manager-ai-adoption",
+        "dept": "Delivery",
+        "type": "Full-time",
+        "loc": "San Francisco / Hybrid",
+        "locs": [
+            "San Francisco",
+            "Hybrid"
+        ],
+        "exp": "7+ years",
+        "stack": [
+            "Stakeholder mgmt",
+            "Roadmapping",
+            "Metrics",
+            "Jira"
+        ],
+        "posted": "2026-08-20",
+        "icon": "groups",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "Engineering Research Writer",
+        "summary": "Turn field data and engagements into whitepapers, benchmark reports and articles that engineering leaders trust.",
+        "about": "You will work with our consultants and analysts to publish rigorous, readable research — the articles, field guides and benchmark reports that appear in our Insights section.",
+        "resp": [
+            "Interview practitioners and translate their work into clear, accurate articles.",
+            "Work with analysts to present data honestly, including limitations.",
+            "Maintain editorial standards, style and fact-checking for all published content.",
+            "Plan an editorial calendar aligned with our services and audiences.",
+            "Repurpose research into talks, newsletters and training materials."
+        ],
+        "req": [
+            "4+ years of technical writing, ideally about software engineering or AI.",
+            "Ability to read code and understand engineering concepts in depth.",
+            "Comfort with basic data analysis and charts.",
+            "Portfolio of published work."
+        ],
+        "nice": [
+            "Engineering background.",
+            "Experience with research or whitepaper publishing.",
+            "Basic design sense for diagrams."
+        ],
+        "offer": [],
+        "who": [],
+        "why": [],
+        "process": [],
+        "status": "draft",
+        "slug": "developer-research-writer",
+        "dept": "Research & Content",
+        "type": "Full-time",
+        "loc": "Remote (Global)",
+        "locs": [
+            "Remote (Global)"
+        ],
+        "exp": "4+ years",
+        "stack": [
+            "Technical writing",
+            "Data analysis",
+            "Git",
+            "Markdown"
+        ],
+        "posted": "2026-08-12",
+        "icon": "edit_note",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "slug": "social-media-short-video-intern",
+        "title": "Social Media & Short-Video Intern",
+        "dept": "Brand & Social",
+        "type": "Internship",
+        "loc": "Remote (India)",
+        "locs": [
+            "Remote (India)"
+        ],
+        "exp": "Students & fresh graduates",
+        "posted": "2026-11-18",
+        "icon": "campaign",
+        "summary": "Grow The Final Leap across YouTube, Instagram, LinkedIn and Facebook: plan, script, shoot and publish short videos and posts that help students, engineers and experts take their next leap into AI.",
+        "stack": [
+            "YouTube Studio",
+            "Instagram Reels",
+            "LinkedIn",
+            "Facebook",
+            "CapCut",
+            "Canva",
+            "Meta Business Suite",
+            "Notion",
+            "Claude / ChatGPT"
+        ],
+        "about": "The Final Leap trains graduates, working engineers and industry experts for AI roles, and prepares leaders for Head of Engineering and Head of AI positions. Our social channels are where most people first meet the brand. As a Social Media & Short-Video Intern you will help run those channels end to end: turning complex AI and career ideas into clear, watchable, shareable content. You will work on real channels with real audiences, see what performs and why, and learn how a modern education brand builds trust one post at a time. This is an unpaid, 3-month, remote internship built around learning by doing.",
+        "resp": [
+            "Plan a weekly content calendar across YouTube (Shorts and long form), Instagram, LinkedIn and Facebook, tailored to three audiences: students, engineers moving to AI, and senior experts.",
+            "Script, record and edit short videos, reels, carousels and text posts that explain AI concepts, career paths and interview prep simply and accurately.",
+            "Repurpose one idea into many formats, for example a live-class clip into a Short, a LinkedIn post and a carousel.",
+            "Use AI tools responsibly to speed up research, scripting, captions and ideation while keeping facts checked and the brand voice human.",
+            "Publish and schedule posts, write captions and hashtags, and reply to comments and DMs in the brand's tone.",
+            "Track views, watch time, saves and clicks, then write a short weekly note on what worked and what to try next.",
+            "Spot trends and competitor formats early and pitch fresh series ideas to the founder."
+        ],
+        "req": [
+            "Currently enrolled in college or a recent graduate, from any discipline; curiosity about AI and careers matters more than your degree.",
+            "Active, hands-on use of at least two of YouTube, Instagram, LinkedIn or Facebook, and a good feel for what makes content worth watching.",
+            "Clear, engaging writing and a comfortable on-camera or voice-over presence (or a willingness to build one).",
+            "Basic video editing on CapCut, Canva or a similar tool; samples from your own channel or page are welcome.",
+            "Reliable follow-through on weekly deadlines.",
+            "Can commit 15-20 hours a week for 3 months, working remotely from India, and meet deadlines without close supervision."
+        ],
+        "nice": [
+            "An existing channel, page or content portfolio, even a small one.",
+            "Experience with YouTube Studio analytics or Meta Business Suite.",
+            "Basic understanding of AI, software or tech careers, or the ability to explain a technical topic in plain language.",
+            "Motion graphics, thumbnail design or short-form storytelling skills."
+        ],
+        "offer": [
+            "Hands-on work on live products and audiences, not a sandbox: what you build or publish is used by real learners, schools and clients",
+            "Exposure to the latest AI tools, models and workflows, used the way working teams use them",
+            "Direct mentoring and regular reviews from co-founder Kumar Abhishek Shahi, author of four books on engineering and AI",
+            "Public credit and portfolio-ready work: your output can be shown in your portfolio and credited on The Final Leap channels",
+            "Completion certificate at the end of the internship",
+            "Performance-based letter of recommendation for interns who deliver strong results",
+            "Confidentiality first: you sign a confidentiality and IP agreement before you start, and you work only with public, internal or synthetic material — never with client data or client systems",
+            "Please note: this is an unpaid, learning-focused internship. It carries no stipend or financial benefits, and it is designed so that what you learn and ship is the reward"
+        ],
+        "who": [
+            "Students and fresh graduates who want a real content and brand-building portfolio.",
+            "Creators who want to turn a hobby into a skill set that employers and clients value.",
+            "Learners curious about AI and tech careers who like explaining ideas to others.",
+            "Self-starters who prefer owning a channel's results over doing assigned chores."
+        ],
+        "why": [
+            "Own real channels: you will see the results of your work in public numbers within weeks.",
+            "Learn content strategy, video editing, analytics and AI-assisted production in one internship.",
+            "Build a body of published work you can show in any future interview or freelance pitch.",
+            "Learn about AI careers from the inside, since every video you make needs you to understand the topic first."
+        ],
+        "process": [
+            "Apply | Submit the form below with your resume and a link to any work you are proud of (channel, GitHub, portfolio, writing).",
+            "Intro chat | A 20-30 minute conversation about your goals, your availability (15-20 hours a week for 3 months) and what you want to learn.",
+            "Practical task | A 2-3 hour task: pick one AI career topic, script a 45-60 second short video, and draft a matching LinkedIn post and carousel outline. Editing a short clip is a bonus.",
+            "Decision & onboarding | A written decision within a week. Selected interns get a mentor, a clear 3-month plan and a first-week starter project."
+        ],
+        "status": "published"
+    },
+    {
+        "title": "AI Curriculum & Learning Content Intern",
+        "summary": "Help build the lessons, notes, quizzes and role-readiness material behind our AI training for graduates, working engineers, industry experts and future Heads of Engineering and AI.",
+        "about": "Training is the core of The Final Leap: tracks for graduates and college students, engineers moving into AI roles, experts adding AI depth, and executive programs that prepare leaders for the Head of Engineering and Head of AI roles. Behind every class is content that must be accurate, current and easy to learn from. As an AI Curriculum & Learning Content Intern you will research, draft and refine that content with the founder and the training team. You will learn how serious technical training is designed, and you will use the newest AI tools to make it better. This is an unpaid, 3-month, remote internship focused on learning and portfolio-grade output.",
+        "resp": [
+            "Research and draft lesson notes, explainers, worked examples and exercises on topics such as LLMs, RAG, agents, evaluation, ML fundamentals and engineering excellence.",
+            "Turn rough outlines and live-class recordings into clean study material, cheat sheets and revision notes.",
+            "Write quiz questions and short practice tasks with explanations, mapped to learning outcomes.",
+            "Fact-check content against primary sources, documentation and papers, and flag anything that has gone out of date.",
+            "Help prepare role-readiness material for aspiring Heads of Engineering and AI: scenarios, checklists and decision frameworks.",
+            "Build small notebooks or demos that make a concept click, and test them end to end before they reach learners.",
+            "Use AI assistants to speed up drafting, while keeping a human review step for accuracy and tone."
+        ],
+        "req": [
+            "Currently enrolled in or recently graduated from a computer science, engineering, data or related program, or equivalent self-taught skill.",
+            "Solid understanding of programming basics (Python preferred) and curiosity about ML and generative AI.",
+            "Excellent written English and the ability to explain a hard idea simply.",
+            "Careful attention to detail; you check claims before you publish them.",
+            "Comfort with Markdown, notebooks or similar documentation tools.",
+            "Can commit 15-20 hours a week for 3 months, working remotely from India, and meet deadlines without close supervision."
+        ],
+        "nice": [
+            "Prior experience tutoring, mentoring or writing technical blogs or notes.",
+            "Hands-on experience building a small project with LLM APIs.",
+            "Familiarity with Git and GitHub.",
+            "Interest in engineering leadership, software delivery or AI strategy."
+        ],
+        "offer": [
+            "Hands-on work on live products and audiences, not a sandbox: what you build or publish is used by real learners, schools and clients",
+            "Exposure to the latest AI tools, models and workflows, used the way working teams use them",
+            "Direct mentoring and regular reviews from co-founder Kumar Abhishek Shahi, author of four books on engineering and AI",
+            "Public credit and portfolio-ready work: your output can be shown in your portfolio and credited on The Final Leap channels",
+            "Completion certificate at the end of the internship",
+            "Performance-based letter of recommendation for interns who deliver strong results",
+            "Confidentiality first: you sign a confidentiality and IP agreement before you start, and you work only with public, internal or synthetic material — never with client data or client systems",
+            "Please note: this is an unpaid, learning-focused internship. It carries no stipend or financial benefits, and it is designed so that what you learn and ship is the reward"
+        ],
+        "who": [
+            "Students and fresh graduates who learn best by teaching and writing.",
+            "Aspiring trainers, educators and technical writers.",
+            "Engineers early in their AI journey who want to deepen their own understanding while helping others.",
+            "Anyone who enjoys turning complicated technology into clear steps."
+        ],
+        "why": [
+            "The fastest way to learn a topic well is to prepare it for others, and you will do that every week.",
+            "See how a professional training programme is designed, from learning outcomes to assessments.",
+            "Get early exposure to the latest in LLMs, agents and AI engineering practice.",
+            "Leave with published learning material and a portfolio that shows depth, not just buzzwords."
+        ],
+        "process": [
+            "Apply | Submit the form below with your resume and a link to any work you are proud of (channel, GitHub, portfolio, writing).",
+            "Intro chat | A 20-30 minute conversation about your goals, your availability (15-20 hours a week for 3 months) and what you want to learn.",
+            "Practical task | A 2-3 hour task: take one AI topic (for example, how retrieval-augmented generation works) and write a one-page explainer with a worked example and five quiz questions with answers.",
+            "Decision & onboarding | A written decision within a week. Selected interns get a mentor, a clear 3-month plan and a first-week starter project."
+        ],
+        "status": "draft",
+        "slug": "ai-curriculum-learning-content-intern",
+        "dept": "Training Content",
+        "type": "Internship",
+        "loc": "Remote (India)",
+        "locs": [
+            "Remote (India)"
+        ],
+        "exp": "Students & fresh graduates",
+        "stack": [
+            "Python",
+            "Jupyter",
+            "Markdown",
+            "Git / GitHub",
+            "LLM APIs",
+            "Excalidraw",
+            "Notion"
+        ],
+        "posted": "2026-11-18",
+        "icon": "menu_book",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "Coding & Online Test Prep Content Intern",
+        "summary": "Create the coding problems, test cases, solutions and mock tests that help students, engineers and experts prepare for online assessments and screening rounds.",
+        "about": "Online tests are now the first hurdle for graduates, engineers moving to AI roles and experts changing tracks. The Final Leap offers online test preparation for all three groups, built to mirror how industry screening platforms actually work. As a Coding & Online Test Prep Content Intern you will author and quality-check the problems that power that practice: clear statements, solid test cases, correct solutions and useful explanations. You will learn how good assessments are designed, and how to make tests fair, calibrated and hard to game. This is an unpaid, 3-month, remote internship where your problems are used by real learners.",
+        "resp": [
+            "Write original coding problems with clear statements, constraints and examples across easy, medium and hard levels.",
+            "Create thorough test suites, including edge cases and performance cases, and reference solutions in at least one language.",
+            "Write step-by-step explanations and hints that teach the underlying pattern, not just the answer.",
+            "Review and verify other authors' problems for correctness, ambiguity and difficulty calibration.",
+            "Design timed mock tests for different audiences, such as graduates, working engineers and AI-role candidates, including SQL, data and basic ML questions.",
+            "Use AI tools to brainstorm variants and generate test data, then verify everything by running it.",
+            "Track which questions learners find too easy, too hard or confusing, and improve them."
+        ],
+        "req": [
+            "Currently enrolled in or recently graduated from computer science, engineering or a related field.",
+            "Strong problem-solving skills in data structures and algorithms; comfortable solving medium-level problems independently.",
+            "Fluent in at least one language such as Python, Java, C++ or JavaScript.",
+            "Careful, methodical mind: you test your own work and care about corner cases.",
+            "Clear writing for problem statements and explanations.",
+            "Can commit 15-20 hours a week for 3 months, working remotely from India, and meet deadlines without close supervision."
+        ],
+        "nice": [
+            "Experience with competitive programming, coding contests or platforms such as LeetCode or Codeforces.",
+            "SQL and basic data or ML question-writing skills.",
+            "Familiarity with how online assessment platforms and proctoring work.",
+            "Experience mentoring juniors or peers in coding."
+        ],
+        "offer": [
+            "Hands-on work on live products and audiences, not a sandbox: what you build or publish is used by real learners, schools and clients",
+            "Exposure to the latest AI tools, models and workflows, used the way working teams use them",
+            "Direct mentoring and regular reviews from co-founder Kumar Abhishek Shahi, author of four books on engineering and AI",
+            "Public credit and portfolio-ready work: your output can be shown in your portfolio and credited on The Final Leap channels",
+            "Completion certificate at the end of the internship",
+            "Performance-based letter of recommendation for interns who deliver strong results",
+            "Confidentiality first: you sign a confidentiality and IP agreement before you start, and you work only with public, internal or synthetic material — never with client data or client systems",
+            "Please note: this is an unpaid, learning-focused internship. It carries no stipend or financial benefits, and it is designed so that what you learn and ship is the reward"
+        ],
+        "who": [
+            "Students and fresh graduates who enjoy solving and designing problems.",
+            "Coders who want to deepen their data structures and algorithms through teaching.",
+            "Candidates who have faced online tests themselves and want to fix the experience for others.",
+            "Aspiring SDEs, data engineers and AI engineers building a strong foundation."
+        ],
+        "why": [
+            "Writing a good problem is harder than solving one, and it will sharpen your own interview skills quickly.",
+            "Understand exactly what online screening tests look for from the evaluator's side.",
+            "Get hands-on practice with test design, edge cases, difficulty calibration and learner analytics.",
+            "Your problems will be attempted by real learners, giving you credible, visible work."
+        ],
+        "process": [
+            "Apply | Submit the form below with your resume and a link to any work you are proud of (channel, GitHub, portfolio, writing).",
+            "Intro chat | A 20-30 minute conversation about your goals, your availability (15-20 hours a week for 3 months) and what you want to learn.",
+            "Practical task | A 2-3 hour task: author one original medium-level problem with statement, constraints, a reference solution, at least eight test cases (including edge cases), and a short explanation.",
+            "Decision & onboarding | A written decision within a week. Selected interns get a mentor, a clear 3-month plan and a first-week starter project."
+        ],
+        "status": "draft",
+        "slug": "coding-test-prep-content-intern",
+        "dept": "Assessment Content",
+        "type": "Internship",
+        "loc": "Remote (India)",
+        "locs": [
+            "Remote (India)"
+        ],
+        "exp": "Students & fresh graduates",
+        "stack": [
+            "Python",
+            "Java",
+            "JavaScript",
+            "SQL",
+            "Git / GitHub",
+            "Linux",
+            "LLM-assisted authoring"
+        ],
+        "posted": "2026-11-18",
+        "icon": "quiz",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "Growth & Campus/School Outreach Intern",
+        "summary": "Connect The Final Leap with colleges, final-year students, schools and parents: build communities, run webinars, and bring learners to our training, internships and school programs.",
+        "about": "The Final Leap serves college students and final-year graduates, working engineers and experts, and also school children through our Studio and Assess programs, reached via schools and parents. To grow, we need people who can build relationships with colleges, student communities, schools and families. As a Growth & Campus/School Outreach Intern you will help us find, reach and welcome the right learners, run small experiments to see what works, and learn how growth really happens in an education business. This is an unpaid, 3-month, remote internship with a lot of real responsibility.",
+        "resp": [
+            "Build and maintain a target list of colleges, placement cells, student clubs, schools and parent communities, with the right contacts and context.",
+            "Draft and send personalised outreach by email, LinkedIn and WhatsApp to propose talks, webinars, free sessions and internship drives.",
+            "Help plan and run webinars and info sessions, covering registration, reminders, follow-ups and feedback.",
+            "Set up and nurture a campus ambassador or student community programme.",
+            "Follow up on leads from the website, free resources and live classes, and keep the pipeline tidy in a sheet or CRM.",
+            "Support promotion of our internship programme to final-year and internship-seeking students.",
+            "Report weekly on outreach sent, replies, sign-ups and what to improve, and propose growth experiments."
+        ],
+        "req": [
+            "Currently enrolled in college or a recent graduate, from any discipline.",
+            "Excellent written and spoken communication, and the confidence to approach people you have not met.",
+            "Organised and detail-oriented, comfortable managing lists and follow-ups in spreadsheets.",
+            "Genuine interest in education, careers or edtech and in helping students make better choices.",
+            "Professional, respectful approach when dealing with schools, parents and institutions.",
+            "Can commit 15-20 hours a week for 3 months, working remotely from India, and meet deadlines without close supervision."
+        ],
+        "nice": [
+            "Experience in a college club, student chapter, NSS/NCC or event organising team.",
+            "A network of student communities, college groups or school contacts.",
+            "Basic familiarity with CRM tools, email outreach or marketing funnels.",
+            "Fluency in Hindi or another regional language alongside English."
+        ],
+        "offer": [
+            "Hands-on work on live products and audiences, not a sandbox: what you build or publish is used by real learners, schools and clients",
+            "Exposure to the latest AI tools, models and workflows, used the way working teams use them",
+            "Direct mentoring and regular reviews from co-founder Kumar Abhishek Shahi, author of four books on engineering and AI",
+            "Public credit and portfolio-ready work: your output can be shown in your portfolio and credited on The Final Leap channels",
+            "Completion certificate at the end of the internship",
+            "Performance-based letter of recommendation for interns who deliver strong results",
+            "Confidentiality first: you sign a confidentiality and IP agreement before you start, and you work only with public, internal or synthetic material — never with client data or client systems",
+            "Please note: this is an unpaid, learning-focused internship. It carries no stipend or financial benefits, and it is designed so that what you learn and ship is the reward"
+        ],
+        "who": [
+            "Students and graduates who are natural networkers and community builders.",
+            "People who want a career in growth, partnerships, marketing or business development.",
+            "Student leaders who already run clubs, events or campus groups.",
+            "Anyone who enjoys talking to people and turning conversations into results."
+        ],
+        "why": [
+            "Learn real growth and partnership skills: outreach, funnels, events and communities.",
+            "Practise professional communication with colleges, schools and families.",
+            "See an edtech business from the inside while you run measurable experiments.",
+            "Build a track record of sign-ups and partnerships that stands out on any resume."
+        ],
+        "process": [
+            "Apply | Submit the form below with your resume and a link to any work you are proud of (channel, GitHub, portfolio, writing).",
+            "Intro chat | A 20-30 minute conversation about your goals, your availability (15-20 hours a week for 3 months) and what you want to learn.",
+            "Practical task | A 2-3 hour task: choose one college or school type, write a short outreach plan with a target list of 10 organisations, and draft one email and one LinkedIn message proposing a free session.",
+            "Decision & onboarding | A written decision within a week. Selected interns get a mentor, a clear 3-month plan and a first-week starter project."
+        ],
+        "status": "published",
+        "slug": "growth-campus-school-outreach-intern",
+        "dept": "Growth & Outreach",
+        "type": "Internship",
+        "loc": "Remote (India)",
+        "locs": [
+            "Remote (India)"
+        ],
+        "exp": "Students & fresh graduates",
+        "stack": [
+            "LinkedIn",
+            "Google Sheets",
+            "Google Forms",
+            "WhatsApp Business",
+            "Canva",
+            "Zoom / Google Meet",
+            "Notion",
+            "HubSpot (free CRM)"
+        ],
+        "posted": "2026-11-18",
+        "icon": "handshake",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "Consulting Research & Case Study Intern",
+        "summary": "Research AI adoption and engineering excellence, analyse delivery metrics such as DORA, and turn findings into insight articles, benchmarks and anonymised case-study drafts for our consulting practice.",
+        "about": "Alongside training, The Final Leap advises engineering organisations on engineering excellence and AI adoption. Good consulting rests on good research: clear definitions, honest numbers and well-told stories. As a Consulting Research & Case Study Intern you will support that work by gathering and analysing public data, studying how teams adopt AI tools and measure delivery, and writing it up as insight articles, benchmarks and anonymised case-study drafts. You will learn the craft of structured research and executive-level communication. This is an unpaid, 3-month, remote internship, and all work uses public or anonymised sources only.",
+        "resp": [
+            "Research current practice in AI-assisted software delivery, engineering productivity and DORA metrics using reports, papers and public engineering write-ups.",
+            "Build and maintain a benchmarking dataset and simple maturity frameworks in spreadsheets or small Python notebooks.",
+            "Draft insight articles and one-page briefs aimed at CTOs, VPs of Engineering and engineering managers.",
+            "Help turn anonymised engagement learnings into structured case-study drafts: challenge, approach, measurable outcome.",
+            "Prototype small dashboards or scorecards (for example, delivery metrics from sample or open-source repository data).",
+            "Review drafts for accuracy, clarity and the right level of confidence in the claims made.",
+            "Track emerging trends in AI tooling and engineering leadership, and summarise them for the team."
+        ],
+        "req": [
+            "Currently enrolled in or recently graduated from engineering, computer science, data, management or a related field.",
+            "Strong analytical thinking; you ask where numbers come from and what they do not show.",
+            "Good writing: able to turn research into short, structured, executive-friendly documents.",
+            "Comfort with spreadsheets and basic SQL or Python for analysis.",
+            "Discipline around sources, citations and confidentiality.",
+            "Can commit 15-20 hours a week for 3 months, working remotely from India, and meet deadlines without close supervision."
+        ],
+        "nice": [
+            "Understanding of the software delivery lifecycle, CI/CD or DORA metrics.",
+            "Experience with data visualisation tools such as Grafana, Looker Studio or Python plotting.",
+            "Published blogs, articles or research projects.",
+            "Interest in a career in consulting, product or engineering leadership."
+        ],
+        "offer": [
+            "Hands-on work on live products and audiences, not a sandbox: what you build or publish is used by real learners, schools and clients",
+            "Exposure to the latest AI tools, models and workflows, used the way working teams use them",
+            "Direct mentoring and regular reviews from co-founder Kumar Abhishek Shahi, author of four books on engineering and AI",
+            "Public credit and portfolio-ready work: your output can be shown in your portfolio and credited on The Final Leap channels",
+            "Completion certificate at the end of the internship",
+            "Performance-based letter of recommendation for interns who deliver strong results",
+            "Confidentiality first: you sign a confidentiality and IP agreement before you start, and you work only with public, internal or synthetic material — never with client data or client systems",
+            "Please note: this is an unpaid, learning-focused internship. It carries no stipend or financial benefits, and it is designed so that what you learn and ship is the reward"
+        ],
+        "who": [
+            "Students and fresh graduates considering consulting, strategy, product or engineering leadership.",
+            "Analytical writers who enjoy research as much as storytelling.",
+            "Engineers who want to understand how engineering performance is measured and improved.",
+            "Anyone who likes turning messy information into a clear recommendation."
+        ],
+        "why": [
+            "Learn how consultants structure a problem, find evidence and communicate it to senior leaders.",
+            "Get early exposure to engineering excellence and AI adoption, topics every tech company is working through.",
+            "Produce articles and briefs that carry your name and prove your thinking.",
+            "Build the analytical and writing habits that help in consulting, product and leadership careers."
+        ],
+        "process": [
+            "Apply | Submit the form below with your resume and a link to any work you are proud of (channel, GitHub, portfolio, writing).",
+            "Intro chat | A 20-30 minute conversation about your goals, your availability (15-20 hours a week for 3 months) and what you want to learn.",
+            "Practical task | A 2-3 hour task: pick one public engineering report or article on AI adoption, summarise it in one page, list three claims you would check before relying on it, and propose one metric to track.",
+            "Decision & onboarding | A written decision within a week. Selected interns get a mentor, a clear 3-month plan and a first-week starter project."
+        ],
+        "status": "draft",
+        "slug": "consulting-research-case-study-intern",
+        "dept": "Research & Content",
+        "type": "Internship",
+        "loc": "Remote (India)",
+        "locs": [
+            "Remote (India)"
+        ],
+        "exp": "Students & fresh graduates",
+        "stack": [
+            "Python",
+            "SQL",
+            "Google Sheets",
+            "GitHub API",
+            "Grafana",
+            "DORA metrics",
+            "Markdown"
+        ],
+        "posted": "2026-11-18",
+        "icon": "query_stats",
+        "seo_title": "",
+        "seo_description": ""
+    },
+    {
+        "title": "AI Automation & Agents Intern",
+        "summary": "Build AI agents, retrieval-based tutors, evaluation scripts and workflow automations that help The Final Leap create content, support learners and run operations with a small team.",
+        "about": "A small team can do the work of a large one when it uses AI well, and we want to show that in practice. As an AI Automation & Agents Intern you will design, build and test AI-powered tools for The Final Leap: for example a retrieval-based study assistant for our course material, agents that help draft and review content, evaluation scripts that check answer quality, and automations that remove repetitive work from our workflows. You will work with current models and agent frameworks, learn how to make them reliable, and ship tools that people actually use. This is an unpaid, 3-month, remote internship for builders who want hands-on AI engineering experience.",
+        "resp": [
+            "Prototype and ship small AI tools, such as a RAG-based Q&A assistant over course notes and a content-review agent.",
+            "Build automations that connect forms, sheets, email and chat tools to LLMs, with sensible human approval steps.",
+            "Write evaluation sets and scripts to measure answer accuracy, hallucinations, cost and latency, and report the results.",
+            "Experiment with agent frameworks and the Model Context Protocol (MCP), and document what works and what does not.",
+            "Add guardrails: input validation, source citations, prompt-injection awareness and safe handling of data.",
+            "Write clear READMEs and short demo videos so others can understand and reuse your tools.",
+            "Review new models and tools as they appear and recommend where we should adopt them."
+        ],
+        "req": [
+            "Currently enrolled in or recently graduated from computer science, engineering or a related field; self-taught builders are welcome.",
+            "Solid Python and the ability to call APIs, handle JSON and write small, tested scripts.",
+            "Hands-on exposure to LLM APIs or open models, even through personal or class projects.",
+            "Basic Git and command-line skills.",
+            "A builder's mindset: you ship something small, test it, learn and improve it.",
+            "Can commit 15-20 hours a week for 3 months, working remotely from India, and meet deadlines without close supervision."
+        ],
+        "nice": [
+            "Experience with RAG, embeddings or vector databases.",
+            "Experience with agent frameworks (LangGraph, similar) or workflow tools such as n8n.",
+            "Knowledge of Docker, FastAPI, SQL or CI/CD basics.",
+            "A GitHub profile with projects, even small ones."
+        ],
+        "offer": [
+            "Hands-on work on live products and audiences, not a sandbox: what you build or publish is used by real learners, schools and clients",
+            "Exposure to the latest AI tools, models and workflows, used the way working teams use them",
+            "Direct mentoring and regular reviews from co-founder Kumar Abhishek Shahi, author of four books on engineering and AI",
+            "Public credit and portfolio-ready work: your output can be shown in your portfolio and credited on The Final Leap channels",
+            "Completion certificate at the end of the internship",
+            "Performance-based letter of recommendation for interns who deliver strong results",
+            "Confidentiality first: you sign a confidentiality and IP agreement before you start, and you work only with public, internal or synthetic material — never with client data or client systems",
+            "Please note: this is an unpaid, learning-focused internship. It carries no stipend or financial benefits, and it is designed so that what you learn and ship is the reward"
+        ],
+        "who": [
+            "Students and fresh graduates who want practical, current AI engineering experience.",
+            "Builders who learn fastest by making things and breaking them.",
+            "Engineers moving toward AI roles who need a real portfolio project.",
+            "Curious people who enjoy reading model release notes and trying new tools."
+        ],
+        "why": [
+            "Work with the latest models, agent patterns and tooling, on problems with real users.",
+            "Learn what separates a demo from a dependable AI tool: evaluation, guardrails and cost control.",
+            "Leave with deployed projects and a GitHub portfolio that shows real AI engineering ability.",
+            "Get direct feedback from a mentor who writes and teaches about AI engineering."
+        ],
+        "process": [
+            "Apply | Submit the form below with your resume and a link to any work you are proud of (channel, GitHub, portfolio, writing).",
+            "Intro chat | A 20-30 minute conversation about your goals, your availability (15-20 hours a week for 3 months) and what you want to learn.",
+            "Practical task | A 3-hour task: build a small script that answers questions over a short text document using an LLM API, cites the passage it used, and includes five test questions that check its accuracy. Share the GitHub link.",
+            "Decision & onboarding | A written decision within a week. Selected interns get a mentor, a clear 3-month plan and a first-week starter project."
+        ],
+        "status": "draft",
+        "slug": "ai-automation-agents-intern",
+        "dept": "AI Engineering",
+        "type": "Internship",
+        "loc": "Remote (India)",
+        "locs": [
+            "Remote (India)"
+        ],
+        "exp": "Students & fresh graduates",
+        "stack": [
+            "Python",
+            "LLM APIs",
+            "LangGraph",
+            "RAG",
+            "pgvector / Chroma",
+            "MCP",
+            "FastAPI",
+            "n8n",
+            "GitHub Actions",
+            "Docker"
+        ],
+        "posted": "2026-11-18",
+        "icon": "smart_toy",
+        "seo_title": "",
+        "seo_description": ""
+    }
+]

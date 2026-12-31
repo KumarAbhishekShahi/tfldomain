@@ -1,0 +1,14 @@
+<?php
+/* Copy this file to cms/data/smtp.local.php (mode 0600) if you cannot set environment variables. NEVER commit the real file.
+ * Environment variables (TFL_SMTP_USER, TFL_SMTP_PASS, ...) take priority over this file. */
+return [
+    'host' => 'smtp.thefinalleap.top',
+    'port' => 587,                 // 587 = STARTTLS, 465 = SSL
+    'secure' => 'tls',             // tls | ssl | none
+    'user' => 'enquiry@thefinalleap.top',
+    'pass' => 'CHANGE-ME',
+    'from_email' => 'enquiry@thefinalleap.top',   // must be allowed to send as this user on your SMTP server
+    'from_name' => 'The Final Leap',
+    'enquiry_to' => 'enquiry@thefinalleap.top',
+    'careers_to' => 'careers@thefinalleap.top',
+];

@@ -1,0 +1,95 @@
+# Protect directory browsing and set index priority
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 0. ONE canonical host + HTTPS, in a single hop: www -> apex, http -> https.
+#    (Prefer www? swap the two rules. Behind a proxy that sets none of these headers, delete rule 0b to avoid a redirect loop.)
+RewriteCond %{HTTP_HOST} ^www\.(.+?)(:\d+)?$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{HTTP:CF-Visitor} !"scheme":"https"
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# 1. /something/index.html is the same page as /something/ : 301 to the folder URL (no duplicate URLs, no redirect chains: internal links already use folder URLs)
+RewriteCond %{THE_REQUEST} \s/+(?!admin/|cms/)([^?\s]*/)?index\.html[\s?] [NC]
+RewriteCond %{HTTP_HOST} ^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$ [NC]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} \s/+(?!admin/|cms/)([^?\s]*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ https://%{HTTP_HOST}/$1 [R=301,L,NE]
+
+# 2. Protect internal folders (cms, src, node_modules)
+RewriteRule ^(cms|src|node_modules)(/|$) - [F,L]
+
+# 3. Protect hidden files (except .well-known)
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+# 4. ROUTER DIRECTION: real files (images, css, js, api/forms.php, admin/api.php) are served directly,
+#    every other URL goes to router.php, which answers with a real 404.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ router.php [QSA,L]
+</IfModule>
+
+# 5. Protect configuration files (Notice router.php is REMOVED from this list)
+<FilesMatch "^(package(-lock)?\.json|tailwind\.config\.js|README\.md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 6. Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "same-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=15552000" env=HTTPS
+</IfModule>
+
+# 7. Performance: compression + caching. CSS/JS are referenced with ?v=<content hash>, so they can be cached for a year.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/xml application/xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/gif "access plus 30 days"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# 8. Uploads: resumes are limited to 2 MB in code; PHP must allow at least that (3 MB leaves room so oversize files get a friendly message).
+#    (PHP-FPM/CGI hosts read .user.ini instead.)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 3M
+  php_value post_max_size 8M
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 3M
+  php_value post_max_size 8M
+</IfModule>
+<IfModule mod_php8.c>
+  php_value upload_max_filesize 3M
+  php_value post_max_size 8M
+</IfModule>

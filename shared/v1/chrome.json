@@ -1,0 +1,207 @@
+{
+    "version": "v1",
+    "base": "https://thefinalleap.top",
+    "nav": [
+        [
+            "Home",
+            "/"
+        ],
+        [
+            "About Us",
+            "/about-us/"
+        ],
+        [
+            "Consulting",
+            "/consulting/"
+        ],
+        [
+            "Training",
+            "/training/"
+        ],
+        [
+            "Case Studies",
+            "/case-studies/"
+        ],
+        [
+            "Insights",
+            "/insights/"
+        ],
+        [
+            "Careers",
+            "/careers/"
+        ]
+    ],
+    "cta": [
+        "Book a Discovery Call",
+        "/contact/#booking-form"
+    ],
+    "products": [
+        {
+            "name": "Leap Assess",
+            "host": "assess.thefinalleap.top",
+            "url": "https://assess.thefinalleap.top/",
+            "blurb": "Skills and aptitude discovery"
+        },
+        {
+            "name": "Engineering Excellence",
+            "host": "excellence.thefinalleap.top",
+            "url": "https://excellence.thefinalleap.top/",
+            "blurb": "Delivery telemetry and DORA scorecards"
+        },
+        {
+            "name": "AI SDLC",
+            "host": "aisdlc.thefinalleap.top",
+            "url": "https://aisdlc.thefinalleap.top/",
+            "blurb": "An AI-first software lifecycle"
+        },
+        {
+            "name": "Leap Discovery Studio",
+            "host": "studio.thefinalleap.top",
+            "url": "https://studio.thefinalleap.top/",
+            "blurb": "A discovery arcade for young learners"
+        },
+        {
+            "name": "Leap Academy",
+            "host": "academy.thefinalleap.top",
+            "url": "https://academy.thefinalleap.top/",
+            "blurb": "Self-paced learning and certificates"
+        },
+        {
+            "name": "LeapStars",
+            "host": "leapstars.thefinalleap.top",
+            "url": "https://leapstars.thefinalleap.top/",
+            "blurb": "Multi-tier referral programs"
+        }
+    ],
+    "contact": {
+        "email": "support@thefinalleap.top",
+        "phone": "+91 20 3502 7964",
+        "hours": "Mon–Sat, 9 AM – 7 PM IST",
+        "linkedin": "https://linkedin.com"
+    },
+    "tagline": "Precision enterprise consulting, forward-deployed engineering, and verifiable outcome delivery for global software teams.",
+    "footer": {
+        "Explore": [
+            [
+                "About Us",
+                "about-us/"
+            ],
+            [
+                "Consulting",
+                "consulting/"
+            ],
+            [
+                "Training",
+                "training/"
+            ],
+            [
+                "Case Studies",
+                "case-studies/"
+            ],
+            [
+                "Insights",
+                "insights/"
+            ],
+            [
+                "Start Free (Students)",
+                "start/"
+            ],
+            [
+                "Free Courses",
+                "free/"
+            ],
+            [
+                "Extensions",
+                "extensions/"
+            ],
+            [
+                "Careers",
+                "careers/"
+            ],
+            [
+                "Contact",
+                "contact/"
+            ]
+        ],
+        "Programs": [
+            [
+                "FDE Launchpad",
+                "training/fde-launchpad/"
+            ],
+            [
+                "AI Specialist",
+                "training/ai-specialist/"
+            ],
+            [
+                "10x Engineer",
+                "training/10x-engineer/"
+            ],
+            [
+                "Leadership Track",
+                "training/leadership-track/"
+            ]
+        ],
+        "Company": [
+            [
+                "AI Adoption & Value Consulting",
+                "consulting/ai-adoption-value-consulting/"
+            ],
+            [
+                "Engineering Excellence Consulting",
+                "consulting/engineering-excellence-consulting/"
+            ],
+            [
+                "Our Methodology",
+                "methodology/"
+            ],
+            [
+                "Open Roles",
+                "careers/#open-roles"
+            ],
+            [
+                "Security & Compliance",
+                "legal/#security"
+            ]
+        ]
+    },
+    "offices": [
+        {
+            "tag": "HQ",
+            "country": "India",
+            "address": "RH 25, Phase 3, Manjri Greens, Manjri BK, Pune, MH, India – 412307"
+        },
+        {
+            "tag": "AMER",
+            "country": "United States",
+            "address": "100 Montgomery St, Suite 1800, San Francisco, CA 94104, USA"
+        },
+        {
+            "tag": "EMEA",
+            "country": "Germany",
+            "address": "Taunusanlage 8, 60329 Frankfurt am Main, Germany"
+        },
+        {
+            "tag": "APAC",
+            "country": "New Zealand",
+            "address": "188 Quay Street, Auckland CBD, Auckland 1010, New Zealand"
+        }
+    ],
+    "legal": [
+        [
+            "Privacy Policy",
+            "legal/#privacy"
+        ],
+        [
+            "Terms of Service",
+            "legal/#terms"
+        ],
+        [
+            "Security",
+            "legal/#security"
+        ],
+        [
+            "Compliance",
+            "legal/#compliance"
+        ]
+    ]
+}

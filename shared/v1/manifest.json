@@ -1,0 +1,16 @@
+{
+    "version": "v1",
+    "files": {
+        "tokens.css": "f44d071fa3fb",
+        "chrome.css": "5be858743936",
+        "bar.css": "a0a7dcb68aa2",
+        "chrome.js": "e33721135a88",
+        "bar.js": "7aa321d49826",
+        "header.html": "24b0a80e5f1c",
+        "footer.html": "2c7bfc29ed38",
+        "chrome.json": "26007bcc63ab",
+        "brand/logo.svg": "0d7c223ea059",
+        "brand/favicon.svg": "bbfc47dcef0d",
+        "brand/logo-mark.svg": "a72be13e19fe"
+    }
+}

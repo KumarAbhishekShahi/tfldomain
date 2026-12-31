@@ -1,0 +1,20 @@
+# The Final Leap — /shared/ (public resources used by the main site and every subdomain)
+# Cached for an hour, revalidated daily in the background: a fix reaches every site quickly, and a CDN/browser never pins a stale copy for a year.
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+  Header set X-Content-Type-Options "nosniff"
+  # chrome.json / manifest.json may be fetched by other origins; CSS, JS and images are loaded by tag and need no CORS.
+  <FilesMatch "\.json$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType text/javascript .js
+  AddType application/json .json
+  AddType image/svg+xml .svg
+</IfModule>
+Options -Indexes

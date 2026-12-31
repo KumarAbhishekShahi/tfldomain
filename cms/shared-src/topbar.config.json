@@ -1,0 +1,11 @@
+{
+    "_help": "ONE place to configure the top bar shown on every subdomain app (loaded via shared/v1/bar.js). Edit here, run `php cms/build.php` (the admin does this on every save), and all sites pick it up. Never put private program names here (spec G4).",
+    "links": [["About", "/about-us/"], ["Consulting", "/consulting/"], ["Training", "/training/"], ["Case Studies", "/case-studies/"]],
+    "legal": [["Home", "/"], ["Privacy", "/legal/#privacy"], ["Terms", "/legal/#terms"], ["Contact", "/contact/"]],
+    "signout": {
+        "label": "Sign out",
+        "path": "/tfl-gate.php?_tflg=logout",
+        "all_subdomains": true,
+        "except_subdomains": ["www", "academy", "assess", "studio", "leapstars", "excellence", "aisdlc"]
+    }
+}

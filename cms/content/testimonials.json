@@ -1,0 +1,158 @@
+[
+    {
+        "quote": "They didn't hand us a deck. They sat in our repositories, instrumented our pipelines and showed us — in numbers — where AI was helping and where it was quietly adding review debt. Our PR cycle time dropped by 40% and we finally have a scorecard the board trusts.",
+        "name": "VP Engineering",
+        "role": "Anonymised at client request",
+        "company": "Global Fintech (BFSI) · 14-week programme",
+        "result": "40% faster PR cycle time",
+        "status": "published",
+        "slug": "vp-engineering-fintech",
+        "tags": [
+            "home",
+            "consulting",
+            "case-studies",
+            "fintech-regulated-pr-velocity",
+            "ai-adoption-value-consulting"
+        ],
+        "featured": true,
+        "order": 1,
+        "date": "2026-09-10",
+        "image": "",
+        "image_alt": ""
+    },
+    {
+        "quote": "The grounded retrieval assistant changed how our senior engineers approach our eight-year-old monolith. Lead time for changes fell by 62% and, just as importantly, nothing regressed in production.",
+        "name": "CTO",
+        "role": "Anonymised at client request",
+        "company": "Enterprise B2B SaaS · 20-week programme",
+        "result": "62% lower lead time",
+        "status": "published",
+        "slug": "cto-saas-platform",
+        "tags": [
+            "home",
+            "consulting",
+            "case-studies",
+            "saas-legacy-code-grounded-rag",
+            "engineering-excellence-consulting"
+        ],
+        "featured": true,
+        "order": 2,
+        "date": "2026-09-10",
+        "image": "",
+        "image_alt": ""
+    },
+    {
+        "quote": "Our auditors asked for evidence on every agent action. The guardrail pipelines and immutable audit trail The Final Leap built meant we scaled agentic execution without a single SOC 2 finding.",
+        "name": "Head of Platform Engineering",
+        "role": "Anonymised at client request",
+        "company": "Tier-1 Cloud Infrastructure · continuous advisory",
+        "result": "Zero SOC 2 violations",
+        "status": "published",
+        "slug": "head-platform-cloud",
+        "tags": [
+            "home",
+            "consulting",
+            "case-studies",
+            "cloud-infrastructure-agentic-soc2"
+        ],
+        "featured": true,
+        "order": 3,
+        "date": "2026-09-10",
+        "image": "",
+        "image_alt": ""
+    },
+    {
+        "quote": "The FDE Launchpad was the first training I've attended that used our own repo. I shipped a real AI-assisted module to production by week four — with telemetry to prove it worked.",
+        "name": "Staff Software Engineer",
+        "role": "Anonymised at client request",
+        "company": "Digital Banking Platform · FDE Launchpad cohort",
+        "result": "Shipped to production in 4 weeks",
+        "status": "published",
+        "slug": "staff-engineer-fde",
+        "tags": [
+            "home",
+            "training",
+            "fde-launchpad"
+        ],
+        "featured": true,
+        "order": 4,
+        "date": "2026-09-10",
+        "image": "",
+        "image_alt": ""
+    },
+    {
+        "quote": "The AI Specialist track went deep where it matters: evals, guardrails and audit trails. We left with an evaluation harness our compliance team actually signed off on.",
+        "name": "ML Engineering Lead",
+        "role": "Anonymised at client request",
+        "company": "InsurTech Scale-up · AI Specialist cohort",
+        "result": "Audit-passed RAG service",
+        "status": "published",
+        "slug": "ml-lead-specialist",
+        "tags": [
+            "training",
+            "ai-specialist"
+        ],
+        "featured": false,
+        "order": 5,
+        "date": "2026-09-10",
+        "image": "",
+        "image_alt": ""
+    },
+    {
+        "quote": "The Leadership Track gave me the language and the scorecard to talk about AI value with our board. We stopped reporting seat counts and started reporting delivery outcomes.",
+        "name": "Director of Engineering",
+        "role": "Anonymised at client request",
+        "company": "Global Retail Technology · Leadership Track cohort",
+        "result": "Board-ready value scorecard",
+        "status": "published",
+        "slug": "director-eng-leadership",
+        "tags": [
+            "training",
+            "leadership-track",
+            "about"
+        ],
+        "featured": false,
+        "order": 6,
+        "date": "2026-09-10",
+        "image": "",
+        "image_alt": ""
+    },
+    {
+        "quote": "Reviewing AI-generated pull requests at volume was our hidden bottleneck. The 10x Engineer masterclass rebuilt our review workflow and our throughput went up without quality dropping.",
+        "name": "Principal Engineer",
+        "role": "Anonymised at client request",
+        "company": "Payments Infrastructure · 10x Engineer masterclass",
+        "result": "Higher throughput, flat failure rate",
+        "status": "published",
+        "slug": "principal-10x",
+        "tags": [
+            "training",
+            "10x-engineer",
+            "about"
+        ],
+        "featured": false,
+        "order": 7,
+        "date": "2026-09-10",
+        "image": "",
+        "image_alt": ""
+    },
+    {
+        "quote": "Rare to find advisors who can discuss embeddings and our P&L in the same meeting. That dual fluency is why their recommendations survived our executive review.",
+        "name": "Chief Information Officer",
+        "role": "Anonymised at client request",
+        "company": "Regional Bank · advisory engagement",
+        "result": "Recommendations adopted enterprise-wide",
+        "status": "published",
+        "slug": "cio-regulated",
+        "tags": [
+            "about",
+            "consulting",
+            "home"
+        ],
+        "featured": false,
+        "order": 8,
+        "date": "2026-09-10",
+        "image": "",
+        "image_alt": ""
+    }
+]

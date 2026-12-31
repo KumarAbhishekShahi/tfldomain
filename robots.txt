@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cms/
+Disallow: /api/
+Disallow: /resume/
+Disallow: /subscribers
+
+Sitemap: https://thefinalleap.top/sitemap.xml

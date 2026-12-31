@@ -1,0 +1,87 @@
+[
+    {
+        "slug": "fintech-regulated-pr-velocity",
+        "title": "Mid-Size Global Fintech: Accelerating Regulated PR Velocity Across 12 Squads",
+        "client": "Mid-Size Global Fintech",
+        "badge": "BFSI & FinTech",
+        "filters": [
+            "BFSI & FinTech"
+        ],
+        "meta": "Global Enterprise Scale",
+        "meta_icon": "domain",
+        "duration": "14-Week Program",
+        "date": "2026-08-15",
+        "challenge": "AI pilots stalled at simple code completion without improving overall SDLC velocity. Complex risk compliance workflows kept PR review cycles dragging for over 11 business days.",
+        "approach": "Engineered value telemetry and an automated pull request cadence revamp, embedding deterministic risk policy checks into forward-deployed developer pipelines.",
+        "metric_value": "40% Faster",
+        "metric_label": "PR Cycle Time (3.2× deployment frequency across 12 squad lines)",
+        "stats": [
+            "PR cycle time | -40%",
+            "Deployment frequency | 3.2×",
+            "Squads covered | 12",
+            "Review wait (before) | 11+ days"
+        ],
+        "cover": "assets/img/consulting-team-meeting-pixabay.jpg",
+        "cover_alt": "Business team reviewing plans together around a table",
+        "status": "published",
+        "story": "## The situation\n\nA mid-size global fintech had rolled out AI coding assistants to hundreds of engineers. Usage dashboards looked healthy, yet delivery had barely moved: pull requests still waited more than 11 business days for review because every change had to satisfy a heavy risk and compliance checklist.\n\n## What we found\n\n- AI-assisted code was arriving in review faster, which increased the queue rather than shortening it.\n- Risk checks were performed manually and inconsistently, so reviewers re-asked the same questions.\n- Nobody had a baseline, so leadership could not tell whether AI was helping.\n\n## What we did\n\nWe embedded forward-deployed engineers with 12 squads and worked in three stages.\n\n1. **Baseline and telemetry.** We instrumented PR cycle time, review latency and change failure rate from Git and CI data before changing anything.\n2. **Policy as code.** Deterministic risk-policy checks moved into the pipeline, so reviewers saw pass/fail evidence instead of raw diffs.\n3. **Review cadence.** We introduced a review rotation and size guidelines so AI-generated changes were reviewable.\n\n## Results\n\nPR cycle time fell by 40% and deployment frequency rose 3.2×, with the change failure rate held flat. Leadership now reviews the same scorecard monthly and uses it to decide where to expand adoption.\n\n:::callout Want similar results? | Book a discovery call and we will tell you honestly whether this approach fits your teams.",
+        "seo_title": "Mid-Size Global Fintech: Accelerating Regulated PR Velocity"
+    },
+    {
+        "slug": "saas-legacy-code-grounded-rag",
+        "title": "Enterprise B2B SaaS: Eradicating Legacy Code Bottlenecks via Grounded RAG",
+        "client": "Enterprise B2B SaaS Platform",
+        "badge": "Enterprise B2B SaaS",
+        "filters": [
+            "Enterprise SaaS"
+        ],
+        "meta": "Multi-Tenant Platform",
+        "meta_icon": "cloud_sync",
+        "duration": "20-Week Program",
+        "date": "2026-07-20",
+        "challenge": "Severe engineering bottlenecks when diagnosing an 8-year-old monolithic codebase. Onboarding senior developers required months of reverse engineering and continuous regressions.",
+        "approach": "Designed and deployed a custom retrieval-augmented generation (RAG) assistant indexing internal AST trees, runtime trace logs, and architectural RFC documents.",
+        "metric_value": "62% Reduction",
+        "metric_label": "Lead Time for Changes with zero regression defects in production",
+        "stats": [
+            "Lead time for changes | -62%",
+            "Regression defects | 0",
+            "Senior onboarding | Months → weeks",
+            "Indexed sources | AST, traces, RFCs"
+        ],
+        "cover": "assets/img/software-development-pixabay.jpg",
+        "cover_alt": "Software developer working at a monitor displaying source code",
+        "status": "published",
+        "story": "## The situation\n\nAn enterprise SaaS provider was running an eight-year-old monolith that few people fully understood. New senior engineers took months to become productive, and changes in one area regularly broke another.\n\n## What we did\n\n- **Grounded retrieval.** We built a RAG assistant over the codebase's syntax trees, runtime traces and architectural decision records, so answers cite the code and documents they came from.\n- **Verification first.** Every suggested change had to pass characterization tests before review.\n- **Team enablement.** We trained squads to use the assistant for investigation and to write tests before delegating edits.\n\n## Results\n\nLead time for changes dropped by 62% and no regression defects reached production during the program. Onboarding of senior engineers moved from months to weeks.\n\n:::callout Have a legacy codebase? | Talk to us about a grounded-retrieval approach for your stack.",
+        "seo_title": "Enterprise B2B SaaS: Legacy Code Bottlenecks via Grounded RAG"
+    },
+    {
+        "slug": "cloud-infrastructure-agentic-soc2",
+        "title": "Tier-1 Cloud Infrastructure: Scaling Agentic Execution Without Compromising Audits",
+        "client": "Tier-1 Cloud Infrastructure Provider",
+        "badge": "Cloud Infrastructure",
+        "filters": [
+            "Cloud Infrastructure",
+            "Regulated Industries"
+        ],
+        "meta": "SOC2 Type II Certified",
+        "meta_icon": "security",
+        "duration": "Continuous Advisory",
+        "date": "2026-06-30",
+        "challenge": "Scaling autonomous agent workflows across multi-region Kubernetes clusters while facing rigid SOC2 Type II compliance constraints and hallucination failure risks.",
+        "approach": "Architected verifiable semantic guardrail pipelines and deployed real-time hallucination telemetry alongside immutable audit logs for every LLM token invocation.",
+        "metric_value": "100% Compliant",
+        "metric_label": "Zero SOC2 violations and 81% reduction in agent hallucination faults",
+        "stats": [
+            "SOC2 violations | 0",
+            "Agent hallucination faults | -81%",
+            "Regions | Multi-region",
+            "Audit trail | Immutable per invocation"
+        ],
+        "cover": "assets/img/cyber-compliance-pixabay.jpg",
+        "cover_alt": "Security lock protecting a laptop computer",
+        "status": "published",
+        "story": "## The situation\n\nA Tier-1 cloud infrastructure provider wanted autonomous agents to execute operational tasks across multi-region Kubernetes clusters, but its SOC2 Type II obligations meant every action had to be attributable and reviewable.\n\n## What we did\n\n1. **Guardrails as pipelines.** Semantic checks validated agent plans before execution and blocked out-of-policy actions.\n2. **Hallucination telemetry.** Sampled outputs were scored against retrieved sources continuously, with alerts on drift.\n3. **Immutable audit logs.** Every model invocation was logged with its inputs, retrieved context, model version and outcome.\n\n## Results\n\nThe provider scaled agentic execution without a single SOC2 violation, and agent hallucination faults fell by 81%.\n\n:::callout Operating under audit? | We help teams scale AI in regulated environments without losing evidence.",
+        "seo_title": "Tier-1 Cloud Infrastructure: Scaling Agentic Execution"
+    }
+]

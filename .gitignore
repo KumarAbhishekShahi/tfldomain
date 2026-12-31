@@ -1,0 +1,31 @@
+# Real settings, passwords and keys never belong in this repository (copy the *.example.php files).
+# Real settings and keys
+cms/config.php
+cms/data/smtp.local.php
+
+# Runtime data: admin login, sessions, form submissions, CVs, subscribers, leads
+cms/data/*
+!cms/data/.htaccess
+!cms/data/index.php
+!cms/data/version.json
+!cms/data/generated.json
+!cms/data/lastmod.json
+start/data/*.csv
+engineering-excellence-leads/*.csv
+
+# Build tools
+node_modules/
+
+# Server leftovers
+.installed
+*.log
+error_log
+*.zip
+.env
+*.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

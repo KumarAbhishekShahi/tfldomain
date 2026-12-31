@@ -1,0 +1,1657 @@
+[
+    {
+        "slug": "home",
+        "title": "The Final Leap | Precision AI Adoption & Engineering Excellence",
+        "description": "AI adoption consulting and engineering training that turns AI spend into measurable delivery outcomes, measured with DORA metrics and led by practitioners.",
+        "status": "published",
+        "kind": "sections",
+        "system": true,
+        "sections": [
+            {
+                "eyebrow": "AI Adoption Consulting & Engineering Training",
+                "title": "The Final Leap Towards",
+                "highlight": "10x Engineering",
+                "text": "We help engineering organizations turn AI adoption into measurable delivery — through consulting, training, and engineering excellence programs.",
+                "buttons": [
+                    {
+                        "label": "Book a Discovery Call",
+                        "url": "contact/index.html#booking-form",
+                        "style": "primary"
+                    },
+                    {
+                        "label": "Explore Training",
+                        "url": "training/index.html",
+                        "style": "outline"
+                    }
+                ],
+                "badges": [
+                    {
+                        "icon": "verified",
+                        "text": "DORA Aligned"
+                    },
+                    {
+                        "icon": "speed",
+                        "text": "Empirical ROI Focus"
+                    },
+                    {
+                        "icon": "terminal",
+                        "text": "Practitioner-Led"
+                    }
+                ],
+                "image": "assets/img/dashboard.png",
+                "image_alt": "Executive engineering analytics dashboard showing DORA metrics",
+                "image_caption": "thefinalleap // live-telemetry",
+                "background_image": "assets/img/software-development-pixabay.jpg",
+                "background_alt": "Software engineer working at a monitor with source code",
+                "type": "hero"
+            },
+            {
+                "type": "evidence",
+                "anchor": "the-gap",
+                "bg": "ice",
+                "eyebrow": "The measured gap",
+                "title": "Everyone adopted. Almost nobody can prove it paid.",
+                "text": "Four numbers from three independent studies. We publish the source under each one, because a statistic without a source is a slogan.",
+                "items": [
+                    {
+                        "figure": "~90%",
+                        "claim": "of technology professionals report using AI at work, at a median of about two hours a day.",
+                        "source": "DORA, State of AI-assisted Software Development (2025)",
+                        "source_url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report",
+                        "accent": 0
+                    },
+                    {
+                        "figure": "37%",
+                        "claim": "of respondents attribute at least some EBIT impact to their organisation’s use of AI — about the same share as a year earlier.",
+                        "source": "McKinsey, The State of AI (2026)",
+                        "source_url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+                        "accent": 0
+                    },
+                    {
+                        "figure": "~6%",
+                        "claim": "are AI high performers: 5% or more of EBIT attributable to AI, with impact they describe as significant. The share has stayed flat.",
+                        "source": "McKinsey, The State of AI (2026)",
+                        "source_url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+                        "accent": 1
+                    },
+                    {
+                        "figure": "~95%",
+                        "claim": "of enterprise generative-AI pilots produce no measurable effect on the P&L.",
+                        "source": "MIT Project NANDA, The GenAI Divide (2025)",
+                        "source_url": "https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/",
+                        "accent": 0
+                    }
+                ],
+                "note": "The diagnosis is the same in all three: the gap is not model quality. It is integration, measurement and workflow design — which is exactly the work we do."
+            },
+            {
+                "eyebrow": "Service Architecture",
+                "title": "Three Ways We Help You Take the Leap",
+                "text": "From org-wide AI adoption to individual upskilling, our work is built around one thing — measurable engineering outcomes.",
+                "columns": "3",
+                "bg": "ice",
+                "items": [
+                    {
+                        "icon": "insights",
+                        "tag": "Consulting",
+                        "title": "AI Adoption & Value Consulting",
+                        "text": "Assessments, measurement frameworks and adoption playbooks that turn speculative pilots into production value.",
+                        "image": "assets/img/consulting-team-meeting-pixabay.jpg",
+                        "image_alt": "Consultants reviewing plans together around a meeting table",
+                        "link_label": "Explore the track",
+                        "link_url": "consulting/ai-adoption-value-consulting/"
+                    },
+                    {
+                        "icon": "speed",
+                        "tag": "Consulting",
+                        "title": "Engineering Excellence Consulting",
+                        "text": "DORA benchmarking and delivery-bottleneck elimination so AI tooling multiplies throughput without hurting reliability.",
+                        "image": "assets/img/delivery-analytics-pixabay.jpg",
+                        "image_alt": "Analyst reviewing performance charts on a laptop",
+                        "link_label": "Explore the track",
+                        "link_url": "consulting/engineering-excellence-consulting/"
+                    },
+                    {
+                        "icon": "school",
+                        "tag": "Training",
+                        "title": "Training Programs",
+                        "text": "Four hands-on tracks — FDE Launchpad, AI Specialist, 10x Engineer and Leadership — tied to measurable delivery outcomes.",
+                        "image": "assets/img/engineering-training-pixabay.jpg",
+                        "image_alt": "Instructor explaining a concept beside a whiteboard",
+                        "link_label": "View all courses",
+                        "link_url": "training/"
+                    }
+                ],
+                "type": "cards"
+            },
+            {
+                "eyebrow": "Empirical Rigor",
+                "title": "Usage Isn't Value",
+                "body": "Roughly **90%** of technology professionals now use AI at work ([DORA, 2025](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report)). Only about **6%** of organisations are AI high performers ([McKinsey, 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)).\n\nThe gap is not the model — it is measurement, workflow design and skills. We close it with telemetry-backed consulting and training, led by engineers who ship.",
+                "bullets": [
+                    "Baselines captured before rollout, not after",
+                    "Flow and quality metrics from your source systems",
+                    "Playbooks sequenced by role, team and use case"
+                ],
+                "image": "assets/img/benchmark-before-after.png",
+                "image_alt": "Before and after engineering metrics benchmark",
+                "image_side": "right",
+                "button_label": "See our methodology",
+                "button_url": "methodology/",
+                "type": "split"
+            },
+            {
+                "type": "diagram",
+                "anchor": "where-value-leaks",
+                "bg": "white",
+                "eyebrow": "Why the gains disappear",
+                "title": "AI made the inner loop faster. Delivery is decided in the outer loop.",
+                "text": "Assistance lands where code is written. Review, integration, approval and release absorb the extra volume — and that is where measurable value is won or lost.",
+                "image": "assets/img/art/inner-outer-loop.svg",
+                "image_alt": "Inner-loop activities such as writing code and generating tests beside outer-loop review, integration, approval and release, with an arrow marking where gains leak.",
+                "legend": [
+                    "Inner loop: where AI assistance is concentrated today",
+                    "Outer loop: where throughput, stability and lead time are actually determined"
+                ],
+                "caption": "Pattern documented in DORA, Balancing AI tensions: moving from AI adoption to effective SDLC use (2026), dora.dev/insights/balancing-ai-tensions.",
+                "width": "wide"
+            },
+            {
+                "eyebrow": "Core Tenets",
+                "title": "Why Engineering Leaders Choose The Final Leap",
+                "columns": "4",
+                "items": [
+                    {
+                        "icon": "terminal",
+                        "title": "Practitioner-Led",
+                        "text": "Senior engineers who write production code work inside your repositories."
+                    },
+                    {
+                        "icon": "query_stats",
+                        "title": "Measured Outcomes",
+                        "text": "DORA-aligned telemetry is our only definition of success."
+                    },
+                    {
+                        "icon": "shield",
+                        "title": "Regulated-Industry Rigor",
+                        "text": "Audit-ready practices for banking, insurance and critical infrastructure."
+                    },
+                    {
+                        "icon": "handshake",
+                        "title": "Built to Transfer",
+                        "text": "We leave your teams able to run, extend and measure what we build."
+                    }
+                ],
+                "type": "cards"
+            },
+            {
+                "type": "diagram",
+                "anchor": "j-curve",
+                "bg": "ice",
+                "eyebrow": "What to expect",
+                "title": "Expect a dip before the gain — and budget for it",
+                "text": "Value realisation follows a J-curve with three documented causes. Most programmes are judged at the bottom of it and cancelled just before the return arrives.",
+                "image": "assets/img/art/j-curve.svg",
+                "image_alt": "A J-shaped curve dipping below baseline then rising, labelled with the learning curve, the verification tax and pipeline adaptation, then a crossover and compounding return.",
+                "legend": [
+                    "The learning curve — teams adapting workflow and judgement",
+                    "The verification tax — time spent reviewing AI output",
+                    "Pipeline adaptation — testing, review and approval absorbing higher volume"
+                ],
+                "caption": "Framework: DORA, The ROI of AI-assisted Software Development (2026.1), with its ROI calculator at dora.dev/roi-ai-report. DORA advises budgeting for the dip explicitly. Shortening the trough is worth more than any licence discount, because every extra month below baseline pushes payback further out.",
+                "width": "wide"
+            },
+            {
+                "type": "checklist",
+                "anchor": "self-check",
+                "bg": "white",
+                "eyebrow": "Run this yourself",
+                "title": "Five numbers every engineering leader should be able to answer",
+                "text": "No call required. If you cannot answer four of these five from data rather than impressions, you are measuring adoption, not value.",
+                "items": [
+                    {
+                        "question": "What was your lead time for changes the month before your AI licences activated?",
+                        "why": "Without a pre-adoption baseline, every claim of improvement since is an anecdote. If your telemetry does not go back that far, a retrospective boundary from activation dates is the next best thing."
+                    },
+                    {
+                        "question": "How long does a pull request wait for its first review — and has that grown since?",
+                        "why": "Review queues are where AI-driven volume most often turns into delay rather than delivery. This is the single most diagnostic number on this list."
+                    },
+                    {
+                        "question": "Has your change failure rate moved since adoption?",
+                        "why": "AI adoption is associated with higher throughput and higher delivery instability at the same time. Reporting speed without this number tells you half the story."
+                    },
+                    {
+                        "question": "What share of your merged changes were AI-assisted — and how do you know?",
+                        "why": "Git does not record provenance. If nobody captures it, every statement attributing an outcome to AI is guesswork."
+                    },
+                    {
+                        "question": "Has code churn or duplication risen?",
+                        "why": "GitClear’s analysis of 211 million changed lines (2020–2024) found code churn and copy-pasted code rising as AI assistants spread, while refactoring fell (GitClear, AI Copilot Code Quality, 2025). It is deferred cost that no velocity metric will show you."
+                    }
+                ],
+                "foot_text": "If four of these are hard to answer, that is the engagement — not a failing. We start by making them answerable from your own systems.",
+                "foot_label": "Book a discovery call",
+                "foot_url": "contact/index.html#booking-form"
+            },
+            {
+                "eyebrow": "Recent Work",
+                "title": "Verified Production Deployments",
+                "text": "Anonymised engagements with before-and-after metrics.",
+                "limit": 3,
+                "bg": "ice",
+                "type": "cases"
+            },
+            {
+                "type": "cards",
+                "anchor": "products",
+                "bg": "white",
+                "columns": "3",
+                "eyebrow": "Product Suite",
+                "title": "The Platforms Behind the Practice",
+                "text": "Consultants leave; software stays. Every engagement is backed by products we build and operate ourselves — and each one is available on its own.",
+                "items": [
+                    {
+                        "icon": "fact_check",
+                        "tag": "Assess",
+                        "title": "Leap Assess",
+                        "text": "Skills and aptitude discovery: age-banded assessment instruments with visual report cards — interest, confidence and opportunity mapped per person before any program begins.",
+                        "link_label": "Visit Assess",
+                        "link_url": "https://assess.thefinalleap.top"
+                    },
+                    {
+                        "icon": "speed",
+                        "tag": "Excellence",
+                        "title": "Engineering Excellence",
+                        "text": "Delivery telemetry and DORA-style scorecards that benchmark engineering teams, surface bottlenecks and track improvement quarter over quarter.",
+                        "link_label": "Visit Excellence",
+                        "link_url": "https://excellence.thefinalleap.top"
+                    },
+                    {
+                        "icon": "cycle",
+                        "tag": "AI SDLC",
+                        "title": "AI SDLC",
+                        "text": "An AI-first software development lifecycle: the gates, guardrails and review patterns for shipping with AI in the loop, codified into a working toolkit.",
+                        "link_label": "Visit AI SDLC",
+                        "link_url": "https://aisdlc.thefinalleap.top"
+                    },
+                    {
+                        "icon": "rocket_launch",
+                        "tag": "Studio",
+                        "title": "Leap Discovery Studio",
+                        "text": "A playful discovery arcade for young learners — games, challenges and leaderboards that introduce science, coding and AI early, with tracks for schools, parents and sponsors.",
+                        "link_label": "Visit Studio",
+                        "link_url": "https://studio.thefinalleap.top"
+                    },
+                    {
+                        "icon": "school",
+                        "tag": "Academy",
+                        "title": "Leap Academy",
+                        "text": "A self-paced learning platform with structured paths, quizzes, hands-on projects, peer review, mock interviews and verifiable certificates.",
+                        "link_label": "Visit Academy",
+                        "link_url": "https://academy.thefinalleap.top"
+                    },
+                    {
+                        "icon": "hub",
+                        "tag": "LeapStars",
+                        "title": "LeapStars",
+                        "text": "A standard tool for setting up MLM-style, multi-tier referral offerings: enrol members, define tiers, and track referrals and payouts end to end.",
+                        "link_label": "Visit LeapStars",
+                        "link_url": "https://leapstars.thefinalleap.top"
+                    }
+                ]
+            },
+            {
+                "eyebrow": "Client Voices",
+                "title": "What Engineering Leaders Say",
+                "tag": "home",
+                "limit": 3,
+                "background_image": "assets/img/teamwork-pixabay.jpg",
+                "background_alt": "Colleagues discussing their work around a laptop",
+                "type": "testimonials"
+            },
+            {
+                "eyebrow": "Latest Insights",
+                "title": "Field Notes From the Engineering Floor",
+                "limit": 3,
+                "bg": "ice",
+                "type": "posts"
+            },
+            {
+                "title": "Ready to Take the Leap?",
+                "text": "Book a 30-minute discovery call — we'll tell you honestly whether AI adoption will move the needle for your team, and how to measure it if it does.",
+                "button_label": "Book a Discovery Call",
+                "button_url": "contact/index.html#booking-form",
+                "type": "cta"
+            }
+        ],
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "hero_eyebrow": "",
+        "hero_title": "",
+        "hero_text": "",
+        "seo_title": "AI Adoption Consulting & Engineering Training | The Final Leap"
+    },
+    {
+        "title": "About Us | The Final Leap",
+        "description": "Meet The Final Leap: a practitioner-led firm delivering enterprise AI adoption consulting and engineering excellence programs with measurable outcomes.",
+        "hero_eyebrow": "",
+        "hero_title": "",
+        "hero_text": "",
+        "hero_image": "",
+        "hero_image_alt": "",
+        "sections": [
+            {
+                "eyebrow": "About The Final Leap",
+                "title": "Engineers Who Close the Gap Between AI Adoption and AI Value",
+                "highlight": "",
+                "text": "We are a practitioner-led firm of software engineers, architects and trainers helping enterprise engineering teams turn AI spend into verified delivery outcomes.",
+                "buttons": [
+                    {
+                        "label": "Meet our consulting tracks",
+                        "url": "consulting/",
+                        "style": "primary"
+                    },
+                    {
+                        "label": "Work with us",
+                        "url": "careers/",
+                        "style": "outline"
+                    }
+                ],
+                "background_image": "assets/img/teamwork-pixabay.jpg",
+                "background_alt": "Colleagues collaborating during a working session",
+                "badges": [],
+                "image": "assets/img/dashboard.png",
+                "image_alt": "Engineering verification dashboard",
+                "image_caption": "",
+                "stats": [],
+                "anchor": "",
+                "type": "hero"
+            },
+            {
+                "eyebrow": "Our Story",
+                "title": "Why We Are Called \"The Final Leap\"",
+                "body": "Every enterprise has made the **first leap**: buying licences and starting pilots. The **final leap** is the hard one — from experiments to production systems that measurably change how fast and how safely software ships.\n\nWe built The Final Leap because we kept seeing the same pattern: high adoption, little proof. Our answer is empirical — instrument first, change second, measure again.",
+                "bullets": [],
+                "image": "assets/img/teamwork-pixabay.jpg",
+                "image_alt": "Colleagues sharing ideas around a laptop during a working session",
+                "image_side": "right",
+                "button_label": "",
+                "button_url": "",
+                "bg": "white",
+                "anchor": "",
+                "type": "split"
+            },
+            {
+                "title": "",
+                "items": [
+                    {
+                        "value": "~90%",
+                        "label": "of technology professionals use AI at work",
+                        "note": "DORA, 2025",
+                        "image": "assets/img/teamwork-pixabay.jpg",
+                        "image_alt": "Colleagues collaborating around a laptop"
+                    },
+                    {
+                        "value": "~6%",
+                        "label": "of organisations are AI high performers",
+                        "note": "McKinsey, 2026",
+                        "image": "assets/img/delivery-analytics-pixabay.jpg",
+                        "image_alt": "Analyst reviewing engineering delivery metrics on a laptop"
+                    },
+                    {
+                        "value": "84+",
+                        "label": "engineering assessments completed",
+                        "note": "",
+                        "image": "assets/img/consulting-team-meeting-pixabay.jpg",
+                        "image_alt": "A team reviewing engineering assessment plans"
+                    }
+                ],
+                "bg": "ice",
+                "anchor": "",
+                "type": "stats"
+            },
+            {
+                "eyebrow": "What We Believe",
+                "title": "Three Principles Behind Every Engagement",
+                "text": "",
+                "columns": "3",
+                "items": [
+                    {
+                        "icon": "query_stats",
+                        "tag": "",
+                        "title": "Empirical Proof",
+                        "image": "",
+                        "image_alt": "",
+                        "text": "If it cannot be measured against a baseline, it did not happen. Every program ships with telemetry.",
+                        "link_label": "",
+                        "link_url": ""
+                    },
+                    {
+                        "icon": "code",
+                        "tag": "",
+                        "title": "Forward-Deployed Code",
+                        "image": "",
+                        "image_alt": "",
+                        "text": "We work in your repositories and pipelines, alongside your engineers, not from the sidelines.",
+                        "link_label": "",
+                        "link_url": ""
+                    },
+                    {
+                        "icon": "account_balance",
+                        "tag": "",
+                        "title": "BFSI-Grade Governance",
+                        "image": "",
+                        "image_alt": "",
+                        "text": "Our practices are shaped by regulated environments, where evidence and auditability are non-negotiable.",
+                        "link_label": "",
+                        "link_url": ""
+                    }
+                ],
+                "bg": "white",
+                "anchor": "",
+                "type": "cards"
+            },
+            {
+                "eyebrow": "Leadership",
+                "title": "Led by Practitioners, Not Salespeople",
+                "body": "Our principals have designed inference architectures, run engineering-excellence programs and led delivery in banks, SaaS platforms and cloud providers.\n\nWhen you speak to us, you speak to the engineers who will do the work.",
+                "bullets": [
+                    "Direct access to senior partners",
+                    "Practitioners embedded with your teams",
+                    "Transparent scoping before any retainer"
+                ],
+                "image": "assets/img/process-4-step.png",
+                "image_alt": "Four-step engagement process",
+                "image_side": "left",
+                "button_label": "",
+                "button_url": "",
+                "bg": "ice",
+                "anchor": "",
+                "type": "split"
+            },
+            {
+                "eyebrow": "Credentials & Fluency",
+                "title": "Where Our Depth Comes From",
+                "text": "",
+                "columns": "4",
+                "items": [
+                    {
+                        "icon": "school",
+                        "tag": "",
+                        "title": "Engineering Leadership",
+                        "image": "",
+                        "image_alt": "",
+                        "text": "Decades running delivery for large engineering organizations.",
+                        "link_label": "",
+                        "link_url": ""
+                    },
+                    {
+                        "icon": "hub",
+                        "tag": "",
+                        "title": "AI Systems",
+                        "image": "",
+                        "image_alt": "",
+                        "text": "Retrieval, agents, evaluation and guardrails in production.",
+                        "link_label": "",
+                        "link_url": ""
+                    },
+                    {
+                        "icon": "verified_user",
+                        "tag": "",
+                        "title": "Compliance",
+                        "image": "",
+                        "image_alt": "",
+                        "text": "SOC 2, DORA and regulated-industry delivery experience.",
+                        "link_label": "",
+                        "link_url": ""
+                    },
+                    {
+                        "icon": "groups",
+                        "tag": "",
+                        "title": "Teaching",
+                        "image": "",
+                        "image_alt": "",
+                        "text": "Hands-on cohorts for thousands of engineers.",
+                        "link_label": "",
+                        "link_url": ""
+                    }
+                ],
+                "bg": "white",
+                "anchor": "",
+                "type": "cards"
+            },
+            {
+                "eyebrow": "The Team",
+                "title": "People You Will Work With",
+                "text": "Our capable team",
+                "background_image": "assets/img/consulting-team-meeting-pixabay.jpg",
+                "background_alt": "A team discussing project plans around a meeting table",
+                "members": [
+                    {
+                        "name": "Kumar Abhishek Shahi",
+                        "role": "Co-Founder",
+                        "bio": "Author of Don't Merge That, The AI Engineer's Playbook, The Bank AI Playbook and The Engineering Head's Handbook. Leads our methodology and executive role programs.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "name": "Madhu Choudhary",
+                        "role": "Founding Partner & Lead Systems Architect",
+                        "bio": "Designs measurement frameworks and leads flagship engagements.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "name": "Akanksha Singh",
+                        "role": "Head of Learning Systems",
+                        "bio": "Builds the curriculum and assessment approach behind our training tracks.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "name": "Ankita Singh",
+                        "role": "Analytics and Value Engineering",
+                        "bio": "Turns delivery telemetry into executive scorecards.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "name": "Satyaprakash Tiwari",
+                        "role": "Director, Delivery Assurance",
+                        "bio": "Owns quality, governance and audit readiness across engagements.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "name": "Yash Singh",
+                        "role": "Principal Architect, Regulated Systems",
+                        "bio": "Architects compliant AI services for financial institutions.",
+                        "image": "",
+                        "image_alt": ""
+                    }
+                ],
+                "bg": "white",
+                "anchor": "",
+                "type": "team"
+            },
+            {
+                "type": "cards",
+                "anchor": "books",
+                "bg": "ice",
+                "columns": "2",
+                "eyebrow": "From Our Co-Founder",
+                "title": "Books Written at the Engineering Floor",
+                "text": "Our methods are published, not proprietary. These titles by co-founder Kumar Abhishek Shahi distil the same practices we deploy in engagements — and two of them power our executive role programs.",
+                "items": [
+                    {
+                        "icon": "menu_book",
+                        "tag": "Book",
+                        "title": "Don't Merge That",
+                        "text": "A field guide to code review in the AI era: the defects, risks and design smells to catch before a pull request merges — and how to keep review quality up when machines write more of the code."
+                    },
+                    {
+                        "icon": "auto_stories",
+                        "tag": "Book",
+                        "title": "The AI Engineer's Playbook",
+                        "text": "The working engineer's manual for the AI era: patterns, workflows and judgement calls for building with — and alongside — AI systems, from prompt to production."
+                    },
+                    {
+                        "icon": "account_balance",
+                        "tag": "Book",
+                        "title": "The Bank AI Playbook",
+                        "text": "How a bank runs AI properly, told through a fictional global bank: use-case value ledgers, model governance, fairness, regulatory readiness and the board conversation. The companion to our Head of AI Program."
+                    },
+                    {
+                        "icon": "engineering",
+                        "tag": "Book",
+                        "title": "The Engineering Head's Handbook",
+                        "text": "The operating manual for a Head of Engineering, told through a fictional 300-engineer organization: budgets, vendors, telemetry, incidents and operating reviews. The companion to our Head of Engineering Program."
+                    }
+                ]
+            },
+            {
+                "eyebrow": "In Their Words",
+                "title": "What Clients Say About Working With Us",
+                "text": "",
+                "tag": "about",
+                "limit": 3,
+                "background_image": "",
+                "background_alt": "",
+                "bg": "ice",
+                "anchor": "",
+                "type": "testimonials"
+            },
+            {
+                "title": "Ready to Take the Leap?",
+                "text": "Book a 30-minute discovery call — we'll tell you honestly whether AI adoption will move the needle for your team, and how to measure it if it does.",
+                "button_label": "Book a Discovery Call",
+                "button_url": "contact/index.html#booking-form",
+                "button2_label": "",
+                "button2_url": "",
+                "background_image": "",
+                "background_alt": "",
+                "anchor": "",
+                "type": "cta"
+            }
+        ],
+        "status": "published",
+        "slug": "about-us",
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "seo_title": "About The Final Leap | Practitioner-Led AI Engineering Firm",
+        "noindex": false,
+        "kind": "sections",
+        "system": true
+    },
+    {
+        "title": "Consulting | The Final Leap",
+        "description": "AI adoption and value consulting plus engineering excellence consulting, built to show AI tooling investment in delivery metrics, not just usage dashboards.",
+        "hero_eyebrow": "",
+        "hero_title": "",
+        "hero_text": "",
+        "hero_image": "",
+        "hero_image_alt": "",
+        "sections": [
+            {
+                "eyebrow": "Consulting",
+                "title": "Two Tracks. One Goal:",
+                "highlight": "Measurable AI Value.",
+                "text": "We pair AI adoption strategy with engineering-excellence benchmarking so your tooling investment shows up in delivery metrics — not just usage dashboards.",
+                "buttons": [
+                    {
+                        "label": "Book a Discovery Call",
+                        "url": "contact/index.html#booking-form",
+                        "style": "primary"
+                    },
+                    {
+                        "label": "See our methodology",
+                        "url": "methodology/",
+                        "style": "outline"
+                    }
+                ],
+                "background_image": "assets/img/analytics-charts-pixabay.jpg",
+                "background_alt": "Analyst reviewing growth charts on a laptop",
+                "badges": [],
+                "image": "",
+                "image_alt": "",
+                "image_caption": "",
+                "stats": [
+                    {
+                        "value": "~90%",
+                        "label": "Use AI at work",
+                        "note": "DORA, 2025",
+                        "image": "",
+                        "image_alt": "Engineering colleagues collaborating around a laptop"
+                    },
+                    {
+                        "value": "~6%",
+                        "label": "Are AI high performers",
+                        "note": "McKinsey, 2026",
+                        "image": "",
+                        "image_alt": "Analyst reviewing delivery performance charts"
+                    },
+                    {
+                        "value": "4",
+                        "label": "DORA metrics tracked",
+                        "note": "Before and after rollout",
+                        "image": "",
+                        "image_alt": "Software developer working at a source-code monitor"
+                    },
+                    {
+                        "value": "2",
+                        "label": "Auxiliary tracks",
+                        "note": "Run alone or together",
+                        "image": "",
+                        "image_alt": "Instructor presenting beside a whiteboard"
+                    }
+                ],
+                "anchor": "",
+                "type": "hero"
+            },
+            {
+                "eyebrow": "Consulting Tracks",
+                "title": "Choose the Engagement That Fits Your Stage",
+                "text": "Each track has its own detailed page with phases, deliverables and outcomes.",
+                "bg": "white",
+                "anchor": "",
+                "type": "services"
+            },
+            {
+                "type": "diagram",
+                "anchor": "lead-time-split",
+                "bg": "ice",
+                "eyebrow": "Where the time goes",
+                "title": "The constraint is usually the queue, not the keyboard",
+                "text": "Decomposing lead time by stage is what turns 'delivery feels slow' into a funded, specific piece of work.",
+                "image": "assets/img/art/review-queue.svg",
+                "image_alt": "A horizontal bar splitting lead time into writing, waiting for first review, review cycles, CI and approval, and release, with the waiting segment dominant.",
+                "legend": [
+                    "AI raises the arrival rate of changes",
+                    "Reviewer capacity rarely moves with it",
+                    "The gap shows up as lead time, not as unhappiness"
+                ],
+                "caption": "Illustrative decomposition. Your own split is measured in week three, per team, from your own systems.",
+                "width": "wide"
+            },
+            {
+                "eyebrow": "Illustrative composite",
+                "title": "What Before & After Can Look Like",
+                "text": "An illustrative composite from a low-performing starting tier, not a client result and not a forecast. Your own before-and-after is measured from your systems against your own baseline.",
+                "image": "assets/img/art/before-after-benchmark.svg",
+                "image_alt": "Four delivery metrics shown before and after: deployment frequency, lead time for changes, change failure rate and time to restore service.",
+                "stats": [
+                    {
+                        "value": "+608%",
+                        "label": "Deployment frequency",
+                        "note": "",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "value": "-85%",
+                        "label": "Lead time for changes",
+                        "note": "",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "value": "-82%",
+                        "label": "Change failure rate",
+                        "note": "",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "value": "-87%",
+                        "label": "Time to restore service",
+                        "note": "",
+                        "image": "",
+                        "image_alt": ""
+                    }
+                ],
+                "bg": "ice",
+                "anchor": "",
+                "type": "figure"
+            },
+            {
+                "eyebrow": "Better Together",
+                "title": "How the Two Tracks Combine",
+                "text": "Many clients run both tracks as a single continuous cycle.",
+                "items": [
+                    {
+                        "kicker": "Weeks 1–3",
+                        "title": "Assess & Baseline",
+                        "text": "Readiness audit plus DORA baseline from source systems.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "kicker": "Weeks 3–6",
+                        "title": "Frame & Instrument",
+                        "text": "Value-measurement framework and delivery telemetry go live.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "kicker": "Weeks 6–12",
+                        "title": "Remove Bottlenecks",
+                        "text": "Playbooks and pipeline fixes implemented with your teams.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "kicker": "Ongoing",
+                        "title": "Scorecard & Cadence",
+                        "text": "Quarterly executive reviews against the baseline.",
+                        "image": "",
+                        "image_alt": ""
+                    }
+                ],
+                "bg": "white",
+                "anchor": "",
+                "type": "steps"
+            },
+            {
+                "eyebrow": "Client Voices",
+                "title": "Results Our Clients Report",
+                "text": "",
+                "tag": "consulting",
+                "limit": 3,
+                "background_image": "",
+                "background_alt": "",
+                "bg": "white",
+                "anchor": "",
+                "type": "testimonials"
+            },
+            {
+                "type": "evidence",
+                "anchor": "evidence-band",
+                "bg": "white",
+                "eyebrow": "The measured gap",
+                "title": "The problem both tracks exist to solve",
+                "text": "Adoption is universal; measurable value is not. These are the numbers we open a discovery call with.",
+                "items": [
+                    {
+                        "figure": "~90%",
+                        "claim": "of technology professionals report using AI at work, at a median of about two hours a day.",
+                        "source": "DORA, State of AI-assisted Software Development (2025)",
+                        "source_url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report",
+                        "accent": 0
+                    },
+                    {
+                        "figure": "37%",
+                        "claim": "of respondents attribute at least some EBIT impact to their organisation’s use of AI — about the same share as a year earlier.",
+                        "source": "McKinsey, The State of AI (2026)",
+                        "source_url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+                        "accent": 0
+                    },
+                    {
+                        "figure": "~6%",
+                        "claim": "are AI high performers: 5% or more of EBIT attributable to AI, with impact they describe as significant. The share has stayed flat.",
+                        "source": "McKinsey, The State of AI (2026)",
+                        "source_url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+                        "accent": 1
+                    },
+                    {
+                        "figure": "~95%",
+                        "claim": "of enterprise generative-AI pilots produce no measurable effect on the P&L.",
+                        "source": "MIT Project NANDA, The GenAI Divide (2025)",
+                        "source_url": "https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/",
+                        "accent": 0
+                    }
+                ],
+                "note": "The diagnosis is the same in all three: the gap is not model quality. It is integration, measurement and workflow design — which is exactly the work we do."
+            },
+            {
+                "eyebrow": "FAQ",
+                "title": "Consulting Questions, Answered",
+                "items": [
+                    {
+                        "q": "How long does an engagement take?",
+                        "a": "Most assessments and frameworks take 8–12 weeks; full engineering-excellence programs run 10–16 weeks. Many clients continue on a quarterly scorecard cadence."
+                    },
+                    {
+                        "q": "Do you work with regulated organizations?",
+                        "a": "Yes. Much of our experience is in banking, insurance and critical infrastructure, and we work under NDA inside your security boundary. We map AI controls to the frameworks your auditors use, such as the NIST AI Risk Management Framework, ISO/IEC 42001, RBI’s FREE-AI framework, US model-risk guidance SR 26-2 and the EU AI Act."
+                    },
+                    {
+                        "q": "Can we combine consulting with training?",
+                        "a": "Absolutely. Consulting identifies the skills gaps; our training tracks close them, and the same metrics measure both."
+                    }
+                ],
+                "bg": "ice",
+                "anchor": "",
+                "type": "faq"
+            },
+            {
+                "title": "Ready to Measure the Impact of Your AI Tooling?",
+                "text": "Book a 30-minute discovery call — we'll tell you honestly whether AI adoption will move the needle for your team, and how to measure it if it does.",
+                "button_label": "Book a Discovery Call",
+                "button_url": "contact/index.html#booking-form",
+                "button2_label": "",
+                "button2_url": "",
+                "background_image": "assets/img/consulting-team-meeting-pixabay.jpg",
+                "background_alt": "Business colleagues discussing an engineering engagement",
+                "anchor": "",
+                "type": "cta"
+            }
+        ],
+        "status": "published",
+        "slug": "consulting",
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "kind": "sections",
+        "system": true,
+        "seo_title": "AI Adoption & Engineering Excellence Consulting | The Final Leap"
+    },
+    {
+        "title": "Training Programs | The Final Leap",
+        "description": "Four hands-on engineering training tracks: FDE Launchpad, AI Specialist, 10x Engineer and Leadership, delivered as cohorts tailored to your stack.",
+        "hero_eyebrow": "",
+        "hero_title": "",
+        "hero_text": "",
+        "hero_image": "",
+        "hero_image_alt": "",
+        "sections": [
+            {
+                "eyebrow": "Training Programs",
+                "title": "Hands-On Engineering Training That Moves",
+                "highlight": "Delivery Metrics",
+                "text": "Four tracks built around real repositories, real pipelines and measurable outcomes — not slide decks and certificates.",
+                "buttons": [
+                    {
+                        "label": "Explore the tracks",
+                        "url": "training/index.html#courses",
+                        "style": "primary"
+                    },
+                    {
+                        "label": "Talk to us",
+                        "url": "contact/index.html#booking-form",
+                        "style": "outline"
+                    }
+                ],
+                "background_image": "assets/img/engineering-training-pixabay.jpg",
+                "background_alt": "Instructor explaining a topic beside a whiteboard",
+                "badges": [],
+                "image": "",
+                "image_alt": "",
+                "image_caption": "",
+                "stats": [
+                    {
+                        "value": "4 wks",
+                        "label": "Measured on lead time",
+                        "note": "FDE Launchpad",
+                        "image": "",
+                        "image_alt": "Software engineer working at a monitor displaying code"
+                    },
+                    {
+                        "value": "8 wks",
+                        "label": "Measured on change failure rate",
+                        "note": "AI Specialist",
+                        "image": "",
+                        "image_alt": "A security lock on a laptop keyboard"
+                    },
+                    {
+                        "value": "6 wks",
+                        "label": "Measured on deployment frequency",
+                        "note": "10x Engineer",
+                        "image": "",
+                        "image_alt": "Charts tracking engineering delivery performance"
+                    },
+                    {
+                        "value": "4 wks",
+                        "label": "Measured on value attribution",
+                        "note": "Leadership",
+                        "image": "",
+                        "image_alt": "Engineering leaders reviewing a project together"
+                    }
+                ],
+                "anchor": "",
+                "type": "hero"
+            },
+            {
+                "eyebrow": "Operational Framework",
+                "title": "How Every Cohort Runs",
+                "text": "A four-step loop applied to each track.",
+                "image": "assets/img/process-4-step.png",
+                "image_alt": "Four-step training framework",
+                "stats": [],
+                "bg": "ice",
+                "anchor": "",
+                "type": "figure"
+            },
+            {
+                "eyebrow": "Method",
+                "title": "Assess, Teach, Apply, Measure",
+                "text": "",
+                "items": [
+                    {
+                        "kicker": "Step 1",
+                        "title": "Skills & Baseline Assessment",
+                        "text": "Map each engineer and team against a skills matrix and capture delivery baselines.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "kicker": "Step 2",
+                        "title": "Instructor-Led Labs",
+                        "text": "Hands-on sessions taught by practitioners, using your stack wherever possible.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "kicker": "Step 3",
+                        "title": "Apply on Real Work",
+                        "text": "Capstones run in real repositories, with pairing and review.",
+                        "image": "",
+                        "image_alt": ""
+                    },
+                    {
+                        "kicker": "Step 4",
+                        "title": "Measure Outcomes",
+                        "text": "Re-run the baseline and report improvements against the agreed delivery metrics.",
+                        "image": "",
+                        "image_alt": ""
+                    }
+                ],
+                "bg": "white",
+                "anchor": "",
+                "type": "steps"
+            },
+            {
+                "eyebrow": "Programs",
+                "title": "Find the Right Track for Your Team",
+                "text": "Each course has a full curriculum, outcomes, prerequisites and FAQs on its own page. The Leadership Track extends into role-specific executive programs below.",
+                "matrix": true,
+                "bg": "ice",
+                "anchor": "courses",
+                "type": "courses"
+            },
+            {
+                "type": "cards",
+                "anchor": "executive-programs",
+                "bg": "white",
+                "columns": "2",
+                "eyebrow": "Leadership Track · Role-Specific Programs",
+                "title": "Executive Programs for Your Next Engineering & AI Leaders",
+                "text": "Two immersive programs that extend the Leadership Track for named roles. Built around our co-founder's published handbooks and their companion role-simulation workspaces, participants run a realistic organization — inbox, budgets, vendors, incidents and board reviews — before they run yours.",
+                "items": [
+                    {
+                        "icon": "engineering",
+                        "tag": "Role Program",
+                        "title": "Head of Engineering Program",
+                        "image": "assets/img/teamwork-pixabay.jpg",
+                        "image_alt": "Engineering leaders collaborating around a laptop",
+                        "text": "For current and future Heads of Engineering. Take charge of a simulated 300-engineer organization: budget and run-vs-change trade-offs, vendor and contract decisions, DORA and DevEx telemetry, incident and operating reviews — 50+ graded missions ending in a board-ready operating review.",
+                        "link_label": "Discuss a cohort",
+                        "link_url": "contact/index.html#booking-form"
+                    },
+                    {
+                        "icon": "psychology",
+                        "tag": "Role Program",
+                        "title": "Head of AI Program",
+                        "image": "assets/img/delivery-analytics-pixabay.jpg",
+                        "image_alt": "Delivery analytics charts reviewed on a laptop",
+                        "text": "For leaders stepping into Head of AI or AI Centre-of-Excellence roles. Run a simulated enterprise AI portfolio: use-case intake and value ledger, model governance and fairness, regulatory readiness, vendor evaluation and incident response — mission-based, scored against rubrics, ending in a board value pack.",
+                        "link_label": "Discuss a cohort",
+                        "link_url": "contact/index.html#booking-form"
+                    }
+                ]
+            },
+            {
+                "type": "matrix",
+                "anchor": "leadership-pathways",
+                "bg": "ice",
+                "eyebrow": "Who These Programs Serve",
+                "title": "One Role Standard, Four Entry Points",
+                "text": "The same destination, tuned to where each person starts. Every pathway opens with a baseline assessment and closes with the same evidence: graded missions and a board-ready capstone.",
+                "headers": "Pathway | Who it serves | Emphasis | Typical shape",
+                "rows": [
+                    "Accelerate | High-potential employees on an accelerated path to the role | Stretch missions, curveball scenarios, executive exposure | Full program at a compressed cadence, with sponsor reviews",
+                    "Prepare | Strong performers identified for the role but not ready yet | Foundations first — finance, people, vendors, governance | Extended runway with milestone gates before advanced missions",
+                    "Support | Leaders already in the seat who need structured support | Targeted gaps from the baseline, applied to their live role | Modular — only the missions the baseline says they need",
+                    "Transition | New or external hires stepping into the role | The first 90 days — org, budget, operating rhythm | Onboarding sprint ending in a 90-day operating plan"
+                ],
+                "note": "Placement is decided by the baseline assessment, not by title. Both programs plug into existing succession-planning and high-potential frameworks, and report progress back to sponsors."
+            },
+            {
+                "type": "split",
+                "anchor": "assessment-readiness",
+                "bg": "white",
+                "eyebrow": "Test Readiness",
+                "title": "Online Assessment Readiness",
+                "body": "Hiring rounds, internal mobility and client onboarding increasingly begin with a **timed online coding test** — and strong engineers fail them for avoidable reasons: unfamiliar formats, time pressure and untrained problem patterns.\n\nOur readiness practice environment mirrors the conditions of industry screening platforms such as Codility and HackerRank, so candidates walk in having already done it — under the clock, in a real editor, with real scoring.",
+                "bullets": [
+                    "Timed practice runs that reproduce real screening-test conditions",
+                    "Question patterns mapped to industry assessment platforms",
+                    "Automatic scoring with per-attempt feedback",
+                    "A readiness report per candidate: speed, accuracy and gap areas",
+                    "Cohort mode for companies and universities preparing groups at scale"
+                ],
+                "image": "assets/img/learning-at-keyboard-pixabay.jpg",
+                "image_alt": "Engineer practising coding exercises at a keyboard",
+                "image_side": "right",
+                "button_label": "Get your team test-ready",
+                "button_url": "contact/index.html#booking-form"
+            },
+            {
+                "type": "cards",
+                "anchor": "start-free",
+                "bg": "ice",
+                "columns": "2",
+                "eyebrow": "For Individuals & Students",
+                "title": "Not an Enterprise? Start Free Today",
+                "text": "The same engineering standards, open to everyone. Two free doors into The Final Leap.",
+                "items": [
+                    {
+                        "icon": "map",
+                        "tag": "Free",
+                        "title": "Student Starting Point",
+                        "text": "A free 90-day AI engineer roadmap delivered to your inbox, free live classes every Saturday and Sunday evening (IST), and the AI Job-Ready Sprint cohort for students and early-career engineers.",
+                        "link_label": "Go to the starting point",
+                        "link_url": "start/"
+                    },
+                    {
+                        "icon": "school",
+                        "tag": "Free",
+                        "title": "Free Leap Friday Courses",
+                        "text": "A growing library of free, self-paced courses — Math for AI, GenAI System Design and more — with a fresh list every Friday. No sign-up, no cost: pick a course and start learning.",
+                        "link_label": "Browse free courses",
+                        "link_url": "free/"
+                    }
+                ]
+            },
+            {
+                "eyebrow": "Participants",
+                "title": "What Learners Say",
+                "text": "",
+                "tag": "training",
+                "limit": 3,
+                "background_image": "",
+                "background_alt": "",
+                "bg": "white",
+                "anchor": "",
+                "type": "testimonials"
+            },
+            {
+                "type": "matrix",
+                "anchor": "training-evaluation",
+                "bg": "ice",
+                "eyebrow": "How we prove training worked",
+                "title": "Evaluated at four levels, not by completion certificates",
+                "text": "Levels 3 and 4 are where most training evaluation dies, because they need data from outside the training function. The telemetry built during a consulting engagement is that data.",
+                "headers": "Level | What is measured | Instrument | When",
+                "rows": [
+                    "4 · Results | Delivery outcomes for the participant's team, against its own baseline | Scorecard metrics: lead time, change failure rate, review latency, churn | Baseline, +1 quarter, +2 quarters",
+                    "3 · Behaviour | Whether practice actually changed in real work | Review-artefact audit of 20 pull requests per participant, before and after | +4 and +12 weeks",
+                    "2 · Learning | Capability, not recall | Practical assessment on your own codebase, scored against a published rubric | End of each module",
+                    "1 · Reaction | Relevance and usability, not enjoyment | Five-item survey: \"I can use this on Monday\" | Each module"
+                ],
+                "note": "Model: Kirkpatrick's four levels, designed backwards from Level 4. Training is one intervention among several, so it is attributed jointly in the register and never claimed as the sole cause of a delivery improvement."
+            },
+            {
+                "eyebrow": "FAQ",
+                "title": "Training Questions, Answered",
+                "items": [
+                    {
+                        "q": "Can you deliver on-site or virtually?",
+                        "a": "Both. Cohorts run on-site or virtually across APAC, EMEA and Americas time zones."
+                    },
+                    {
+                        "q": "Can the training use our own codebase?",
+                        "a": "Yes. Enterprise cohorts are tailored to your stack, compliance bounds and repository maturity."
+                    },
+                    {
+                        "q": "How do you prove the training worked?",
+                        "a": "We agree delivery metrics up front, capture a baseline, and report before/after results to your leadership."
+                    },
+                    {
+                        "q": "Can we mix tracks across roles?",
+                        "a": "Yes — many organizations send engineers to FDE Launchpad or 10x Engineer while leaders attend the Leadership Track."
+                    },
+                    {
+                        "q": "Do you run programs for specific roles like Head of Engineering or Head of AI?",
+                        "a": "Yes. Two role-specific executive programs extend the Leadership Track. Participants run a realistic simulated organization through graded missions — budgets, vendors, governance, incidents and board reviews. They serve high-potential employees on an accelerated path, people identified for the role but not ready yet, leaders already in post who need structured support, and new hires in transition."
+                    },
+                    {
+                        "q": "Can you prepare engineers for online coding assessments?",
+                        "a": "Yes — Online Assessment Readiness is a timed practice environment that mirrors industry screening tests, with automatic scoring and a per-candidate readiness report. It works for hiring preparation, internal mobility and university cohorts."
+                    }
+                ],
+                "bg": "ice",
+                "anchor": "",
+                "type": "faq"
+            },
+            {
+                "type": "newsletter",
+                "title": "Executive Engineering Briefing",
+                "text": "Monthly field telemetry, benchmarks and architectural post-mortems. No sponsored content.",
+                "anchor": "subscribe"
+            },
+            {
+                "title": "Upskill Your Engineering Organization for the AI Era",
+                "text": "We deploy cohorts custom-tailored to your technical stack, compliance bounds, and repository maturity. Speak directly with our lead engineering partners.",
+                "button_label": "Book a Discovery Call",
+                "button_url": "contact/index.html#booking-form",
+                "button2_label": "",
+                "button2_url": "",
+                "background_image": "assets/img/consulting-team-meeting-pixabay.jpg",
+                "background_alt": "A team discussing an engagement around a meeting table",
+                "anchor": "",
+                "type": "cta"
+            }
+        ],
+        "status": "published",
+        "slug": "training",
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "kind": "sections",
+        "system": true,
+        "seo_title": "Hands-On AI Engineering Training Programs | The Final Leap"
+    },
+    {
+        "slug": "contact",
+        "title": "Contact | The Final Leap",
+        "description": "Book a discovery call with a senior practitioner at The Final Leap and tell us about your team's AI adoption and engineering challenges.",
+        "status": "published",
+        "kind": "sections",
+        "system": true,
+        "sections": [
+            {
+                "eyebrow": "Direct Technical Advisory",
+                "title": "Let's Talk About Your Team's AI Gap",
+                "text": "Book a 30-minute discovery call with a senior practitioner, or send a message — we respond within one business day.",
+                "background_image": "assets/img/consulting-team-meeting-pixabay.jpg",
+                "background_alt": "Colleagues discussing a technical project in a meeting",
+                "type": "contact_form"
+            },
+            {
+                "bg": "ice",
+                "eyebrow": "Global Presence",
+                "title": "Where to Find Us",
+                "text": "Four hubs across the Americas, Europe, Asia and Oceania for follow-the-sun delivery.",
+                "type": "offices"
+            },
+            {
+                "eyebrow": "Before You Write",
+                "title": "Common Questions",
+                "items": [
+                    {
+                        "q": "What happens on the discovery call?",
+                        "a": "A 30-minute conversation with a senior practitioner: your current AI adoption, delivery metrics and goals. We'll tell you honestly whether and how we can help."
+                    },
+                    {
+                        "q": "Is there any cost for the first call?",
+                        "a": "No. The discovery call is free and carries no obligation."
+                    },
+                    {
+                        "q": "Will you sign an NDA?",
+                        "a": "Yes — we are happy to sign a mutual NDA before any technical discussion."
+                    }
+                ],
+                "type": "faq"
+            }
+        ],
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "hero_eyebrow": "",
+        "hero_title": "",
+        "hero_text": "",
+        "seo_title": "Contact & Book a Discovery Call | The Final Leap"
+    },
+    {
+        "title": "Legal | The Final Leap",
+        "description": "Privacy policy, terms of service, security and compliance information for The Final Leap.",
+        "hero_eyebrow": "",
+        "hero_title": "",
+        "hero_text": "",
+        "hero_image": "",
+        "hero_image_alt": "",
+        "sections": [
+            {
+                "eyebrow": "Legal",
+                "title": "Legal & Compliance",
+                "highlight": "",
+                "text": "Our Policy",
+                "buttons": [],
+                "background_image": "assets/img/cyber-compliance-pixabay.jpg",
+                "background_alt": "A security lock on a laptop keyboard",
+                "badges": [],
+                "image": "",
+                "image_alt": "",
+                "image_caption": "",
+                "stats": [],
+                "anchor": "",
+                "type": "hero"
+            },
+            {
+                "eyebrow": "",
+                "title": "Privacy Policy",
+                "body": "The Final Leap collects only the information you submit through our contact, application and newsletter forms: name, work email, company, message and, for job applications, your CV and the links you provide. We use it only to respond to you, assess your application or send the newsletter you asked for.\n\n- **We do not sell personal data** or use it to train AI models.\n- **Retention.** Enquiries are kept for up to 24 months after our last contact. Applications are kept for up to 12 months after the role closes. Newsletter details are kept until you unsubscribe. We then delete them.\n- **Your rights.** You may ask to access, correct or delete your data, withdraw consent, or nominate someone to act for you, by writing to support@thefinalleap.top. We reply within 30 days.\n- **Grievances.** Contact support@thefinalleap.top. If you are in India and are not satisfied with our response, you may complain to the Data Protection Board of India.\n- **Breaches.** If a personal-data breach affects you, we will tell you and the relevant authority as the law requires, including under India’s Digital Personal Data Protection Act, 2023 and its Rules.\n- **Where data is processed.** Our team works from India, the US, Germany and New Zealand, so your data may be processed in those countries. Transfers follow the applicable law, including EU standard contractual clauses for data from the EU.\n- **Processors.** We use email and hosting providers to run this site; they process data only on our instructions.\n\nThis website uses Google Fonts; your browser contacts Google to download them.",
+                "align": "left",
+                "bg": "white",
+                "anchor": "privacy",
+                "type": "text"
+            },
+            {
+                "eyebrow": "",
+                "title": "Terms of Service",
+                "body": "Content on this website is provided for general information about our consulting and training services and does not constitute a binding offer.\n\nEngagements are governed by a separate written agreement, including a data processing agreement where we handle personal data for you. Case studies are anonymised and results are illustrative of specific engagements; outcomes vary by organization. Figures marked as illustrative or composite are not client results or forecasts.",
+                "align": "left",
+                "bg": "ice",
+                "anchor": "terms",
+                "type": "text"
+            },
+            {
+                "eyebrow": "",
+                "title": "Security",
+                "body": "We follow least-privilege access, encrypted transport and audit-ready practices when handling client engineering data.\n\n- Work performed under NDA, inside the client's security boundary where required.\n- Access limited to the minimum repositories and systems needed.\n- Secrets are never stored in tooling we control.",
+                "align": "left",
+                "bg": "white",
+                "anchor": "security",
+                "type": "text"
+            },
+            {
+                "eyebrow": "",
+                "title": "Compliance",
+                "body": "Our delivery frameworks are designed to align with common enterprise requirements such as SOC 2 controls and DORA-aligned engineering measurement. This describes alignment, not a certification. We design AI systems with lineage, access control and evidence in mind so they can stand up to audit.\n\nFor client AI programmes we map controls to the NIST AI Risk Management Framework, ISO/IEC 42001 and, where they apply, the EU AI Act, RBI’s FREE-AI framework and US model-risk guidance (SR 26-2). For personal data we follow India’s DPDP Act and Rules and the EU GDPR.",
+                "align": "left",
+                "bg": "ice",
+                "anchor": "compliance",
+                "type": "text"
+            }
+        ],
+        "status": "published",
+        "slug": "legal",
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "seo_title": "Legal, Privacy & Terms | The Final Leap",
+        "noindex": false,
+        "kind": "sections",
+        "system": true
+    },
+    {
+        "slug": "methodology",
+        "title": "Our Methodology | The Final Leap",
+        "description": "How we measure AI value in engineering: baseline, instrument, change, measure, using DORA metrics to separate AI usage from AI value.",
+        "status": "published",
+        "kind": "sections",
+        "system": false,
+        "sections": [
+            {
+                "eyebrow": "Methodology",
+                "title": "Instrument First. Change Second.",
+                "highlight": "Measure Again.",
+                "text": "Our approach separates AI usage from AI value using the four DORA metrics, complementary flow and quality indicators, and the AI Engineering Maturity Index.",
+                "buttons": [
+                    {
+                        "label": "Book a Discovery Call",
+                        "url": "contact/index.html#booking-form",
+                        "style": "primary"
+                    }
+                ],
+                "image": "assets/img/dashboard.png",
+                "image_alt": "Engineering analytics dashboard",
+                "background_image": "assets/img/delivery-analytics-pixabay.jpg",
+                "background_alt": "Analyst reviewing performance charts on a laptop",
+                "type": "hero"
+            },
+            {
+                "type": "diagram",
+                "anchor": "the-arc",
+                "bg": "white",
+                "eyebrow": "How an engagement runs",
+                "title": "Four phases, five gates, nothing absorbed quietly",
+                "text": "Each phase ends at a gate with a named deliverable and a go/no-go. A gate that cannot be passed is escalated, not worked around.",
+                "image": "assets/img/art/engagement-arc.svg",
+                "image_alt": "Four phases — baseline, instrument, change, measure — with week ranges and five gates beneath them, from access through handover.",
+                "legend": [
+                    "Baseline and instrumentation are shared when both consulting tracks run together",
+                    "The handover gate is where a payment milestone sits, because capability transfer is the deliverable"
+                ],
+                "caption": "Track 01 runs the arc in 8–12 weeks; Track 02 in 10–16 weeks with a heavier change phase.",
+                "width": "wide"
+            },
+            {
+                "eyebrow": "The Loop",
+                "title": "Four Steps Applied to Every Engagement",
+                "items": [
+                    {
+                        "kicker": "Baseline",
+                        "title": "Capture where you are",
+                        "text": "8–12 weeks of pre-adoption data per team, from Git, CI/CD and incident tooling."
+                    },
+                    {
+                        "kicker": "Instrument",
+                        "title": "Make it measurable",
+                        "text": "Telemetry contracts agreed in writing: what is measured, from where, who acts."
+                    },
+                    {
+                        "kicker": "Change",
+                        "title": "Intervene deliberately",
+                        "text": "Playbooks, pipeline fixes and training sequenced by team and risk."
+                    },
+                    {
+                        "kicker": "Measure",
+                        "title": "Compare with yourself",
+                        "text": "Each team is compared with its own baseline, never a company-wide average."
+                    }
+                ],
+                "type": "steps"
+            },
+            {
+                "bg": "ice",
+                "eyebrow": "Metrics",
+                "title": "What We Track",
+                "columns": "4",
+                "items": [
+                    {
+                        "icon": "rocket_launch",
+                        "title": "Deployment frequency",
+                        "text": "How often changes reach production."
+                    },
+                    {
+                        "icon": "timer",
+                        "title": "Lead time for changes",
+                        "text": "Commit to production, using medians and percentiles."
+                    },
+                    {
+                        "icon": "bug_report",
+                        "title": "Change failure rate",
+                        "text": "Share of deployments causing incidents or rollbacks."
+                    },
+                    {
+                        "icon": "restart_alt",
+                        "title": "Time to restore",
+                        "text": "How quickly service recovers after failure."
+                    }
+                ],
+                "type": "cards"
+            },
+            {
+                "eyebrow": "AI Engineering Maturity Index",
+                "title": "Five Levels of AI-Augmented Delivery",
+                "body": "Our maturity index places each team on a five-level scale from **ad-hoc usage** to **governed, measured, continuously improving** delivery. It guides where to invest next — tooling, skills or process.",
+                "bullets": [
+                    "Level 1 — Ad-hoc experimentation",
+                    "Level 2 — Standardised tooling",
+                    "Level 3 — Measured workflows",
+                    "Level 4 — Governed, audited delivery",
+                    "Level 5 — Continuous optimisation"
+                ],
+                "image": "assets/img/benchmark-before-after.png",
+                "image_alt": "Before and after benchmark",
+                "type": "split"
+            },
+            {
+                "type": "matrix",
+                "anchor": "counter-metrics",
+                "bg": "white",
+                "eyebrow": "The instrument",
+                "title": "Every speed metric is locked beside its counter-metric",
+                "text": "This pairing is structural. The scorecard cannot render one without the other, which is the only reliable defence against optimising a number into a worse system.",
+                "headers": "Speed metric | Locked counter-metric | What the pair prevents",
+                "rows": [
+                    "Deployment frequency | Change failure rate | Shipping more by shipping worse",
+                    "Lead time for changes | PR size and batch size | Faster only because batches shrank — or review was skipped",
+                    "Time to first review | Review depth, zero-comment approvals | Rubber-stamping dressed up as efficiency",
+                    "AI-assisted share of changes | Code churn, duplicated blocks | Volume bought with maintainability",
+                    "Perceived AI effect (survey) | Measured comparative lead time | Believing you are faster while being slower"
+                ],
+                "note": "Reported but never targeted: adoption rate, suggestion acceptance and token spend. They measure the tool, not your delivery — and DORA has published specifically on the risk of rewarding raw consumption."
+            },
+            {
+                "type": "diagram",
+                "anchor": "evidence",
+                "bg": "ice",
+                "eyebrow": "Why local measurement",
+                "title": "The research disagrees with itself — and that is the finding",
+                "text": "Three randomised trials, three different answers. The effect of AI on delivery is large, real, and context-dependent in sign.",
+                "image": "assets/img/art/evidence-spread.svg",
+                "image_alt": "Three randomised trial results from slower to faster: METR 2025 at 19 percent slower, a Google trial at about 21 percent faster but not significant, and Peng 2023 at 55.8 percent faster.",
+                "legend": [
+                    "Experts on their own mature repositories were measurably slower — while believing they were faster",
+                    "A realistic task at Google lost significance once proficiency and familiarity were controlled",
+                    "A greenfield task showed a very large gain"
+                ],
+                "caption": "Sources: METR (2025); Paradis et al., Google (2025); Peng et al., arXiv:2302.06590 (2023). We cite the strongest evidence against AI productivity in our own material, because the conclusion it supports is ours: measure it where you work rather than assuming it.",
+                "width": "wide"
+            },
+            {
+                "type": "compare",
+                "anchor": "how-we-measure",
+                "bg": "ice",
+                "eyebrow": "Measurement commitments",
+                "title": "What we will measure — and what we refuse to",
+                "text": "These are contractual, written into the telemetry agreement your data owner signs. They protect your data quality more than they protect us.",
+                "left_title": "We will",
+                "left_items": [
+                    "Measure every team against its own pre-adoption baseline, never a company-wide average",
+                    "Report every speed metric beside its counter-metric",
+                    "Capture AI provenance and publish its audited error rate",
+                    "Share results with your engineers before your leadership",
+                    "Resolve every number to a version-controlled query in your repository"
+                ],
+                "right_title": "We will not",
+                "right_items": [
+                    "Report on individuals — the minimum unit is the team",
+                    "Show survey results from cells under five responses",
+                    "Set or report against AI usage, acceptance or token targets",
+                    "Rank your teams against each other",
+                    "Promise a percentage improvement before we have baselined anything"
+                ],
+                "note": "Gaming is usually a rational response to a one-sided metric, so we do not ship one-sided metrics."
+            },
+            {
+                "type": "diagram",
+                "anchor": "maturity",
+                "bg": "white",
+                "eyebrow": "Where you stand",
+                "title": "Seven capability domains, scored on evidence",
+                "text": "Your overall level is the lowest domain, not the average. An average hides the constraint — which is the thing you are paying us to find.",
+                "image": "assets/img/art/maturity-radar.svg",
+                "image_alt": "Seven-axis radar chart scoring stance, context, fundamentals, verification, platform, measurement and skills, with the two weakest domains highlighted.",
+                "legend": [
+                    "Scored from documents, telemetry, interviews and survey — never interviews alone",
+                    "The limiting domain is named, and it decides the intervention sequence"
+                ],
+                "caption": "The AI Engineering Maturity Index is our own instrument, mapped domain by domain to the DORA AI Capabilities Model (2025) so a technical buyer can check our reasoning.",
+                "width": "narrow"
+            },
+            {
+                "bg": "ice",
+                "eyebrow": "FAQ",
+                "title": "Methodology Questions",
+                "items": [
+                    {
+                        "q": "Why compare teams with their own baseline?",
+                        "a": "Codebase age, release process and risk profile differ widely. Comparing a team with itself is the only fair test."
+                    },
+                    {
+                        "q": "How do you avoid gaming?",
+                        "a": "We read metrics as a set, agree definitions up front and use distributions rather than averages."
+                    }
+                ],
+                "type": "faq"
+            },
+            {
+                "title": "Ready to Take the Leap?",
+                "text": "Book a 30-minute discovery call — we'll tell you honestly whether AI adoption will move the needle for your team, and how to measure it if it does.",
+                "button_label": "Book a Discovery Call",
+                "button_url": "contact/index.html#booking-form",
+                "background_image": "assets/img/analytics-pixabay.jpg",
+                "background_alt": "Tablet and printed analytics reports with performance charts",
+                "type": "cta"
+            }
+        ],
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "hero_eyebrow": "",
+        "hero_title": "",
+        "hero_text": "",
+        "seo_title": "How We Measure AI Value in Engineering | The Final Leap"
+    },
+    {
+        "slug": "insights",
+        "title": "Insights & Blog | The Final Leap",
+        "description": "Practitioner-authored articles on AI adoption, DORA metrics and engineering excellence from the team at The Final Leap.",
+        "status": "published",
+        "kind": "listing",
+        "system": true,
+        "sections": [
+            {
+                "title": "Ready to Take the Leap?",
+                "text": "Book a 30-minute discovery call — we'll tell you honestly whether AI adoption will move the needle for your team, and how to measure it if it does.",
+                "button_label": "Book a Discovery Call",
+                "button_url": "contact/index.html#booking-form",
+                "type": "cta"
+            }
+        ],
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "hero_eyebrow": "The Final Leap Journal",
+        "hero_title": "Insights & Engineering Field Notes",
+        "hero_text": "Practitioner-authored articles on AI adoption, DORA metrics and engineering excellence — data-backed, vendor-neutral, no fluff.",
+        "hero_image": "assets/img/delivery-analytics-pixabay.jpg",
+        "hero_image_alt": "Analyst reviewing performance charts on a laptop",
+        "seo_title": "Insights & Blog on AI Adoption and DORA Metrics | The Final Leap"
+    },
+    {
+        "slug": "careers",
+        "title": "Careers | The Final Leap",
+        "description": "Open roles at The Final Leap — forward-deployed engineers, DORA consultants, architects, trainers and more.",
+        "status": "published",
+        "kind": "listing",
+        "system": true,
+        "sections": [],
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "hero_eyebrow": "Careers at The Final Leap",
+        "hero_title": "Build the Systems That Make AI Adoption Actually Work",
+        "hero_text": "We're a practitioner-led team — if you'd rather build and train than sit in a deck review, this is the kind of work we do.",
+        "hero_image": "assets/img/consulting-team-meeting-pixabay.jpg",
+        "hero_image_alt": "Colleagues discussing plans at a meeting table",
+        "seo_title": "Careers: Open Roles at The Final Leap"
+    },
+    {
+        "slug": "case-studies",
+        "title": "Case Studies | The Final Leap",
+        "description": "Client case studies showing measurable outcomes from AI adoption programs, from regulated fintech to cloud infrastructure and B2B SaaS.",
+        "status": "published",
+        "kind": "listing",
+        "system": true,
+        "sections": [
+            {
+                "bg": "ice",
+                "eyebrow": "Illustrative composite",
+                "title": "Typical Before & After",
+                "text": "An illustrative composite from a low-performing starting tier, not a client result and not a forecast. Your own before-and-after is measured from your systems against your own baseline.",
+                "image": "assets/img/art/before-after-benchmark.svg",
+                "image_alt": "Four delivery metrics shown before and after: deployment frequency, lead time for changes, change failure rate and time to restore service.",
+                "type": "figure"
+            },
+            {
+                "eyebrow": "Client Voices",
+                "title": "In Their Words",
+                "tag": "case-studies",
+                "limit": 3,
+                "type": "testimonials"
+            },
+            {
+                "type": "text",
+                "anchor": "method-note",
+                "bg": "ice",
+                "eyebrow": "How to read these numbers",
+                "title": "Method note",
+                "align": "left",
+                "body": "Every figure on these pages is measured from the client's own systems, against that team's own pre-adoption baseline — never against an industry average and never between clients.\n\nBehind each published number we hold an evidence pack: the baseline window, the measurement window, the comparison design, the query definitions, the team scope, and the client's written approval of the exact wording. Where a counter-metric moved unfavourably, we publish that too.\n\n**What these numbers are not.** They are not a forecast for your organisation, and they are not causal proof: in most engagements several interventions run in the same window, so movement is attributed jointly and the limitations are stated. Where AI-assisted work is compared with non-assisted work, assignment was chosen by engineers rather than randomised — so those are comparisons, not causal estimates.\n\nIf a number here is ever challenged and the evidence pack does not fully support it, we withdraw it the same day rather than defend it."
+            },
+            {
+                "title": "Ready to Take the Leap?",
+                "text": "Book a 30-minute discovery call — we'll tell you honestly whether AI adoption will move the needle for your team, and how to measure it if it does.",
+                "button_label": "Book a Discovery Call",
+                "button_url": "contact/index.html#booking-form",
+                "type": "cta"
+            }
+        ],
+        "nav": false,
+        "nav_label": "",
+        "nav_order": 50,
+        "hero_eyebrow": "Verified Production Deployments",
+        "hero_title": "Case Studies: Measurable Outcomes, Not Slide Decks",
+        "hero_text": "Real engagements, anonymised for client confidentiality — each with a verified before-and-after.",
+        "hero_image": "assets/img/cyber-compliance-pixabay.jpg",
+        "hero_image_alt": "Combination lock securing a laptop computer",
+        "seo_title": "Case Studies: Measurable AI Adoption Outcomes | The Final Leap"
+    }
+]

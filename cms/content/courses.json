@@ -1,0 +1,425 @@
+[
+    {
+        "slug": "fde-launchpad",
+        "title": "FDE Launchpad",
+        "track": "TRACK 01",
+        "order": 1,
+        "icon": "rocket_launch",
+        "image": "assets/img/software-development-pixabay.jpg",
+        "image_alt": "Software engineer working at a monitor displaying code",
+        "status": "published",
+        "tag": "fde-launchpad",
+        "duration_label": "4-Week Sprint",
+        "duration": "4 Weeks",
+        "format": "Intensive Lab + Production Repos",
+        "audience": "Mid to Senior SWEs",
+        "cohort": "Live, instructor-led cohorts tailored to your stack",
+        "impact": "Lead time for changes",
+        "key_outcome": "Shipped end-to-end production AI module inside an existing corporate repo.",
+        "tagline": "Forward-Deployed Engineer AI Delivery: a fast-paced cohort for shipping AI features end-to-end with real repository integration.",
+        "summary": "A fast-paced cohort for shipping AI features end-to-end with real repo integration. Built for software engineers ready to step into the deployment line of fire.",
+        "competencies": [
+            "Live repository triage and multi-modal pipeline wiring",
+            "Forward-deployed customer integration patterns",
+            "Telemetry instrumentation & real-time failure recovery"
+        ],
+        "overview": "The FDE Launchpad turns strong software engineers into **forward-deployed engineers**: people who can drop into a customer's environment, wire AI capabilities into an existing codebase, and leave behind something measurable.\n\nThe program is built around a single deliverable: an AI-powered module running in a real repository, with telemetry, tests and a rollback plan. Every week ends with something shipped, not a slide deck.",
+        "outcomes": [
+            "Triage an unfamiliar repository quickly and identify safe integration points for AI features",
+            "Wire multi-modal model pipelines into existing services with proper error handling and fallbacks",
+            "Apply forward-deployed customer integration patterns, from discovery to handover",
+            "Instrument AI features with telemetry and recover from failures in real time",
+            "Ship an end-to-end AI module to production inside a corporate repository"
+        ],
+        "modules": [
+            {
+                "title": "Repository triage & integration design",
+                "duration": "Week 1",
+                "topics": [
+                    "Reading unfamiliar codebases fast: entry points, boundaries and risk",
+                    "Choosing integration seams for AI features",
+                    "Model gateways, secrets and environment setup",
+                    "Definition of done: tests, telemetry, rollback"
+                ]
+            },
+            {
+                "title": "Building the pipeline",
+                "duration": "Week 2",
+                "topics": [
+                    "Multi-modal input handling and prompt/response contracts",
+                    "Retries, timeouts, caching and cost controls",
+                    "Deterministic tests around non-deterministic components",
+                    "Pairing labs on your repository"
+                ]
+            },
+            {
+                "title": "Forward-deployed delivery patterns",
+                "duration": "Week 3",
+                "topics": [
+                    "Customer discovery and scoping in the field",
+                    "Integration with legacy services and data stores",
+                    "Observability: traces, metrics, evals and alerts",
+                    "Failure drills and incident response"
+                ]
+            },
+            {
+                "title": "Ship and hand over",
+                "duration": "Week 4",
+                "topics": [
+                    "Release strategy: feature flags, canaries and rollback",
+                    "Documentation and handover to the owning team",
+                    "Capstone demo and metrics readout",
+                    "Retrospective and next-step roadmap"
+                ]
+            }
+        ],
+        "tools": [
+            "Python",
+            "TypeScript",
+            "Git",
+            "CI/CD",
+            "OpenTelemetry",
+            "Docker",
+            "LLM APIs"
+        ],
+        "capstone": "Ship an AI-assisted module end to end inside an existing corporate repository, with tests, telemetry and a rollback plan, and present the before/after metrics to your engineering leadership.",
+        "prerequisites": [
+            "Proficiency in Python or TypeScript",
+            "Comfortable with Git workflows",
+            "Working knowledge of standard CI/CD pipelines"
+        ],
+        "faqs": [
+            {
+                "q": "Can the cohort be run on our own repositories?",
+                "a": "Yes — enterprise cohorts are tailored to your stack, compliance bounds and repository maturity, and exercises run against real (or sanitised) code."
+            },
+            {
+                "q": "Is this delivered live?",
+                "a": "Yes. Training is instructor-led and hands-on, delivered on-site or virtually across APAC, EMEA and Americas time zones."
+            },
+            {
+                "q": "How do you measure success?",
+                "a": "Every cohort is tied to delivery metrics agreed up front — for example PR cycle time, lead time or review throughput — measured before and after."
+            },
+            {
+                "q": "Who is this for?",
+                "a": "Mid to senior software engineers who will work with customers or complex internal codebases and need to deliver AI features quickly and safely."
+            }
+        ]
+    },
+    {
+        "slug": "ai-specialist",
+        "title": "AI Specialist",
+        "track": "TRACK 02",
+        "order": 2,
+        "icon": "psychology",
+        "image": "assets/img/cyber-compliance-pixabay.jpg",
+        "image_alt": "Security lock protecting a laptop computer",
+        "status": "published",
+        "tag": "ai-specialist",
+        "duration_label": "8-Week Deep Dive",
+        "duration": "8 Weeks",
+        "format": "Advanced Architectural Clinics",
+        "audience": "AI/ML Engineers & Staff SWEs",
+        "cohort": "Small-group clinics with design reviews",
+        "impact": "Change failure rate",
+        "key_outcome": "Audit-passed enterprise RAG service, custom agent cluster and deterministic evaluation harness.",
+        "tagline": "Deep technical track: RAG pipeline design, agent architectures, MCP tooling, evaluation and guardrails built to survive production and enterprise audits.",
+        "summary": "RAG pipeline design, agent architectures, MCP tooling, evaluation and guardrails built to survive production and stringent enterprise compliance audits.",
+        "competencies": [
+            "Stateful agent orchestration & Model Context Protocol (MCP)",
+            "Advanced vector indexing, semantic routing and hybrid search",
+            "Deterministic guardrails, red-teaming and LLM-as-judge evals"
+        ],
+        "overview": "The AI Specialist track is for engineers who will **own** AI systems in production. It covers the full stack — retrieval, agents, tools, evaluation and governance — at the depth required to pass an enterprise audit.\n\nArchitecture clinics replace lectures: you bring a real design, it gets reviewed against failure modes, and you leave with an evaluation harness and audit evidence, not just code.",
+        "outcomes": [
+            "Design and build retrieval pipelines with hybrid search, semantic routing and entitlement-aware access control",
+            "Build stateful agents with tool use over the Model Context Protocol (MCP)",
+            "Create deterministic guardrails and evaluation harnesses, including LLM-as-judge and red-teaming",
+            "Produce the audit evidence compliance teams ask for: lineage, access tests, evaluation trends",
+            "Operate AI services: monitoring, drift detection, rollback and incident response"
+        ],
+        "modules": [
+            {
+                "title": "Retrieval foundations",
+                "duration": "Weeks 1–2",
+                "topics": [
+                    "Chunking, embeddings and index design",
+                    "Hybrid search and semantic routing",
+                    "Entitlement-aware retrieval and PII redaction",
+                    "Clinic: review your retrieval architecture"
+                ]
+            },
+            {
+                "title": "Agents & tools",
+                "duration": "Weeks 3–4",
+                "topics": [
+                    "Stateful agent orchestration patterns",
+                    "Building and securing MCP servers",
+                    "Tool design, permissions and sandboxing",
+                    "Clinic: agent failure-mode review"
+                ]
+            },
+            {
+                "title": "Evaluation & guardrails",
+                "duration": "Weeks 5–6",
+                "topics": [
+                    "Golden sets, regression evals and LLM-as-judge",
+                    "Red-teaming and adversarial testing",
+                    "Deterministic guardrails and policy checks",
+                    "Continuous hallucination monitoring"
+                ]
+            },
+            {
+                "title": "Production & audit readiness",
+                "duration": "Weeks 7–8",
+                "topics": [
+                    "Observability, cost and latency budgets",
+                    "Audit evidence: lineage, logs, access tests",
+                    "Incident response and rollback for models and indexes",
+                    "Capstone review with a mock audit"
+                ]
+            }
+        ],
+        "tools": [
+            "Python",
+            "Vector databases",
+            "MCP",
+            "LangGraph",
+            "Kubernetes",
+            "OpenTelemetry",
+            "Eval frameworks"
+        ],
+        "capstone": "Deliver an enterprise RAG service with a custom agent cluster and a deterministic evaluation harness, then defend it in a mock compliance audit.",
+        "prerequisites": [
+            "Backend systems architecture experience",
+            "Cloud infrastructure fundamentals",
+            "Vector and embedding fundamentals"
+        ],
+        "faqs": [
+            {
+                "q": "Can the cohort be run on our own repositories?",
+                "a": "Yes — enterprise cohorts are tailored to your stack, compliance bounds and repository maturity, and exercises run against real (or sanitised) code."
+            },
+            {
+                "q": "Is this delivered live?",
+                "a": "Yes. Training is instructor-led and hands-on, delivered on-site or virtually across APAC, EMEA and Americas time zones."
+            },
+            {
+                "q": "How do you measure success?",
+                "a": "Every cohort is tied to delivery metrics agreed up front — for example PR cycle time, lead time or review throughput — measured before and after."
+            },
+            {
+                "q": "Do we need machine-learning research experience?",
+                "a": "No — the track is engineering-focused. Strong backend and systems skills matter more than model-training experience."
+            }
+        ]
+    },
+    {
+        "slug": "10x-engineer",
+        "title": "10x Engineer",
+        "track": "TRACK 03",
+        "order": 3,
+        "icon": "speed",
+        "image": "assets/img/analytics-charts-pixabay.jpg",
+        "image_alt": "Analyst reviewing growth charts on a laptop",
+        "status": "published",
+        "tag": "10x-engineer",
+        "duration_label": "6-Week Masterclass",
+        "duration": "6 Weeks",
+        "format": "Hands-on Tooling & Review Pairing",
+        "audience": "Full-Stack & Systems Engineers",
+        "cohort": "Hands-on pairing on your own team workflow",
+        "impact": "Deployment frequency",
+        "key_outcome": "Personal before/after report on throughput, quality and review metrics.",
+        "tagline": "Practices and workflows that turn AI assistance into measurable output: workflow redesign, DORA fluency and code review at AI volume.",
+        "summary": "Practices and workflows that turn AI assistance into measurable output: workflow redesign, DORA metric fluency, code review at AI volume, and rigorous before/after metric attribution.",
+        "competencies": [
+            "High-velocity IDE synthesis with Cursor, Claude Code & Copilot",
+            "High-volume PR review governance & automated test generation",
+            "Individual DORA cycle time instrumentation"
+        ],
+        "overview": "The 10x engineer is not a myth — but the multiplier comes from **working method**, not from the tool. This masterclass teaches the method.\n\nYou will redesign your own workflow around small verifiable steps, tests-first delegation and tight feedback loops, then measure the result against your own baseline.",
+        "outcomes": [
+            "Decompose work into small, verifiable steps that agents can execute reliably",
+            "Use IDE-integrated and agentic tools effectively across Cursor, Claude Code and Copilot",
+            "Review AI-generated pull requests quickly with a checklist for the failure modes that matter",
+            "Generate and maintain automated tests so speed does not erode quality",
+            "Instrument your own cycle time and attribute changes to specific practices"
+        ],
+        "modules": [
+            {
+                "title": "Baseline & workflow redesign",
+                "duration": "Week 1",
+                "topics": [
+                    "Measuring your current cycle time and throughput",
+                    "Decomposition: small steps, clear acceptance checks",
+                    "Context hygiene and reusable rules files"
+                ]
+            },
+            {
+                "title": "Tool mastery",
+                "duration": "Weeks 2–3",
+                "topics": [
+                    "IDE-native assistance vs agentic workflows",
+                    "Test-first delegation patterns",
+                    "Refactoring and migration with agents",
+                    "Pairing labs on real tickets"
+                ]
+            },
+            {
+                "title": "Review at AI volume",
+                "duration": "Weeks 4–5",
+                "topics": [
+                    "A reviewer checklist for AI-generated diffs",
+                    "Automated test generation and coverage gates",
+                    "PR size, cadence and governance",
+                    "Security and dependency hygiene"
+                ]
+            },
+            {
+                "title": "Measure & sustain",
+                "duration": "Week 6",
+                "topics": [
+                    "Individual DORA-style instrumentation",
+                    "Before/after attribution and reporting",
+                    "Sharing playbooks across the team"
+                ]
+            }
+        ],
+        "tools": [
+            "Cursor",
+            "Claude Code",
+            "GitHub Copilot",
+            "Git",
+            "CI/CD",
+            "Test frameworks"
+        ],
+        "capstone": "Re-run your baseline after the program and present a before/after report showing throughput, quality and review metrics for your own work.",
+        "prerequisites": [
+            "Active participation in a team that ships features or systems regularly",
+            "Comfort with testing and code review workflows"
+        ],
+        "faqs": [
+            {
+                "q": "Can the cohort be run on our own repositories?",
+                "a": "Yes — enterprise cohorts are tailored to your stack, compliance bounds and repository maturity, and exercises run against real (or sanitised) code."
+            },
+            {
+                "q": "Is this delivered live?",
+                "a": "Yes. Training is instructor-led and hands-on, delivered on-site or virtually across APAC, EMEA and Americas time zones."
+            },
+            {
+                "q": "How do you measure success?",
+                "a": "Every cohort is tied to delivery metrics agreed up front — for example PR cycle time, lead time or review throughput — measured before and after."
+            },
+            {
+                "q": "Will this only work with one tool?",
+                "a": "No. The method is tool-agnostic; labs cover several assistants so the skills transfer as tools change."
+            }
+        ]
+    },
+    {
+        "slug": "leadership-track",
+        "title": "Leadership Track",
+        "track": "TRACK 04",
+        "order": 4,
+        "icon": "groups",
+        "image": "assets/img/consulting-team-meeting-pixabay.jpg",
+        "image_alt": "Engineering leaders reviewing plans around a conference table",
+        "status": "published",
+        "tag": "leadership-track",
+        "duration_label": "4-Week Executive Cohort",
+        "duration": "4 Weeks",
+        "format": "Executive Seminar & Strategic Audits",
+        "audience": "EMs, VPs, Directors & CTOs",
+        "cohort": "Executive cohort with strategic audit sessions",
+        "impact": "Value attribution (ROI)",
+        "key_outcome": "Boardroom value deck and operational team restructuring roadmap.",
+        "tagline": "For engineering leaders: AI maturity scorecards, reporting value upward to the board, change management and defensible vendor evaluation.",
+        "summary": "For EMs, Directors and Heads of Engineering: building AI Maturity Scorecards, reporting value upward to the board, change management and defensible vendor evaluation.",
+        "competencies": [
+            "Executive AI Maturity Scorecards & CapEx/OpEx attribution",
+            "Boardroom reporting on dev velocity, ROI & risk mitigations",
+            "Enterprise vendor validation & procurement defensibility"
+        ],
+        "overview": "Leaders are asked a simple question: *is AI making us better?* This cohort gives you the framework, the metrics and the language to answer it credibly.\n\nSessions combine a short seminar with a live audit of your own organization, so you leave with a board-ready deck and an operating plan — not notes.",
+        "outcomes": [
+            "Build an AI Maturity Scorecard that ties adoption to delivery and quality outcomes",
+            "Report AI value to the board using defensible CapEx/OpEx attribution",
+            "Plan and lead change management so new practices stick across teams",
+            "Evaluate AI vendors with evidence: pilots, guardrails, security and exit costs",
+            "Restructure team topology and roles around AI-augmented delivery"
+        ],
+        "modules": [
+            {
+                "title": "Measuring AI value",
+                "duration": "Week 1",
+                "topics": [
+                    "Usage vs value: what to measure and what to ignore",
+                    "Scorecard design: adoption, flow and outcome layers",
+                    "Baselines and attribution pitfalls"
+                ]
+            },
+            {
+                "title": "Reporting to the board",
+                "duration": "Week 2",
+                "topics": [
+                    "Turning delivery metrics into economic arguments",
+                    "CapEx/OpEx attribution and unit-cost of delivery",
+                    "Risk, compliance and assurance narratives"
+                ]
+            },
+            {
+                "title": "Leading the change",
+                "duration": "Week 3",
+                "topics": [
+                    "Adoption playbooks by role and team",
+                    "Skills gaps, training plans and incentives",
+                    "Team topology and operating-model changes"
+                ]
+            },
+            {
+                "title": "Vendors & roadmap",
+                "duration": "Week 4",
+                "topics": [
+                    "Vendor evaluation and procurement defensibility",
+                    "Pilot design and exit criteria",
+                    "Capstone: board value deck and restructuring roadmap"
+                ]
+            }
+        ],
+        "tools": [
+            "AI Maturity Scorecard",
+            "DORA metrics",
+            "Board reporting templates",
+            "Vendor evaluation rubric"
+        ],
+        "capstone": "Deliver a board-ready value deck and a 12-month operating roadmap for your own organization, reviewed in a strategic audit session.",
+        "prerequisites": [
+            "Headcount, budgeting or technology-governance responsibility"
+        ],
+        "faqs": [
+            {
+                "q": "Can the cohort be run on our own repositories?",
+                "a": "Yes — enterprise cohorts are tailored to your stack, compliance bounds and repository maturity, and exercises run against real (or sanitised) code."
+            },
+            {
+                "q": "Is this delivered live?",
+                "a": "Yes. Training is instructor-led and hands-on, delivered on-site or virtually across APAC, EMEA and Americas time zones."
+            },
+            {
+                "q": "How do you measure success?",
+                "a": "Every cohort is tied to delivery metrics agreed up front — for example PR cycle time, lead time or review throughput — measured before and after."
+            },
+            {
+                "q": "Do participants need a technical background?",
+                "a": "A working engineering background helps, but the track focuses on measurement, governance and change leadership rather than code."
+            },
+            {
+                "q": "Is there a pathway for specific roles like Head of Engineering or Head of AI?",
+                "a": "Yes. Role-specific executive programs extend this track for named roles, built on simulation workspaces with graded missions and a board-ready capstone. They support high-potential employees on an accelerated path, successors who are not ready yet, and leaders in post who need structured support — ask about them on a discovery call."
+            }
+        ]
+    }
+]

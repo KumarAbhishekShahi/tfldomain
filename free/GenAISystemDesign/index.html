@@ -1,0 +1,1147 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!--TFL:HEAD-->
+<link rel="stylesheet" href="/shared/v1/chrome.css">
+<!--/TFL:HEAD-->
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>GenAI System Design Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Flex:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: lab-notebook atlas. Sticky chapter strip on top, one reading column, each chapter colour-coded by modality
+   (foundations = indigo, text = teal, image = magenta, video = amber). Widgets sit in framed "bench" panels. */
+:root{
+  --bg:#F3F5FA; --surface:#FFFFFF; --surface2:#EBEEF6; --ink:#151A2D; --muted:#596183; --line:#D9DEEB;
+  --found:#3B48DB; --text:#0B8F7E; --img:#D13B83; --vid:#D9820A; --good:#1E9E5A; --bad:#D2433A;
+  --c:var(--found);
+  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --ui:"Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media not all{:root:not([data-theme="light"]){
+  --bg:#0E1120; --surface:#161A2C; --surface2:#1E2338; --ink:#E8EBF7; --muted:#9BA3C4; --line:#2B3152;
+  --found:#8C97FF; --text:#3DD6BF; --img:#FF74B2; --vid:#FFB547; --good:#4FD28A; --bad:#FF7A70; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1120; --surface:#161A2C; --surface2:#1E2338; --ink:#E8EBF7; --muted:#9BA3C4; --line:#2B3152;
+  --found:#8C97FF; --text:#3DD6BF; --img:#FF74B2; --vid:#FFB547; --good:#4FD28A; --bad:#FF7A70; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.35rem;font-weight:700;margin-top:2.4rem}
+h4{font-size:1.05rem;font-weight:700}
+p{margin:.6rem 0}
+.prose{max-width:68ch}
+a{color:var(--c)}
+code,.mono{font-family:var(--mono);font-size:.86em}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+/* top strip */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0 calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.top-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1rem;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{font-family:var(--ui);font-size:.8rem;font-weight:500;white-space:nowrap;text-decoration:none;color:var(--ink);
+  padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.chip[data-mod="text"]{border-color:color-mix(in srgb,var(--text) 45%,var(--line))}
+.chip[data-mod="img"]{border-color:color-mix(in srgb,var(--img) 45%,var(--line))}
+.chip[data-mod="vid"]{border-color:color-mix(in srgb,var(--vid) 45%,var(--line))}
+.chip.done{background:color-mix(in srgb,var(--good) 16%,var(--surface))}
+.chip.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.prog{width:70px;height:6px;border-radius:9px;background:var(--surface2);overflow:hidden;flex:none}
+.prog i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+
+/* hero */
+.hero{padding-block:48px 24px;display:grid;gap:28px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hero h1 span{background:linear-gradient(90deg,var(--found),var(--text) 35%,var(--img) 70%,var(--vid));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:1.15rem;max-width:62ch;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--ui);font-size:.85rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.map a{display:grid;gap:4px;text-decoration:none;color:var(--ink);padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden}
+.map a::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--mc)}
+.map a:hover{border-color:var(--mc)}
+.map .n{font-family:var(--mono);font-size:.75rem;color:var(--mc);font-weight:600}
+.map b{font-family:var(--display);font-size:1.02rem}
+.map small{font-family:var(--ui);color:var(--muted);font-size:.8rem;line-height:1.35}
+
+/* chapters */
+section.ch{padding-block:56px 24px;border-top:1px solid var(--line);scroll-margin-top:60px}
+.mod-found{--c:var(--found)} .mod-text{--c:var(--text)} .mod-img{--c:var(--img)} .mod-vid{--c:var(--vid)}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:end;margin-bottom:18px}
+.ch-num{font-family:var(--display);font-weight:800;font-size:clamp(3.5rem,10vw,6rem);line-height:.8;color:var(--c);letter-spacing:-.04em}
+.ch-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;grid-column:1/-1}
+.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;
+  background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c);font-weight:600}
+.donebox{margin-left:auto;font-family:var(--ui);font-size:.85rem;display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--muted)}
+.donebox input{accent-color:var(--good);width:16px;height:16px}
+
+/* design card */
+.dcard{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.dcard div{background:var(--surface);padding:12px 14px;min-width:0}
+.dcard .k{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--c);display:flex;gap:6px;align-items:center}
+.dcard .k i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--c);color:var(--surface);display:inline-grid;place-items:center;font-size:.62rem}
+.dcard .v{font-family:var(--ui);font-size:.9rem;line-height:1.4;margin-top:4px}
+
+/* figures, widgets */
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;overflow-x:auto}
+.fig figcaption,.cap{font-family:var(--ui);font-size:.82rem;color:var(--muted);margin-top:10px}
+.bench{background:var(--surface);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:14px;margin:20px 0;overflow:hidden}
+.bench>header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--c) 10%,var(--surface));border-bottom:1px solid var(--line)}
+.bench>header b{font-family:var(--display);font-size:1rem}
+.bench>header .eyebrow{color:var(--c);font-weight:600}
+.bench .in{padding:16px;display:grid;gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.ctl{display:grid;gap:2px;font-family:var(--ui);font-size:.82rem;color:var(--muted);min-width:150px;flex:1}
+.ctl output{font-family:var(--mono);color:var(--ink);font-size:.85rem}
+.ctl input[type=range]{width:100%;accent-color:var(--c)}
+.ctl input[type=number],.ctl input[type=text],.ctl select,textarea{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+textarea{font-family:var(--mono);font-size:.82rem;min-height:84px;resize:vertical}
+.btn{font-family:var(--ui);font-weight:600;font-size:.85rem;padding:7px 14px;border-radius:9px;border:1px solid var(--c);background:var(--c);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--c)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--surface);color:var(--ink);padding:6px 12px;font-family:var(--ui);font-size:.82rem;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--c);color:var(--surface)}
+.big{font-family:var(--display);font-weight:800;font-size:1.8rem;color:var(--c);line-height:1;font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--surface2);border-radius:10px;padding:10px 14px;min-width:140px;flex:1}
+.stat small{display:block;font-family:var(--ui);font-size:.75rem;color:var(--muted)}
+.stat span{font-family:var(--mono);font-weight:600;font-size:1.05rem;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:var(--surface2)}
+.note{font-family:var(--ui);font-size:.85rem;color:var(--muted)}
+.formula{font-family:var(--mono);font-size:.9rem;background:var(--surface2);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:nowrap;border-left:3px solid var(--c)}
+.formula sub,.formula sup{font-size:.72em}
+
+/* flows */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px 0;margin:16px 0}
+.fnode{display:flex;align-items:center}
+.fbox{font-family:var(--ui);font-size:.84rem;line-height:1.25;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);max-width:190px;text-align:center}
+.fbox small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+.fbox.model{background:color-mix(in srgb,var(--c) 16%,var(--surface));border-color:var(--c);font-weight:600}
+.fbox.guard{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.fbox.io{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.fbox.io small{color:color-mix(in srgb,var(--surface) 70%,transparent)}
+.fbox.data{border-style:dashed}
+.farrow{width:26px;height:2px;background:var(--muted);position:relative;margin:0 4px;flex:none}
+.farrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--muted);border-right:0}
+
+/* svg diagrams */
+.dg{display:block;max-width:100%;height:auto;margin:0 auto}
+.dg text{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+.dg .t-m{fill:var(--muted)}
+.dg .t-c{fill:var(--c);font-weight:600}
+.dg .box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
+.dg .acc{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c);stroke-width:1.5}
+.dg .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+.dg .lc{stroke:var(--c);stroke-width:2;fill:none}
+.dg .fc{fill:var(--c)}
+.dg .fm{fill:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card h4{color:var(--c);margin-bottom:4px}
+.card ul{margin:.3rem 0 0;padding-left:1.1rem;font-family:var(--ui);font-size:.88rem;line-height:1.45}
+.card p{font-family:var(--ui);font-size:.9rem;line-height:1.45}
+.pro{color:var(--good);font-weight:600}.con{color:var(--bad);font-weight:600}
+.callout{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface));padding:12px 16px;border-radius:0 12px 12px 0;margin:18px 0;font-family:var(--ui);font-size:.92rem}
+.callout b{font-family:var(--display)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:.86rem}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hl{background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.meter{display:inline-flex;gap:2px;vertical-align:middle}
+.meter i{width:12px;height:8px;border-radius:2px;background:var(--surface2)}
+.meter i.on{background:var(--c)}
+details.talk{margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.talk summary{cursor:pointer;padding:12px 16px;font-family:var(--display);font-weight:700}
+details.talk ul{margin:0;padding:0 16px 14px 34px;font-family:var(--ui);font-size:.9rem}
+.tokens{display:flex;flex-wrap:wrap;gap:4px}
+.tok{font-family:var(--mono);font-size:.82rem;padding:2px 6px;border-radius:5px;background:hsl(var(--h) 70% 50% / .18);border:1px solid hsl(var(--h) 60% 50% / .45);white-space:pre}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:90px 1fr 56px;gap:8px;align-items:center;font-family:var(--mono);font-size:.8rem}
+.bar .tr{height:16px;background:var(--surface2);border-radius:4px;overflow:hidden;position:relative}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:4px;transition:width .25s}
+.bar .tr b{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--muted) 30%,transparent);border-radius:4px}
+.bar.off{opacity:.45}
+.bar.pick .tr i{background:var(--vid)}
+.mask{display:inline-grid;gap:2px}
+.mask i{width:18px;height:18px;border-radius:3px;background:var(--surface2)}
+.mask i.on{background:var(--c)}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface)}
+.q .opts{display:grid;gap:6px;margin-top:8px}
+.q button.opt{text-align:left;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:9px;padding:8px 12px;cursor:pointer;font-family:var(--ui);font-size:.9rem}
+.q button.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--surface))}
+.q button.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.q .why{font-family:var(--ui);font-size:.85rem;color:var(--muted);margin-top:8px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.gl div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--ui);font-size:.87rem;line-height:1.4}
+.gl b{font-family:var(--display);display:block;color:var(--ink)}
+.gl em{font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+footer{padding-block:40px 60px;color:var(--muted);font-family:var(--ui);font-size:.85rem;border-top:1px solid var(--line);margin-top:40px}
+@media (max-width:560px){body{font-size:16px}.bar{grid-template-columns:70px 1fr 48px}.brand{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
+
+/* ===== The Final Leap shared look & feel ===== */
+:root{
+  --bg:#F5F8FE; --surface:#FFFFFF; --surface2:#EAF0FD;
+  --ink:#1D1A4E; --muted:#616670; --line:#E5E7EB;
+  --found:#1E4EC4; --text:#0E7C86; --img:#C2255C; --vid:#ED9010;
+  --good:#157F4B; --bad:#C0372B;
+  --display:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ui:"Roboto Flex",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --primary:#1E4EC4; --primary-hover:#163CA0; --gold:#ED9010;
+  --heading:#1D1A4E; --border:#E5E7EB; --ice:#F5F8FE; --white:#fff;
+  --foot-text:#C4C5D6; --foot-gold:#FCD576;
+}
+html{scroll-padding-top:148px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;vertical-align:-.18em;-webkit-font-feature-settings:'liga'}
+a{color:var(--primary)}
+.wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+footer{font-family:var(--ui)}
+.crumb{font-size:13px;color:var(--muted);font-family:var(--ui);padding:16px 0 0;margin:0}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--primary)}
+.crumb span[aria-current]{color:var(--heading);font-weight:600}
+/* ---------- Site chrome: header (mirrors cms/chrome.php) ---------- */
+.read-bar{height:3px;background:var(--border)}
+.read-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--gold));transition:width .12s linear}
+
+/* ---------- Buttons (site scale: 4px radius, 14px/600) ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:4px;border:1px solid transparent;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:14px;padding:10px 20px;cursor:pointer;transition:.15s ease;text-decoration:none;line-height:1.2}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover);color:#fff}
+.btn-ghost{background:var(--white);color:var(--heading);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-gold{background:var(--gold);color:#3b2302}
+.btn-gold:hover{background:#d87f08;color:#3b2302}
+.btn-sm{padding:7px 14px;font-size:13px}
+
+/* ---------- course bar: course title + contents control, BELOW the site header ---------- */
+:root{--site-head-h:83px}
+.course-bar{position:sticky;top:var(--site-head-h);z-index:40;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid #E5E7EB}
+.course-bar-in{width:100%;max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;height:52px;padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
+.course-bar-title{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:15px;color:#1D1A4E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:-.01em}
+.course-bar-sp{flex:1 1 auto;min-width:0}
+.toc-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #E5E7EB;background:#fff;border-radius:4px;padding:7px 12px;font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:13px;line-height:1.2;color:#1D1A4E;cursor:pointer;white-space:nowrap;flex:none}
+.toc-toggle:hover{border-color:#1E4EC4;color:#1E4EC4}
+.toc-toggle[aria-expanded=true]{border-color:#1E4EC4;color:#1E4EC4;background:#EAF0FD}
+.toc-toggle .ms{font-size:18px}
+.course-bar .prog,.course-bar .xp,.course-bar .ftog{flex:none}
+.contents-panel{display:none;background:#F5F8FE;border-bottom:1px solid #E5E7EB}
+.contents-panel.open{display:block}
+.contents-panel-in{width:100%;max-width:1280px;margin:0 auto;padding:12px max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px))}
+.contents-panel .chips{padding-bottom:2px}
+@media(max-width:560px){
+  :root{--site-head-h:71px}
+  .course-bar-in{height:48px;gap:8px}
+  .course-bar-title{font-size:14px}
+}
+
+/* ---------- Site chrome: footer (mirrors cms/chrome.php) ---------- */
+</style>
+
+<!--TFL:HEADER-->
+<header class="tfl-head">
+  <div class="tfl-head-bar">
+    <a class="tfl-logo" href="https://thefinalleap.top/" aria-label="The Final Leap — home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 60" class="tfl-logo-svg" role="img" aria-label="The Final Leap — 10X Engineering &amp; AI"><g transform="translate(4,10)"><rect width="40" height="40" rx="10" fill="#1E4EC4"/><path d="M12 28L20 18L28 24L34 14" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polygon points="34,14 34,20 28,14" fill="#ED9010"/><circle cx="20" cy="18" r="2.5" fill="#ED9010"/><circle cx="28" cy="24" r="2.5" fill="#ED9010"/></g><text x="56" y="32" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-weight="800" font-size="21" fill="#1D1A4E" letter-spacing="-0.5">The Final Leap</text><text x="57" y="46" font-family="'Roboto Flex',Arial,sans-serif" font-weight="600" font-size="9.5" fill="#ED9010" letter-spacing="1.3">10X ENGINEERING &amp; AI</text></svg></a>
+    <nav class="tfl-nav" aria-label="Primary"><a href="https://thefinalleap.top/">Home</a><a href="https://thefinalleap.top/about-us/">About Us</a><a href="https://thefinalleap.top/consulting/">Consulting</a><a href="https://thefinalleap.top/training/">Training</a><a href="https://thefinalleap.top/case-studies/">Case Studies</a><a href="https://thefinalleap.top/insights/">Insights</a><a href="https://thefinalleap.top/careers/">Careers</a></nav>
+    <div class="tfl-head-actions">
+      <a class="tfl-cta tfl-cta-head" href="https://thefinalleap.top/contact/#booking-form">Book a Discovery Call</a>
+      <button id="tflMenuBtn" type="button" class="tfl-iconbtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="tflDrawer"><span class="tfl-ms" id="tflMenuIcon" aria-hidden="true">menu</span></button>
+    </div>
+  </div>
+  <div id="tflDrawer" class="tfl-drawer"><a href="https://thefinalleap.top/">Home</a><a href="https://thefinalleap.top/about-us/">About Us</a><a href="https://thefinalleap.top/consulting/">Consulting</a><a href="https://thefinalleap.top/training/">Training</a><a href="https://thefinalleap.top/case-studies/">Case Studies</a><a href="https://thefinalleap.top/insights/">Insights</a><a href="https://thefinalleap.top/careers/">Careers</a><a class="tfl-cta" href="https://thefinalleap.top/contact/#booking-form">Book a Discovery Call</a></div>
+</header>
+<!--/TFL:HEADER-->
+
+<div class="course-bar">
+  <div class="course-bar-in">
+    <span class="course-bar-title">GenAI System Design Atlas</span>
+    <span class="course-bar-sp"></span>
+    <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="contentsPanel"><span class="ms" aria-hidden="true">list</span> Contents</button>
+    <div class="prog" title="Chapters marked studied"><i id="progbar"></i></div>
+  </div>
+</div>
+<div class="contents-panel" id="contentsPanel"><div class="contents-panel-in">
+  <nav class="chips" id="chips" aria-label="Chapters"></nav>
+</div></div>
+
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/free/">Free courses</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">GenAI System Design Atlas</span></p>
+
+<section class="hero" id="top">
+  <div class="eyebrow">Study guide · Generative AI System Design Interview</div>
+  <h1>The <span>GenAI System Design</span> Atlas</h1>
+  <p class="lede">All eleven chapters of the book, rebuilt as diagrams, flowcharts and things you can poke at: tokenizers, beam search, sampling dials, a live diffusion noiser, an ANN search, BLEU and perplexity calculators, and a quiz at the end.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--found)"></i>Foundations</span>
+    <span><i class="dot" style="background:var(--text)"></i>Text &amp; language systems</span>
+    <span><i class="dot" style="background:var(--img)"></i>Image systems</span>
+    <span><i class="dot" style="background:var(--vid)"></i>Video systems</span>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<!-- ================= CH 1 ================= -->
+<section class="ch mod-found" id="ch1" data-ch="1">
+  <div class="ch-head"><div class="ch-num">01</div><div><div class="eyebrow">Foundations</div><h2>Introduction &amp; the Interview Framework</h2></div>
+  <div class="ch-meta"><span class="tag">AI vs ML</span><span class="tag">Scaling</span><span class="tag">Distributed training</span><label class="donebox"><input type="checkbox" data-done="1">Studied</label></div></div>
+
+  <div class="prose"><p>AI is the broad goal of machines doing tasks that need human-like reasoning. Machine learning is the part of AI that learns those behaviours from data instead of hand-written rules. ML models split into two families depending on what they learn about the data.</p></div>
+
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 720 300" role="img" aria-label="Nested diagram: AI contains ML which contains discriminative and generative models">
+      <rect x="10" y="10" width="700" height="280" rx="24" class="box"/>
+      <text x="30" y="38" class="t-m">ARTIFICIAL INTELLIGENCE</text>
+      <rect x="40" y="52" width="640" height="220" rx="20" class="acc"/>
+      <text x="60" y="78" class="t-c">MACHINE LEARNING · learns from data</text>
+      <rect x="70" y="95" width="280" height="160" rx="16" class="box"/>
+      <text x="90" y="122" style="font-weight:600">Discriminative</text>
+      <text x="90" y="145" class="t-m">learns P(Y | X)</text>
+      <text x="90" y="172">classify · regress</text>
+      <text x="90" y="196" class="t-m">logistic reg · SVM · trees</text>
+      <text x="90" y="216" class="t-m">kNN · neural nets</text>
+      <rect x="370" y="95" width="290" height="160" rx="16" style="fill:color-mix(in srgb,var(--img) 14%,var(--surface));stroke:var(--img);stroke-width:1.5"/>
+      <text x="390" y="122" style="font-weight:600">Generative</text>
+      <text x="390" y="145" class="t-m">learns P(X) or P(X, Y)</text>
+      <text x="390" y="172">sample new data</text>
+      <text x="390" y="196" class="t-m">classic: Naive Bayes · GMM · HMM</text>
+      <text x="390" y="216" class="t-m">modern: VAE · GAN · diffusion · AR</text>
+    </svg>
+    <figcaption>Discriminative models draw boundaries between classes. Generative models learn the data distribution itself, so they can sample brand-new instances.</figcaption>
+  </figure>
+
+  <div class="grid2">
+    <div class="card"><h4>Discriminative tasks</h4><ul><li>Object detection, segmentation</li><li>Sentiment analysis, NER</li><li>Recommendation, visual search</li><li>Speech recognition</li></ul></div>
+    <div class="card" style="--c:var(--img)"><h4>Generative tasks</h4><ul><li>Chatbots, summarization, captioning</li><li>Text-to-image, face generation</li><li>Text-to-video</li><li>Audio synthesis</li></ul></div>
+  </div>
+
+  <h3>Why GenAI got so powerful</h3>
+  <div class="grid3">
+    <div class="card"><h4>1 · Data</h4><p>Self-supervised learning removes the need for labels, so models train on internet-scale corpora. Llama 3 saw about 15 trillion tokens (~50 TB); Flamingo used 1.8 billion image–text pairs.</p></div>
+    <div class="card"><h4>2 · Model capacity</h4><p>Measured by parameter count (PaLM 540B, Llama 3 405B, GPT-3 175B, Flamingo 80B, Imagen 2B) and by FLOPs per forward pass. Dense layers cost more FLOPs than sparse ones at equal parameter count.</p></div>
+    <div class="card"><h4>3 · Compute</h4><p>GPUs and TPUs plus distributed training. PaLM-2 used roughly 10<sup>22</sup> training FLOPs; GPT-4 reportedly cost over $100M to train.</p></div>
+  </div>
+
+  <div class="bench" data-w="flops"></div>
+  <div class="bench" data-w="compute"></div>
+
+  <h3>Scaling laws</h3>
+  <div class="prose"><p>OpenAI (2020) found that loss falls as a smooth power law when you grow model size N, data D or compute C, and that scale matters far more than architecture tweaks. DeepMind's Chinchilla work (2022) showed many LLMs were undertrained: data should grow linearly with model size. There is now speculation about an inference-time scaling law too, after reasoning models like o1.</p></div>
+  <div class="bench" data-w="chinchilla"></div>
+
+  <h3>Risks and limitations</h3>
+  <div class="grid2">
+    <div class="card" style="--c:var(--bad)"><h4>Ethical</h4><p>Bias, IP questions, misinformation, misuse of generated content.</p></div>
+    <div class="card" style="--c:var(--bad)"><h4>Environmental</h4><p>Training at scale consumes large amounts of energy.</p></div>
+    <div class="card" style="--c:var(--bad)"><h4>Model limits</h4><p>Hallucination, shallow understanding, weak multi-step reasoning.</p></div>
+    <div class="card" style="--c:var(--bad)"><h4>Security</h4><p>Deepfakes, automated phishing, adversarial manipulation of outputs.</p></div>
+  </div>
+
+  <h3>The 7-step interview framework</h3>
+  <div class="prose"><p>Every later chapter follows this sequence. Click a step to see what to cover and the questions to ask.</p></div>
+  <div class="bench" data-w="framework"></div>
+
+  <h3>Data preparation: traditional ML vs GenAI</h3>
+  <div class="grid2">
+    <div class="card"><h4>Traditional (structured)</h4><div class="flow" data-flow="tradData"></div><p>Data engineering (ETL) plus feature engineering: missing values, categorical encoding, bucketing, feature stores like Tecton or SageMaker.</p></div>
+    <div class="card"><h4>GenAI (unstructured)</h4><div class="flow" data-flow="genData"></div><p>Collect at huge scale (including synthetic data), clean it (harm, NSFW, low quality, duplicates), then store and retrieve it efficiently: HDFS/S3, Parquet/ORC, sharding, indexing, caching.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>Synthetic data <span class="pro">pros</span></h4><ul><li>More diversity, fills imbalanced classes</li><li>Scales where manual collection can't</li></ul></div>
+    <div class="card"><h4>Synthetic data <span class="con">cons</span></h4><ul><li>Inherits the source model's errors and biases</li><li>May not represent the real distribution</li><li>Misses real-world complexity</li></ul></div>
+  </div>
+
+  <h3>Self-attention, the core of the Transformer</h3>
+  <div class="formula">Q = XW<sub>Q</sub>,&nbsp; K = XW<sub>K</sub>,&nbsp; V = XW<sub>V</sub>&nbsp;&nbsp;&nbsp;&nbsp; Attention(Q,K,V) = softmax( QK<sup>T</sup> / √d<sub>k</sub> ) · V</div>
+  <div class="formula" style="margin-top:8px">MultiHead(Q,K,V) = Concat(head<sub>1</sub>,…,head<sub>h</sub>) W<sub>O</sub>,&nbsp;&nbsp; head<sub>i</sub> = Attention(QW<sub>i</sub><sup>Q</sup>, KW<sub>i</sub><sup>K</sup>, VW<sub>i</sub><sup>V</sup>)</div>
+  <p class="note">Dividing by √d<sub>k</sub> stops dot products from growing so large that softmax saturates and gradients vanish. Multiple heads let the model attend to different relationship types at once.</p>
+
+  <h3>Training large models efficiently</h3>
+  <div class="grid3">
+    <div class="card"><h4>Gradient checkpointing</h4><p>Keep only some activations and recompute the rest in the backward pass. Trades compute for memory.</p></div>
+    <div class="card"><h4>Mixed precision (AMP)</h4><p>Most maths in 16-bit, sensitive ops in 32-bit, with loss scaling for stability. Faster and lighter.</p></div>
+    <div class="card"><h4>Distributed training</h4><p>Split data, model, or both across devices. ZeRO and FSDP shard optimizer state, gradients and weights.</p></div>
+  </div>
+  <div class="bench" data-w="parallel"></div>
+
+  <h3>Evaluation: offline and online</h3>
+  <div class="grid2">
+    <div class="tbl"><table><thead><tr><th>Discriminative task</th><th>Offline metrics</th></tr></thead><tbody>
+      <tr><td>Classification</td><td>Precision, recall, F1, accuracy, confusion matrix</td></tr>
+      <tr><td>Regression</td><td>MSE, MAE, RMSE</td></tr>
+      <tr><td>Ranking</td><td>Precision@k, recall@k, MRR, mAP, nDCG</td></tr></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>Generative task</th><th>Offline metrics</th></tr></thead><tbody>
+      <tr><td>Text generation</td><td>Perplexity, BLEU, METEOR, ROUGE, CIDEr</td></tr>
+      <tr><td>Image generation</td><td>FID, IS, KID, SWD, PPL, LPIPS</td></tr>
+      <tr><td>Text-to-video</td><td>FVD, CLIPScore, FID, LPIPS, KID</td></tr></tbody></table></div>
+  </div>
+  <p class="note">Online metrics come from production and tie to the business: click-through rate, conversion, latency, engagement, revenue per user, churn, satisfaction, retention, completion rate.</p>
+  <div class="callout"><b>Interview tip.</b> There is no single correct design. Interviewers grade the structure of your thinking, your trade-off reasoning and your business sense when picking online metrics.</div>
+</section>
+
+<!-- ================= CH 2 ================= -->
+<section class="ch mod-text" id="ch2" data-ch="2">
+  <div class="ch-head"><div class="ch-num">02</div><div><div class="eyebrow">Text · decoder-only Transformer</div><h2>Gmail Smart Compose</h2></div>
+  <div class="ch-meta"><span class="tag">Tokenization</span><span class="tag">Positional encoding</span><span class="tag">Beam search</span><label class="donebox"><input type="checkbox" data-done="2">Studied</label></div></div>
+  <div class="prose"><p>As a user types an email, the system suggests the next few words in under ~100 ms. Requirements from the interview: no personalization, English only, ~1 billion emails for training, 1.8 billion users, suggest only when confident, and avoid biased suggestions.</p></div>
+  <div class="dcard" data-card="2"></div>
+
+  <h3>Why a Transformer instead of an RNN</h3>
+  <div class="tbl"><table><thead><tr><th>Feature</th><th>RNN (GRU, LSTM)</th><th>Transformer</th></tr></thead><tbody>
+    <tr><td>Training efficiency</td><td>Sequential, slow</td><td class="hl">Parallel over all tokens</td></tr>
+    <tr><td>Long sequences</td><td>Vanishing gradients</td><td class="hl">Self-attention reaches any position</td></tr>
+    <tr><td>Scalability</td><td>Limited</td><td class="hl">Highly scalable</td></tr>
+    <tr><td>Cost</td><td>O(n) steps</td><td>Attention is O(n²) in sequence length (FlashAttention and grouped attention help)</td></tr></tbody></table></div>
+
+  <h3>Data preparation</h3>
+  <div class="flow" data-flow="ch2data"></div>
+  <p class="note">Cleaning removes non-English text, masks PII (emails, phones, names become placeholders), strips symbols like ©, ™ and emoji, and deduplicates. Normalization maps variants like "(123) 456-7890" and "123.456.7890" to one format.</p>
+  <div class="bench" data-w="tokenizer"></div>
+  <div class="tbl"><table><thead><tr><th></th><th>Character</th><th>Word</th><th>Subword</th></tr></thead><tbody>
+    <tr><td>Vocabulary size</td><td class="num">~100</td><td class="num">~300,000+</td><td class="num hl">~50k–150k</td></tr>
+    <tr><td>Unseen words</td><td>Splits into chars</td><td>Fails (OOV)</td><td class="hl">Splits into known pieces</td></tr>
+    <tr><td>Quality</td><td>Poor, tokens lack meaning</td><td>High, impractical</td><td class="hl">High and practical</td></tr>
+    <tr><td>Examples</td><td colspan="2">—</td><td>BPE (GPT-4, tiktoken), SentencePiece (Gemini)</td></tr></tbody></table></div>
+
+  <h3>Transformer variants</h3>
+  <div class="grid3">
+    <div class="card"><h4>Encoder-only</h4><p>Reads the whole input bidirectionally, outputs understanding: sentiment, NER, classification.</p><p class="note">BERT, RoBERTa</p></div>
+    <div class="card"><h4>Decoder-only ✓</h4><p>Generates one token at a time from what came before. Our pick for completion.</p><p class="note">GPT, Llama, Gemini, Claude, Grok</p></div>
+    <div class="card"><h4>Encoder-decoder</h4><p>Encoder reads the source, decoder writes a transformed output: translation.</p><p class="note">T5, BART</p></div>
+  </div>
+
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 720 210" role="img" aria-label="Decoder-only Transformer pipeline">
+      <g font-size="12">
+        <rect x="10" y="80" width="100" height="50" rx="10" class="box"/><text x="60" y="102" text-anchor="middle">Token IDs</text><text x="60" y="119" text-anchor="middle" class="t-m">[2, 733, 596]</text>
+        <rect x="140" y="80" width="110" height="50" rx="10" class="acc"/><text x="195" y="102" text-anchor="middle">Text</text><text x="195" y="119" text-anchor="middle">embedding</text>
+        <text x="270" y="110" class="t-c" font-size="18">+</text>
+        <rect x="290" y="80" width="110" height="50" rx="10" class="acc"/><text x="345" y="102" text-anchor="middle">Positional</text><text x="345" y="119" text-anchor="middle">encoding</text>
+        <rect x="430" y="40" width="130" height="130" rx="12" class="acc"/><text x="495" y="64" text-anchor="middle" class="t-c">N × block</text>
+        <rect x="445" y="76" width="100" height="32" rx="6" class="box"/><text x="495" y="96" text-anchor="middle">Masked MHA</text>
+        <rect x="445" y="118" width="100" height="32" rx="6" class="box"/><text x="495" y="138" text-anchor="middle">Feed-forward</text>
+        <rect x="590" y="80" width="120" height="50" rx="10" class="acc"/><text x="650" y="102" text-anchor="middle">Prediction head</text><text x="650" y="119" text-anchor="middle" class="t-m">softmax over vocab</text>
+        <path d="M110 105h28M250 105h14M400 105h28M560 105h28" class="ln" marker-end="url(#ar)"/>
+        <text x="650" y="160" text-anchor="middle" class="t-m">"you" 0.94</text>
+      </g>
+      <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" class="fm"/></marker></defs>
+    </svg>
+    <figcaption>Each block also has residual connections, layer norm and dropout. The head turns the last hidden state into a probability for every token in the vocabulary.</figcaption>
+  </figure>
+
+  <h4>Positional encoding</h4>
+  <div class="prose"><p>Attention is permutation-invariant, so "initialize the variable, then use it" and "use the variable, then initialize it" look identical without position information. Fixed sine-cosine encodings add no parameters and extend to longer sequences; learned encodings can fit the task better but cost parameters and may not generalize past trained lengths. Smart Compose uses fixed sine-cosine.</p></div>
+  <div class="formula">PE(pos, 2i) = sin(pos / 10000<sup>2i/d</sup>)&nbsp;&nbsp;&nbsp; PE(pos, 2i+1) = cos(pos / 10000<sup>2i/d</sup>)</div>
+  <div class="bench" data-w="pe"></div>
+
+  <h3>Training: pretrain, then finetune</h3>
+  <div class="flow" data-flow="twoStage"></div>
+  <div class="prose"><p>Both stages use <b>next-token prediction</b> with <b>cross-entropy loss</b>, computed for every position in parallel (input shifted right with &lt;BOS&gt;). Pretraining on general text (e.g. Common Crawl) teaches language; finetuning on emails teaches email style. Two-stage training gives adaptability, better generalization, fast finetuning, robustness to scarce task data, less overfitting, and lets the expensive step be reused.</p>
+  <p>The email body alone can't predict "Dear <u>John</u>". Add subject, recipient, sender and previous emails by concatenating them into one tagged prompt. In GenAI, prompt engineering replaces per-input feature engineering.</p></div>
+
+  <h3>Sampling: deterministic vs stochastic</h3>
+  <div class="grid2">
+    <div class="card"><h4>Deterministic</h4><p><span class="pro">+</span> consistent, predictable. <span class="con">−</span> low diversity, can repeat.</p><p class="note">Greedy, beam search</p></div>
+    <div class="card"><h4>Stochastic</h4><p><span class="pro">+</span> diverse, novel. <span class="con">−</span> inconsistent, occasionally inappropriate.</p><p class="note">Multinomial, top-k, top-p</p></div>
+  </div>
+  <p class="prose">Smart Compose wants the same suggestion every time and short, common phrases, so it uses <b>beam search</b>. Greedy search follows one path and can miss a better sequence hidden behind a lower-probability first token. See it happen:</p>
+  <div class="bench" data-w="beam"></div>
+
+  <h3>Evaluation</h3>
+  <div class="bench" data-w="ppl"></div>
+  <div class="prose"><p><b>ExactMatch@N</b> is the share of suggestions of length N whose words exactly equal the first N words of the real continuation. Average across N to summarize. Online: acceptance rate, usage rate, average completion time, response latency, feedback rate and human evaluation.</p></div>
+
+  <h3>Overall system</h3>
+  <div class="flow" data-flow="ch2sys"></div>
+  <div class="grid3">
+    <div class="card"><h4>Triggering service</h4><p>Watches keystrokes; fires only once there's enough context ("I hope" yes, "I" no).</p></div>
+    <div class="card"><h4>Phrase generator</h4><p>Beam search for top-k completions, then drops long suggestions and those below a confidence threshold.</p></div>
+    <div class="card"><h4>Post-processing</h4><p>Gender-neutral pronouns and words, sensitive-term replacement, NSFW filter.</p></div>
+  </div>
+  <details class="talk"><summary>Follow-up talking points</summary><ul>
+    <li>Multi-language support and personalization</li><li>Richer context (thread, recipient history)</li>
+    <li>BPE vs SentencePiece vs WordPiece</li><li>Masked language modeling and multi-token prediction</li><li>Balancing quality against the 100 ms budget</li></ul></details>
+</section>
+
+<!-- ================= CH 3 ================= -->
+<section class="ch mod-text" id="ch3" data-ch="3">
+  <div class="ch-head"><div class="ch-num">03</div><div><div class="eyebrow">Text · encoder-decoder Transformer</div><h2>Google Translate</h2></div>
+  <div class="ch-meta"><span class="tag">BPE</span><span class="tag">Cross-attention</span><span class="tag">MLM</span><span class="tag">BLEU / ROUGE / METEOR</span><label class="donebox"><input type="checkbox" data-done="3">Studied</label></div></div>
+  <div class="prose"><p>Translate between English, Spanish, Korean and French, auto-detect the source language, handle up to 1,000 words, run in the cloud. Data: 300 million sentence pairs plus terabytes of general text per language.</p></div>
+  <div class="dcard" data-card="3"></div>
+
+  <h3>Why encoder-decoder for seq2seq</h3>
+  <div class="grid3">
+    <div class="card"><h4>Separation of roles</h4><p>The encoder fully understands the source (bidirectionally) before the decoder writes.</p></div>
+    <div class="card"><h4>Variable lengths</h4><p>Input and output lengths are independent, which translation needs.</p></div>
+    <div class="card"><h4>Cross-attention</h4><p>Each output token can look at every source token while generating.</p></div>
+  </div>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 720 300" role="img" aria-label="Encoder-decoder with cross-attention">
+      <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" class="fm"/></marker></defs>
+      <text x="150" y="24" text-anchor="middle" class="t-c">ENCODER</text>
+      <rect x="40" y="36" width="220" height="200" rx="14" class="box"/>
+      <rect x="60" y="56" width="180" height="34" rx="8" class="acc"/><text x="150" y="78" text-anchor="middle">Self-attention (full)</text>
+      <rect x="60" y="100" width="180" height="34" rx="8" class="box" style="fill:var(--surface)"/><text x="150" y="122" text-anchor="middle">Add &amp; norm · FFN</text>
+      <text x="150" y="160" text-anchor="middle" class="t-m">× N blocks</text>
+      <g>
+        <rect x="56" y="186" width="40" height="30" rx="6" class="box" style="fill:var(--surface)"/><text x="76" y="206" text-anchor="middle">I</text>
+        <rect x="104" y="186" width="40" height="30" rx="6" class="box" style="fill:var(--surface)"/><text x="124" y="206" text-anchor="middle">am</text>
+        <rect x="152" y="186" width="96" height="30" rx="6" class="box" style="fill:var(--surface)"/><text x="200" y="206" text-anchor="middle">graduating</text>
+      </g>
+      <text x="560" y="24" text-anchor="middle" class="t-c">DECODER</text>
+      <rect x="430" y="36" width="260" height="200" rx="14" class="box"/>
+      <rect x="450" y="56" width="220" height="30" rx="8" class="acc"/><text x="560" y="76" text-anchor="middle">Masked self-attention</text>
+      <rect x="450" y="94" width="220" height="30" rx="8" style="fill:color-mix(in srgb,var(--vid) 22%,var(--surface));stroke:var(--vid);stroke-width:1.5"/><text x="560" y="114" text-anchor="middle">Cross-attention</text>
+      <rect x="450" y="132" width="220" height="30" rx="8" class="box" style="fill:var(--surface)"/><text x="560" y="152" text-anchor="middle">FFN → prediction head</text>
+      <text x="560" y="182" text-anchor="middle" class="t-m">&lt;BOS&gt; me estoy …</text>
+      <path d="M260 109 C340 109 360 109 448 109" class="lc" style="stroke:var(--vid)" marker-end="url(#ar3)"/>
+      <text x="355" y="100" text-anchor="middle" class="t-m">K, V</text>
+      <text x="560" y="270" text-anchor="middle">→ "graduando"</text>
+      <path d="M560 236v16" class="ln" marker-end="url(#ar3)"/>
+    </svg>
+    <figcaption>Three differences from the encoder: the decoder adds a cross-attention layer (queries from the decoder, keys/values from the encoder), masks future tokens in self-attention, and has a prediction head.</figcaption>
+  </figure>
+  <div class="bench" data-w="masks"></div>
+
+  <h3>Data preparation</h3>
+  <div class="grid2">
+    <div class="card"><h4>Do</h4><ul><li>Drop pairs with a missing side</li><li>Drop HTML noise and wrong-language pairs</li><li>Deduplicate pairs</li><li>Swap named entities for placeholders (ENTITY_1…) and restore after</li></ul></div>
+    <div class="card" style="--c:var(--muted)"><h4>No longer needed</h4><ul><li>Lowercasing (case carries meaning)</li><li>Stop-word removal (breaks grammar)</li><li>Stemming / lemmatization</li><li>Punctuation removal</li></ul></div>
+  </div>
+  <div class="bench" data-w="bpe"></div>
+
+  <h3>Training</h3>
+  <div class="prose"><p><b>Pretraining with masked language modeling.</b> Next-token prediction doesn't fit unsupervised encoder-decoder pretraining: if the encoder sees the full sentence, the decoder can just copy it. Instead, mask some tokens in the encoder input ("Thank [MASK] for inviting [MASK]"), feed the decoder the full sentence shifted right, and compute cross-entropy only at the masked positions. In practice you'd start from T5 or BART.</p>
+  <p><b>Supervised finetuning</b> on sentence pairs uses next-token prediction with cross-entropy.</p></div>
+  <div class="grid2">
+    <div class="card"><h4>Bilingual models ✓</h4><p>One model per language pair. Higher accuracy, captures nuances, easy to debug per pair. Costly to train and maintain many models. Chosen here for accuracy.</p></div>
+    <div class="card"><h4>Multilingual model</h4><p>One model for all pairs. Simpler and cheaper to serve; mT5 and mBART often match bilingual quality.</p></div>
+  </div>
+  <p class="prose"><b>Sampling:</b> beam search, for accurate and consistent translations.</p>
+
+  <h3>Evaluation</h3>
+  <div class="bench" data-w="bleu"></div>
+  <div class="grid3">
+    <div class="card"><h4>BLEU</h4><p>Precision of n-grams with clipping, geometric mean over n = 1..4, times a brevity penalty. Simple, but punishes valid paraphrases.</p></div>
+    <div class="card"><h4>ROUGE</h4><p>Recall-oriented: matched n-grams ÷ n-grams in the reference. Also blind to synonyms.</p></div>
+    <div class="card"><h4>METEOR</h4><p>Harmonic mean of precision and recall, plus synonym (WordNet) and stem matching. Best human correlation, slower, needs language resources.</p></div>
+  </div>
+  <p class="note">Online: user ratings and suggested edits, plus engagement (frequency, duration, return visits).</p>
+
+  <h3>Overall system</h3>
+  <div class="flow" data-flow="ch3sys"></div>
+  <p class="prose">The <b>language detector</b> is an encoder-only classifier: either average-pool the outputs or use the last token's representation, then a prediction head over languages. The <b>translation service</b> routes to the right bilingual model and runs beam search.</p>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>Low-resource languages via transfer learning and multilingual models (NLLB)</li><li>Decoder-only translation</li><li>Continual learning from user feedback</li><li>On-device inference</li><li>WER and other automatic metrics</li><li>Building the language detector</li></ul></details>
+</section>
+
+<!-- ================= CH 4 ================= -->
+<section class="ch mod-text" id="ch4" data-ch="4">
+  <div class="ch-head"><div class="ch-num">04</div><div><div class="eyebrow">Text · large language model</div><h2>ChatGPT: Personal Assistant Chatbot</h2></div>
+  <div class="ch-meta"><span class="tag">RoPE</span><span class="tag">Pretrain · SFT · RLHF</span><span class="tag">Top-p</span><label class="donebox"><input type="checkbox" data-done="4">Studied</label></div></div>
+  <div class="prose"><p>English, text-only, answers questions and follow-ups within a 4,096+ token context window, no web browsing or personalization, strict safety. 80,000 instruction–answer examples are available.</p></div>
+  <div class="dcard" data-card="4"></div>
+
+  <h3>Data preparation for web-scale text</h3>
+  <div class="flow" data-flow="ch4data"></div>
+
+  <h3>Positional encoding for long context</h3>
+  <div class="grid3">
+    <div class="card"><h4>Absolute</h4><p>Add p<sub>m</sub> to each token embedding. Captures position only, generalizes poorly beyond trained length.</p></div>
+    <div class="card"><h4>Relative</h4><p>Encode the offset n − m (T5 bias, DeBERTa R<sub>n−m</sub>). Better, but breaks the simple dot product and blocks linear attention.</p></div>
+    <div class="card"><h4>RoPE ✓</h4><p>Rotate q and k by an angle proportional to position. The dot product then depends only on relative distance. Used by Llama 3.</p></div>
+  </div>
+  <div class="formula">q<sub>m</sub>·k<sub>n</sub> = e<sub>m</sub>W<sub>q</sub>W<sub>k</sub>e<sub>n</sub> + e<sub>m</sub>W<sub>q</sub>W<sub>k</sub>p<sub>n</sub> + p<sub>m</sub>W<sub>q</sub>W<sub>k</sub>e<sub>n</sub> + p<sub>m</sub>W<sub>q</sub>W<sub>k</sub>p<sub>n</sub>&nbsp;&nbsp;(absolute) &nbsp;→&nbsp; f(q<sub>m</sub>, m) = q<sub>m</sub>·R(θm)&nbsp;&nbsp;(RoPE)</div>
+  <div class="bench" data-w="rope"></div>
+
+  <h3>Three-stage training</h3>
+  <div class="tbl"><table><thead><tr><th>Stage</th><th>Data</th><th>Objective</th><th>Output</th><th>Compute</th></tr></thead><tbody>
+    <tr><td><b>1 · Pretraining</b></td><td>Internet text, trillions of tokens (low quality, huge)</td><td>Next-token prediction, cross-entropy</td><td>Base model (continues text)</td><td>1000s of GPUs, months</td></tr>
+    <tr><td><b>2 · SFT</b></td><td>10k–100k (prompt, response) demos by educated contractors</td><td>Next-token prediction</td><td>SFT model (answers prompts)</td><td>1–100 GPUs, days</td></tr>
+    <tr><td><b>3a · Reward model</b></td><td>100k–1M ranked comparisons</td><td>Margin ranking loss</td><td>Scores (prompt, response)</td><td>1–100 GPUs, days</td></tr>
+    <tr><td><b>3b · RL (PPO / DPO)</b></td><td>10k–100k prompts</td><td>Maximize reward</td><td>Aligned chatbot</td><td>1–100 GPUs, days</td></tr></tbody></table></div>
+  <div class="grid2">
+    <div class="tbl"><table><thead><tr><th>Llama 1 pretraining mix</th><th>Share</th><th>Size</th></tr></thead><tbody>
+      <tr><td>Common Crawl</td><td class="num">67.0%</td><td class="num">3.3 TB</td></tr><tr><td>C4</td><td class="num">15.0%</td><td class="num">783 GB</td></tr>
+      <tr><td>GitHub</td><td class="num">4.5%</td><td class="num">328 GB</td></tr><tr><td>Books</td><td class="num">4.5%</td><td class="num">85 GB</td></tr>
+      <tr><td>Wikipedia</td><td class="num">4.5%</td><td class="num">83 GB</td></tr><tr><td>ArXiv</td><td class="num">2.5%</td><td class="num">92 GB</td></tr>
+      <tr><td>Stack Exchange</td><td class="num">2.0%</td><td class="num">78 GB</td></tr></tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>SFT dataset</th><th>Size</th></tr></thead><tbody>
+      <tr><td>InstructGPT</td><td class="num">~14,500</td></tr><tr><td>Alpaca</td><td class="num">52,000</td></tr><tr><td>Dolly-15K</td><td class="num">~15,000</td></tr><tr><td>FLAN 2022</td><td class="num">~104,000</td></tr></tbody></table>
+      <p class="note" style="padding:0 12px">36.8% of OpenAI's labelers held a master's degree.</p></div>
+  </div>
+
+  <h4 style="margin-top:20px">RLHF loop</h4>
+  <div class="flow" data-flow="rlhf"></div>
+  <div class="prose"><p>Annotators rank several SFT responses per prompt (ranking is more consistent than scoring), which become (prompt, winner, loser) pairs. The reward model is often a copy of the SFT model with a scalar head. OpenAI used a 6B reward model for a 175B LLM.</p></div>
+  <div class="bench" data-w="margin"></div>
+
+  <h3>Sampling: why top-p wins for open-ended chat</h3>
+  <div class="prose"><p>Greedy and beam search loop and repeat ("The weather today is sunny. The weather today is sunny…"). Multinomial sampling is incoherent on flat distributions. Top-k uses a fixed set size, which is wrong for both sharp and flat distributions. Top-p picks the smallest set whose cumulative probability passes p, so it adapts. Temperature reshapes the distribution first.</p></div>
+  <div class="formula">p<sub>i</sub> = exp(x<sub>i</sub>/T) / Σ<sub>j</sub> exp(x<sub>j</sub>/T)&nbsp;&nbsp;&nbsp; T&lt;1 sharper · T=1 normal · T&gt;1 flatter · T=0 deterministic</div>
+  <div class="bench" data-w="decode"></div>
+  <div class="tbl"><table><thead><tr><th>Use case</th><th>Temperature</th><th>Top-p</th><th>Behaviour</th></tr></thead><tbody>
+    <tr><td>Code generation</td><td class="num">0.2</td><td class="num">0.1</td><td>Focused, follows conventions</td></tr>
+    <tr><td>Creative writing</td><td class="num">0.7</td><td class="num">0.8</td><td>Exploratory, diverse</td></tr>
+    <tr><td>Chatbot responses</td><td class="num">0.5</td><td class="num">0.5</td><td>Balanced and natural</td></tr></tbody></table></div>
+  <p class="note">Repetition penalties help too: no_repeat_ngram_size in Hugging Face, frequency_penalty in the OpenAI API.</p>
+
+  <h3>Evaluation</h3>
+  <div class="tbl"><table><thead><tr><th>Area</th><th>Capability</th><th>Benchmarks</th></tr></thead><tbody>
+    <tr><td rowspan="6">Task-specific</td><td>Common-sense reasoning</td><td>PIQA, SIQA, HellaSwag, WinoGrande, OpenBookQA, CommonsenseQA</td></tr>
+    <tr><td>World knowledge</td><td>TriviaQA, Natural Questions, SQuAD</td></tr>
+    <tr><td>Reading comprehension</td><td>SQuAD, QuAC, BoolQ</td></tr>
+    <tr><td>Math</td><td>MATH, GSM8K</td></tr>
+    <tr><td>Code</td><td>HumanEval, MBPP</td></tr>
+    <tr><td>Composite</td><td>MMLU, MMMLU, AGIEval, Llama 3 human eval (1,800 prompts)</td></tr>
+    <tr><td rowspan="5">Safety</td><td>Toxicity</td><td>RealToxicityPrompts, ToxiGen, HateCheck</td></tr>
+    <tr><td>Bias &amp; fairness</td><td>CrowS-Pairs, BBQ, BOLD</td></tr>
+    <tr><td>Truthfulness</td><td>TruthfulQA</td></tr>
+    <tr><td>Privacy</td><td>PrivacyQA</td></tr>
+    <tr><td>Adversarial robustness</td><td>AdvGLUE, TextFooler, AdvBench</td></tr></tbody></table></div>
+  <p class="note">Perplexity is a first sanity check only. Human evaluation remains the most reliable. Online: ratings, engagement, conversion, and leaderboards like LMSYS Chatbot Arena (800k+ pairwise votes).</p>
+
+  <h3>Inference pipeline</h3>
+  <div class="flow" data-flow="ch4sys"></div>
+  <p class="note">Session management feeds chat history with each enhanced prompt so follow-ups stay coherent. A rejection-response generator explains politely when a prompt or answer is unsafe.</p>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>Multi-turn dialogue state, KV cache, grouped-query attention</li><li>Multi-token prediction, very long contexts</li><li>Multimodal LLMs, RAG (chapter 6), chain-of-thought</li><li>Distillation for speed; domain adaptation without forgetting</li><li>PPO vs DPO vs rejection sampling; red-teaming; super-alignment</li><li>In-context learning; verifiable justifications</li></ul></details>
+</section>
+
+<!-- ================= CH 5 ================= -->
+<section class="ch mod-img" id="ch5" data-ch="5">
+  <div class="ch-head"><div class="ch-num">05</div><div><div class="eyebrow">Image → text · multimodal</div><h2>Image Captioning</h2></div>
+  <div class="ch-meta"><span class="tag">ViT encoder</span><span class="tag">Patchify</span><span class="tag">CIDEr</span><label class="donebox"><input type="checkbox" data-done="5">Studied</label></div></div>
+  <div class="prose"><p>Suggest short asset names when designers upload everyday images. English only, 400 million noisy image–caption pairs, 1–2 s latency, images at least 256×256, skip ambiguous images, and avoid biased or offensive captions.</p></div>
+  <div class="dcard" data-card="5"></div>
+
+  <h3>Treat the image as a new "language"</h3>
+  <div class="flow" data-flow="ch5arch"></div>
+  <div class="grid2">
+    <div class="card"><h4>Single-token output</h4><p>Whole image in one vector. Simple and cheap, but loses local detail and gives generic captions.</p></div>
+    <div class="card"><h4>Sequence of tokens ✓</h4><p>One vector per region or patch. Richer, and lets the decoder attend to different regions as it writes.</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h4>CNN encoder</h4><p>Convolutions produce a grid (e.g. 3×3×c) that is flattened to 9 tokens. Good at local patterns, weak at long-range relations.</p></div>
+    <div class="card"><h4>Transformer encoder (ViT) ✓</h4><p>Patchify → positional encoding → Transformer. Captures local and global relationships through self-attention.</p></div>
+  </div>
+  <div class="bench" data-w="patchify"></div>
+  <p class="note">Positional encoding can be 1D (index in the flattened sequence) or 2D (row, column), learned or fixed. ViT uses learnable 1D; in practice you test combinations.</p>
+
+  <h3>Data preparation</h3>
+  <div class="grid2">
+    <div class="card"><h4>Captions</h4><ul><li>Remove non-English captions</li><li>Deduplicate images (perceptual hash, CLIP) and captions</li><li>Drop pairs with CLIP relevance below ~0.25</li><li>Summarize long captions with an LLM</li><li>Normalize, then BPE-tokenize</li></ul></div>
+    <div class="card"><h4>Images</h4><ul><li>Drop images under 256×256</li><li>Normalize pixels to [0,1]</li><li>Remove blurry or badly exposed images (LAION aesthetics predictor)</li><li>Resize the short side, then center-crop</li></ul></div>
+  </div>
+  <div class="bench" data-w="crop"></div>
+
+  <h3>Training and sampling</h3>
+  <div class="prose"><p>Start from pretrained parts: a CLIP or ViT image encoder and a GPT-2 or Llama text decoder. Finetune both on the 400M pairs with next-token prediction and cross-entropy. Sample with <b>beam search</b> for quality, consistency and coherence; if the caption's cumulative probability falls below a threshold, suggest nothing.</p></div>
+
+  <h3>Evaluation: CIDEr</h3>
+  <div class="prose"><p>Validation images have several human reference captions. CIDEr turns each caption into a TF-IDF vector (rare, informative words weigh more), takes the cosine similarity between the generated caption and each reference, and averages them. It rewards consensus with many references.</p></div>
+  <figure class="fig">
+    <div class="eyebrow" style="margin-bottom:8px">Generated: "Tulip with leaves"</div>
+    <div class="bars" id="ciderBars"></div>
+    <div class="formula" style="margin-top:12px">CIDEr = (0.688 + 0.257 + 0.766) / 3 = 0.570</div>
+    <figcaption>Pros: consensus-based, weights important words, robust to phrasing. Cons: costly TF-IDF at scale, depends on reference quality, penalizes novel but accurate wording, no real semantics ("coffee on the table" vs "table on the coffee").</figcaption>
+  </figure>
+  <p class="note">Online metrics matter less here: captioning is usually embedded in a larger product and quality is subjective, so offline BLEU, ROUGE, METEOR and CIDEr lead.</p>
+
+  <h3>Overall system</h3>
+  <div class="flow" data-flow="ch5sys"></div>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>Visual question answering</li><li>Domain adaptation (medical, diagrams)</li><li>Multilingual captions</li><li>Edge-device captioning</li><li>Generating and ranking multiple captions</li><li>BLIP-2, BLIP-3 and InternVL</li></ul></details>
+</section>
+
+<!-- ================= CH 6 ================= -->
+<section class="ch mod-text" id="ch6" data-ch="6">
+  <div class="ch-head"><div class="ch-num">06</div><div><div class="eyebrow">Text · retrieval + generation</div><h2>Retrieval-Augmented Generation</h2></div>
+  <div class="ch-meta"><span class="tag">Parsing &amp; chunking</span><span class="tag">ANN search</span><span class="tag">Prompt engineering</span><label class="donebox"><input type="checkbox" data-done="6">Studied</label></div></div>
+  <div class="prose"><p>A ChatPDF-style assistant answering employee questions from ~5 million internal wiki and forum pages (PDFs with text, tables, diagrams; mixed layouts), growing 20% a year. Answers must cite documents, English only, a few seconds of latency is fine.</p></div>
+  <div class="dcard" data-card="6"></div>
+
+  <h3>Three ways to give an LLM company knowledge</h3>
+  <div class="grid3">
+    <div class="card"><h4>Finetuning</h4><p><span class="pro">+</span> domain-tailored, accurate on niche topics<br><span class="con">−</span> expensive, needs constant retraining, expertise and lots of data; no references</p></div>
+    <div class="card"><h4>Prompt engineering</h4><p><span class="pro">+</span> easy, cheap, flexible<br><span class="con">−</span> inconsistent, shallow customization; 5M pages don't fit in any context window</p></div>
+    <div class="card" style="border-color:var(--c)"><h4>RAG ✓</h4><p><span class="pro">+</span> current information, cites sources, scales<br><span class="con">−</span> two components to tune; answers only as good as retrieval</p></div>
+  </div>
+
+  <h3>Data preparation: parse → chunk → index</h3>
+  <div class="grid2">
+    <div class="card"><h4>Rule-based parser</h4><p>Hand-written layout rules. Fine for one fixed template, brittle on varied layouts.</p></div>
+    <div class="card"><h4>AI-based parser ✓</h4><p>Layout detection boxes text, tables and figures, then OCR reads each box in order (Layout-Parser, Dedoc, Google Document AI, PDF.co).</p></div>
+  </div>
+  <div class="bench" data-w="chunk"></div>
+  <div class="tbl"><table><thead><tr><th>Retrieval technique</th><th>Strength</th><th>Weakness</th></tr></thead><tbody>
+    <tr><td>Keyword</td><td>Fast, simple</td><td>No meaning, misses synonyms</td></tr>
+    <tr><td>Full-text (Elasticsearch)</td><td>Phrases and partial matches</td><td>Heavy at scale, weak semantics</td></tr>
+    <tr><td>Knowledge graph</td><td>Entity relationships, complex queries</td><td>Costly to build and maintain</td></tr>
+    <tr class="hl"><td><b>Vector ✓</b></td><td>Semantic match, scales, fast once indexed</td><td>Needs good encoders</td></tr></tbody></table></div>
+
+  <h3>Models in the pipeline</h3>
+  <div class="prose"><p>Text chunks go through a text encoder; images through an image encoder in the <b>same embedding space</b>, either with CLIP's paired encoders or by captioning the image and embedding the caption. The query uses the same text encoder. Any LLM can generate. Finetune only if good retrieval and prompts still give poor answers; <b>RAFT</b> trains the LLM with relevant ("golden") and distractor documents so it learns to ignore noise.</p></div>
+
+  <h3>Nearest neighbour search</h3>
+  <div class="prose"><p>Exact search compares the query with all N items: O(N·D), 40 million comparisons per query here. Approximate nearest neighbour (ANN) trades a little recall for sublinear time. Families: tree-based (k-d tree, R-tree, Annoy), locality-sensitive hashing, clustering-based (chosen here), and graph-based (HNSW). Libraries: FAISS, ScaNN, Elasticsearch.</p></div>
+  <div class="bench" data-w="ann"></div>
+
+  <h3>Prompt engineering for generation</h3>
+  <div class="grid2">
+    <div class="card"><h4>Design principles</h4><ul><li>Start simple, iterate</li><li>Break complex tasks into steps</li><li>Clear, action-first instructions, separated with ###</li><li>Be specific about format and style</li><li>Balance prompt length</li></ul></div>
+    <div class="card"><h4>Techniques</h4><ul><li><b>Chain-of-thought</b>: reason step by step (and test-time compute)</li><li><b>Few-shot</b>: show input-output examples</li><li><b>Role-specific</b>: "You are an experienced …"</li><li><b>User-context</b>: language, profile, location, date</li></ul></div>
+  </div>
+  <div class="bench" data-w="prompt"></div>
+
+  <h3>Evaluation: the RAG triad</h3>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 640 300" role="img" aria-label="RAG evaluation triad between query, context and answer">
+      <circle cx="120" cy="230" r="44" class="acc"/><text x="120" y="235" text-anchor="middle">Query</text>
+      <circle cx="320" cy="60" r="44" class="acc"/><text x="320" y="65" text-anchor="middle">Context</text>
+      <circle cx="520" cy="230" r="44" class="acc"/><text x="520" y="235" text-anchor="middle">Answer</text>
+      <line x1="150" y1="198" x2="290" y2="92" class="lc"/><text x="168" y="134" class="t-c">Context relevance</text>
+      <line x1="350" y1="92" x2="490" y2="198" class="lc"/><text x="430" y="134" class="t-c">Faithfulness</text>
+      <line x1="164" y1="230" x2="476" y2="230" class="lc"/><text x="320" y="222" text-anchor="middle" class="t-c">Answer relevance</text>
+      <text x="520" y="292" text-anchor="middle" class="t-m">vs reference → answer correctness</text>
+    </svg>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h4>Context relevance</h4><p>Did retrieval surface the right chunks at the top? Hit rate, MRR, NDCG, Precision@k.</p></div>
+    <div class="card"><h4>Faithfulness</h4><p>Is every claim grounded in the retrieved context? Human review, Ragas/ARES fact-checking, consistency checks.</p></div>
+    <div class="card"><h4>Answer relevance</h4><p>Does it answer the question fully without padding? Often judged by another LLM.</p></div>
+    <div class="card"><h4>Answer correctness</h4><p>Similarity to a reference answer: BLEU, ROUGE, METEOR.</p></div>
+  </div>
+
+  <h3>Overall system</h3>
+  <div class="flow" data-flow="ch6index"></div>
+  <div class="flow" data-flow="ch6sys"></div>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>Table detection in parsing (TableNet, CascadeTabNet)</li><li>ANN algorithm internals</li><li>User-uploaded documents</li><li>Dynamic retrieval (Active RAG, Self-RAG)</li><li>Query rewriting and HyDE</li><li>Test-time compute scaling</li></ul></details>
+</section>
+
+<!-- ================= CH 7 ================= -->
+<section class="ch mod-img" id="ch7" data-ch="7">
+  <div class="ch-head"><div class="ch-num">07</div><div><div class="eyebrow">Image · generative adversarial network</div><h2>Realistic Face Generation</h2></div>
+  <div class="ch-meta"><span class="tag">GAN</span><span class="tag">Normalization</span><span class="tag">IS &amp; FID</span><label class="donebox"><input type="checkbox" data-done="7">Studied</label></div></div>
+  <div class="prose"><p>Generate diverse, realistic 1024×1024 faces in under a second for entertainment, trained on 70,000 licensed face images. Attribute control (age, expression) is optional.</p></div>
+  <div class="dcard" data-card="7"></div>
+
+  <h3>The four image-generation families</h3>
+  <div class="grid2">
+    <div class="card"><h4>VAE</h4><div class="flow" data-flow="vae"></div><p>Encode to a Gaussian latent, decode back. Fast and stable, but blurry.</p></div>
+    <div class="card"><h4>GAN</h4><div class="flow" data-flow="gan"></div><p>Generator vs discriminator. Sharp, fast, structured latent; unstable training.</p></div>
+    <div class="card"><h4>Autoregressive</h4><div class="flow" data-flow="ar"></div><p>Image as a token sequence through a Transformer. Detailed, flexible conditioning; slow.</p></div>
+    <div class="card"><h4>Diffusion</h4><div class="flow" data-flow="diff"></div><p>Learn to remove noise step by step. Best quality; slow, heavy.</p></div>
+  </div>
+  <div class="tbl" id="famTable"></div>
+  <div class="callout"><b>Choice: GAN.</b> It's fast enough for sub-second generation and its structured latent space allows facial attribute edits (StyleGAN), which no other family offers.</div>
+
+  <h3>Data preparation</h3>
+  <p class="prose">Remove low-quality images, augment (flip, rotate, colour jitter), resize to 1024×1024 and normalize to [−1, 1] to match tanh, then tag gender, age and other attributes so you can rebalance the set and avoid bias.</p>
+
+  <h3>Architecture</h3>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 720 230" role="img" aria-label="Generator upsamples noise to an image, discriminator downsamples an image to a probability">
+      <defs><marker id="ar7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" class="fm"/></marker></defs>
+      <text x="10" y="20" class="t-c">GENERATOR</text>
+      <rect x="10" y="80" width="10" height="40" class="box"/><text x="4" y="140" class="t-m">z</text>
+      <rect x="40" y="88" width="20" height="24" class="acc"/><text x="50" y="140" text-anchor="middle" class="t-m">4²</text>
+      <rect x="80" y="80" width="30" height="40" class="acc"/><text x="95" y="140" text-anchor="middle" class="t-m">8²</text>
+      <rect x="130" y="68" width="40" height="64" class="acc"/><text x="150" y="150" text-anchor="middle" class="t-m">16²</text>
+      <rect x="190" y="56" width="50" height="88" class="acc"/><text x="215" y="160" text-anchor="middle" class="t-m">32²</text>
+      <rect x="260" y="40" width="70" height="120" rx="6" style="fill:color-mix(in srgb,var(--img) 30%,var(--surface));stroke:var(--img)"/><text x="295" y="105" text-anchor="middle">image</text>
+      <text x="170" y="195" text-anchor="middle" class="t-m">ConvTranspose2d → BatchNorm → ReLU (tanh last)</text>
+      <path d="M335 100h40" class="ln" marker-end="url(#ar7)"/>
+      <text x="390" y="20" class="t-c">DISCRIMINATOR</text>
+      <rect x="380" y="40" width="70" height="120" rx="6" style="fill:color-mix(in srgb,var(--img) 30%,var(--surface));stroke:var(--img)"/><text x="415" y="105" text-anchor="middle">real?</text>
+      <rect x="470" y="56" width="50" height="88" class="acc"/><rect x="540" y="68" width="40" height="64" class="acc"/><rect x="600" y="80" width="30" height="40" class="acc"/>
+      <rect x="650" y="85" width="60" height="30" rx="6" class="box"/><text x="680" y="105" text-anchor="middle">p∈[0,1]</text>
+      <text x="560" y="195" text-anchor="middle" class="t-m">Conv2d(stride 2) → BN → ReLU → FC → sigmoid</text>
+    </svg>
+    <figcaption>Transposed convolution inserts zeros between input pixels and convolves, growing the feature map. The generator ends in tanh so pixels land in [−1, 1]; the discriminator ends in a sigmoid probability.</figcaption>
+  </figure>
+  <h4>Normalization layers</h4>
+  <p class="prose">Normalization keeps activation distributions stable, which matters doubly in a two-network game. Coloured cells are normalized together.</p>
+  <div class="bench" data-w="norm"></div>
+
+  <h3>Adversarial training</h3>
+  <div class="bench" data-w="gantrain"></div>
+  <div class="formula">L<sub>D</sub> = −(1/m)Σ log D(x<sup>(i)</sup>) − (1/n)Σ log(1 − D(G(z<sup>(j)</sup>)))</div>
+  <div class="formula" style="margin-top:8px">min<sub>G</sub> max<sub>D</sub> &nbsp;(1/m)Σ log D(x) + (1/n)Σ log(1 − D(G(z)))&nbsp;&nbsp;&nbsp; (minimax)</div>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><h4>Vanishing gradients</h4><p>A too-good discriminator gives G no signal. Fix: G maximizes log D(G(z)) instead (modified minimax), or use Wasserstein loss with a "critic" score.</p></div>
+    <div class="card"><h4>Mode collapse</h4><p>G finds one image that fools D and repeats it. Fix: Wasserstein loss, unrolled GANs.</p></div>
+    <div class="card"><h4>Failure to converge</h4><p>As G improves, D drops to coin-flip and its feedback becomes noise. Fix: normalization, separate learning rates, weight decay, noise on D's inputs.</p></div>
+  </div>
+
+  <h3>Sampling the latent space</h3>
+  <div class="bench" data-w="latent"></div>
+
+  <h3>Evaluation</h3>
+  <div class="grid2">
+    <div class="card"><h4>Inception score (higher is better)</h4><div class="flow" data-flow="is"></div><p>Quality: each image has a peaked class distribution. Diversity: the average (marginal) distribution is flat. IS = exp(mean KL).</p></div>
+    <div class="card"><h4>FID (lower is better)</h4><div class="flow" data-flow="fid"></div><p>Fréchet distance between Gaussians fit to Inception features of real and generated images. Covariance captures diversity, mean captures realism.</p></div>
+  </div>
+  <p class="note">Both rely on ImageNet classes and can disagree with people; CLIP features align better. Human pairwise preference ("which looks more photorealistic?") stays the gold standard. Online: user feedback and latency.</p>
+
+  <h3>Overall system</h3>
+  <div class="flow" data-flow="ch7sys"></div>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>DCGAN vs WGAN vs StyleGAN</li><li>Gradient penalty and other stabilizers</li><li>Conditional GANs</li><li>Condition-consistency metrics (CLIPScore)</li><li>Style mixing</li></ul></details>
+</section>
+
+<!-- ================= CH 8 ================= -->
+<section class="ch mod-img" id="ch8" data-ch="8">
+  <div class="ch-head"><div class="ch-num">08</div><div><div class="eyebrow">Image · autoregressive Transformer</div><h2>High-Resolution Image Synthesis</h2></div>
+  <div class="ch-meta"><span class="tag">VQ-VAE / VQGAN</span><span class="tag">Codebook</span><span class="tag">Super-resolution</span><label class="donebox"><input type="checkbox" data-done="8">Studied</label></div></div>
+  <div class="prose"><p>Unconditional natural scenes and urban landscapes at 1024² or 2048², about 5 seconds per image, 5 million training images. Should later accept prompts.</p></div>
+  <div class="dcard" data-card="8"></div>
+
+  <h3>Why autoregressive with image tokens</h3>
+  <div class="prose"><p>VAEs and GANs hit <b>posterior collapse</b> at high resolution: the decoder gets so strong it ignores the latent, and diversity drops. Pixel-by-pixel autoregression costs O(N²) steps for an N×N image; diffusion costs O(T·N²) and larger images need more steps. Generating <b>chunks</b> instead of pixels makes autoregression fast.</p></div>
+  <div class="bench" data-w="steps"></div>
+  <div class="flow" data-flow="ch8arch"></div>
+
+  <h3>The image tokenizer (VQ-VAE)</h3>
+  <div class="grid3">
+    <div class="card"><h4>Encoder</h4><p>A CNN (Conv2d + ReLU) maps the image to a grid of continuous vectors.</p></div>
+    <div class="card"><h4>Quantizer</h4><p>Replaces each vector with the nearest codebook entry by Euclidean distance. Outputs token IDs. Its only parameter is the codebook.</p></div>
+    <div class="card"><h4>Decoder</h4><p>Looks up code embeddings and upsamples with transposed convolutions back to pixels.</p></div>
+  </div>
+  <p class="prose">Quantizing avoids posterior collapse (the decoder must use the latents) and shrinks the prediction space from infinite continuous vectors to K choices.</p>
+  <div class="bench" data-w="vq"></div>
+
+  <h3>Training in two stages</h3>
+  <div class="grid2">
+    <div class="card"><h4>Stage I · tokenizer</h4><p>Self-supervised, so add LAION-400M for a richer codebook. Gradients skip the non-differentiable lookup via a straight-through copy from decoder input to encoder output.</p></div>
+    <div class="card"><h4>Stage II · generator</h4><p>Tokenize and cache all 5M images, then train a decoder-only Transformer with next-token prediction and cross-entropy over codebook IDs.</p></div>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Tokenizer loss</th><th>Formula</th><th>Purpose</th></tr></thead><tbody>
+    <tr><td>Reconstruction</td><td class="num">(1/n)Σ(x − x̂)²</td><td>Pixel fidelity</td></tr>
+    <tr><td>Quantization</td><td class="num">‖sg[E(x)] − z<sub>q</sub>‖² + ‖sg[z<sub>q</sub>] − E(x)‖²</td><td>Pull encoder outputs and codes together</td></tr>
+    <tr><td>Perceptual</td><td class="num">Σ<sub>l</sub>‖φ<sub>l</sub>(x) − φ<sub>l</sub>(x̂)‖²</td><td>Match VGG features; keeps content and style</td></tr>
+    <tr><td>Adversarial</td><td class="num">−log D(x̂)</td><td>Patch discriminator removes artifacts (VQGAN)</td></tr></tbody></table></div>
+  <p class="note">Overall loss is a weighted sum with tuned λ<sub>rec</sub>, λ<sub>quant</sub>, λ<sub>perc</sub>, λ<sub>adv</sub>.</p>
+
+  <h3>Sampling</h3>
+  <div class="prose"><p>Pick a random first token from the codebook, then repeatedly predict the next token with top-p sampling until all 256 tokens (16×16 grid for 1024² with 64² chunks) exist. Reshape to the grid and run the tokenizer's decoder to get pixels.</p></div>
+
+  <h3>Evaluation &amp; system</h3>
+  <p class="prose">Offline: Inception score, FID, human preference, plus time and cost per image. Online: user feedback, surveys, subscription and churn rates.</p>
+  <div class="flow" data-flow="ch8sys"></div>
+  <p class="note">Generation and decoding are separate services because the two models have different compute needs and scale independently. The encoder isn't deployed. Super-resolution upsamples 1024² to 2048² when asked.</p>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>Text-conditioned AR (Muse, VQGAN-CLIP)</li><li>Completion and super-resolution with AR models</li><li>Temperature for diversity vs fidelity</li><li>Gradient clipping, LR schedules</li><li>Progressive growing, multi-scale; interactive refinement</li></ul></details>
+</section>
+
+<!-- ================= CH 9 ================= -->
+<section class="ch mod-img" id="ch9" data-ch="9">
+  <div class="ch-head"><div class="ch-num">09</div><div><div class="eyebrow">Image · diffusion model</div><h2>Text-to-Image Generation</h2></div>
+  <div class="ch-meta"><span class="tag">U-Net / DiT</span><span class="tag">Noise schedule</span><span class="tag">CFG</span><span class="tag">CLIPScore</span><label class="donebox"><input type="checkbox" data-done="9">Studied</label></div></div>
+  <div class="prose"><p>1024×1024 images from prompts up to 128 words, any style, about 10 seconds each, 500 million image–caption pairs, fair across age, race and gender, with safety filtering.</p></div>
+  <div class="dcard" data-card="9"></div>
+
+  <h3>Diffusion vs autoregressive</h3>
+  <div class="tbl"><table><thead><tr><th></th><th>Autoregressive (DALL-E, Muse)</th><th>Diffusion ✓ (Imagen, DALL-E 2/3, Stable Diffusion)</th></tr></thead><tbody>
+    <tr><td>Shared</td><td colspan="2">Realistic, slow, billions of parameters, expensive to train</td></tr>
+    <tr><td>Implementation</td><td>Simpler; gradients from all steps per pass</td><td>Must sample noise levels; iterative inference</td></tr>
+    <tr><td>Image quality</td><td>High</td><td class="hl">Best detail through repeated refinement</td></tr>
+    <tr><td>Speed/quality dial</td><td>Fixed after training</td><td class="hl">More steps = better, fewer = faster</td></tr></tbody></table></div>
+
+  <h3>Data preparation</h3>
+  <div class="grid2">
+    <div class="card"><h4>Images</h4><ul><li>Drop tiny images (&lt; 64×64)</li><li>Deduplicate</li><li>Remove harmful / NSFW</li><li>Remove low-aesthetic images</li><li>Resize, center-crop, normalize</li></ul></div>
+    <div class="card"><h4>Captions</h4><ul><li>Generate missing or non-English captions with BLIP-3</li><li>Re-caption pairs with low CLIP score</li><li>Drop pairs still below threshold</li></ul></div>
+  </div>
+
+  <h3>Architecture</h3>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 720 250" role="img" aria-label="U-Net with downsampling and upsampling blocks and skip connections">
+      <defs><marker id="ar9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" class="fm"/></marker></defs>
+      <text x="360" y="20" text-anchor="middle" class="t-c">U-NET</text>
+      <rect x="20" y="40" width="40" height="150" class="acc"/><text x="40" y="210" text-anchor="middle" class="t-m">64²×3</text>
+      <rect x="90" y="65" width="45" height="110" class="acc"/><text x="112" y="195" text-anchor="middle" class="t-m">32²×128</text>
+      <rect x="165" y="90" width="50" height="70" class="acc"/><text x="190" y="178" text-anchor="middle" class="t-m">16²×256</text>
+      <rect x="245" y="105" width="55" height="45" class="acc"/><text x="272" y="168" text-anchor="middle" class="t-m">8²×512</text>
+      <rect x="330" y="115" width="60" height="28" rx="4" style="fill:var(--c);stroke:var(--c)"/><text x="360" y="133" text-anchor="middle" style="fill:var(--surface)">4²×1024</text>
+      <rect x="420" y="105" width="55" height="45" class="acc"/>
+      <rect x="505" y="90" width="50" height="70" class="acc"/>
+      <rect x="585" y="65" width="45" height="110" class="acc"/>
+      <rect x="660" y="40" width="40" height="150" style="fill:color-mix(in srgb,var(--vid) 25%,var(--surface));stroke:var(--vid)"/><text x="680" y="210" text-anchor="middle" class="t-m">noise ε̂</text>
+      <path d="M135 70 C 300 0, 420 0, 585 70" class="ln" stroke-dasharray="4 4"/>
+      <path d="M215 95 C 330 50, 400 50, 505 95" class="ln" stroke-dasharray="4 4"/>
+      <path d="M300 110 C 350 90, 380 90, 420 110" class="ln" stroke-dasharray="4 4"/>
+      <text x="190" y="238" text-anchor="middle" class="t-m">down: Conv · BN · ReLU · MaxPool · Cross-attn</text>
+      <text x="545" y="238" text-anchor="middle" class="t-m">up: ConvT · BN · ReLU · Cross-attn</text>
+    </svg>
+    <figcaption>Cross-attention in every block: queries come from image features, keys and values from the text embeddings, so the prompt steers the predicted noise. Dashed arcs are skip connections.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h4>U-Net ✓ (used here)</h4><p>Convolutional encoder-decoder. Used by Imagen and Stable Diffusion.</p></div>
+    <div class="card"><h4>DiT</h4><p>Patchify → positional encoding → Transformer (with text and timestep conditioning) → unpatchify. Scales better; covered in chapter 11.</p></div>
+  </div>
+
+  <h3>Forward and backward diffusion</h3>
+  <div class="formula">x<sub>t</sub> = √ᾱ<sub>t</sub> · x<sub>0</sub> + √(1 − ᾱ<sub>t</sub>) · ε,&nbsp;&nbsp; ε ~ N(0, I),&nbsp;&nbsp; α<sub>t</sub> = 1 − β<sub>t</sub>,&nbsp;&nbsp; ᾱ<sub>t</sub> = Π α<sub>i</sub>,&nbsp;&nbsp; β<sub>1</sub> &lt; … &lt; β<sub>T</sub></div>
+  <p class="prose">Because of this closed form you can jump straight to any t without looping. The model learns to predict ε, which works better than predicting x<sub>0</sub> directly. Drag the timestep and watch the forward process destroy "a boat on an ocean":</p>
+  <div class="bench" data-w="diffusion"></div>
+  <div class="formula">L = E<sub>t, x0, ε</sub> [ ‖ ε − ε<sub>θ</sub>(x<sub>t</sub>, t, text) ‖² ]</div>
+  <div class="flow" data-flow="ch9train"></div>
+
+  <h3>Sampling: CFG and fewer steps</h3>
+  <div class="prose"><p><b>Classifier-free guidance</b> trains with and without the caption, then at sampling pushes the prediction away from the unconditional one toward the conditional one, improving prompt alignment. <b>DDIM</b> cuts sampling from ~1,000 steps to ~20.</p></div>
+  <div class="bench" data-w="cfg"></div>
+  <div class="grid2">
+    <div class="card"><h4>Training is heavy</h4><ul><li>Mixed precision</li><li>Model and data parallelism (FSDP, DeepSpeed)</li><li>Latent diffusion (chapter 11)</li></ul></div>
+    <div class="card"><h4>Generation is slow</h4><ul><li>Parallel sampling</li><li>Distillation (consistency models)</li><li>Quantization</li></ul></div>
+  </div>
+
+  <h3>Evaluation</h3>
+  <div class="prose"><p>Benchmark: <b>DrawBench</b> prompts. Quality and diversity: IS, FID. Alignment: <b>CLIPScore</b>, the cosine similarity of CLIP's text and image embeddings (CLIP is trained contrastively so matching pairs land close). Humans judge photorealism vs a reference and whether the caption fits (yes 100, somewhat 50, no 0). Online: CTR, time on page, feedback, conversion, latency, throughput, resource use, and cost per user per month.</p></div>
+
+  <h3>Overall system</h3>
+  <div class="flow" data-flow="ch9data"></div>
+  <div class="flow" data-flow="ch9sys"></div>
+  <p class="note">Diffusion typically generates at 64² and a cascade of super-resolution models goes 64 → 256 → 1024, as in Imagen. An optimization pipeline compresses, distills and swaps in faster samplers.</p>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>Consistency models; RLHF for images (DDPO)</li><li>Inpainting and outpainting; personalization (chapter 10)</li><li>Noise schedules; DDPM vs DDIM theory</li><li>Aspect ratios with Patch n' Pack</li><li>Re-captioning models; ControlNet; StyleDrop</li></ul></details>
+</section>
+
+<!-- ================= CH 10 ================= -->
+<section class="ch mod-img" id="ch10" data-ch="10">
+  <div class="ch-head"><div class="ch-num">10</div><div><div class="eyebrow">Image · personalized diffusion</div><h2>Personalized Headshot Generation</h2></div>
+  <div class="ch-meta"><span class="tag">DreamBooth</span><span class="tag">LoRA</span><span class="tag">Textual inversion</span><label class="donebox"><input type="checkbox" data-done="10">Studied</label></div></div>
+  <div class="prose"><p>Users upload 10–20 photos; within an hour they get an email with 50 professional 1024² headshots that preserve their identity. Detect and reject poor uploads. No user prompts, no attribute control. Start from a pretrained text-to-image model.</p></div>
+  <div class="dcard" data-card="10"></div>
+
+  <h3>Tuning-free vs tuning-based</h3>
+  <div class="grid2">
+    <div class="card"><h4>Tuning-free</h4><p>Train a visual encoder once that injects a reference image's features into the model (Imagine Yourself, InstantID). One model, one photo. May miss angles and expressions; needs subject-specific tricks.</p></div>
+    <div class="card"><h4>Tuning-based ✓</h4><p>Finetune per person on several photos. Captures more detail and works for any subject.</p></div>
+  </div>
+  <div class="tbl"><table><thead><tr><th></th><th>Textual inversion</th><th>LoRA</th><th>DreamBooth ✓</th></tr></thead><tbody>
+    <tr><td>What trains</td><td>One new token embedding S*</td><td>Small low-rank matrices</td><td>All diffusion weights</td></tr>
+    <tr><td>Learning effectiveness</td><td><span class="meter"><i class="on"></i><i></i><i></i></span></td><td><span class="meter"><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+    <tr><td>Storage per person</td><td>Tiny</td><td>Few MB</td><td>Gigabytes</td></tr>
+    <tr><td>Training resources</td><td>Low</td><td>Moderate</td><td>High (~15 min)</td></tr>
+    <tr><td>Keeps original abilities</td><td>Yes</td><td>Yes</td><td>No (needs prior preservation)</td></tr></tbody></table></div>
+  <div class="callout"><b>Why DreamBooth.</b> Best identity preservation, ~15 minutes of training fits the one-hour promise, and storage doesn't matter because the personal model is thrown away after generating 50 images.</div>
+
+  <h3>DreamBooth's two tricks</h3>
+  <div class="grid2">
+    <div class="card"><h4>Rare-token identifier</h4><p>A common word ("special") already means something; a random string ("xxy5syt00") gets split into characters with their own associations. DreamBooth picks rare tokens from the vocabulary, joins a few, and decodes them into an identifier like "[V]" or "sks".</p></div>
+    <div class="card"><h4>Class-specific prior preservation</h4><p>Also train on generic "a photo of a person" images generated by the original model, so it doesn't forget what people look like or collapse to one face.</p></div>
+  </div>
+  <div class="formula">Overall loss = α · reconstruction("a photo of [V] person") + β · prior-preservation("a photo of a person")</div>
+
+  <h3>LoRA, in numbers</h3>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 640 200" role="img" aria-label="Frozen weight matrix W plus product of low-rank matrices A and B">
+      <rect x="20" y="30" width="140" height="140" class="box"/><text x="90" y="105" text-anchor="middle">W (frozen)</text><text x="90" y="190" text-anchor="middle" class="t-m">d_out × d_in</text>
+      <text x="190" y="108" font-size="22" class="t-c">+</text>
+      <rect x="230" y="30" width="22" height="140" class="acc"/><text x="241" y="190" text-anchor="middle" class="t-m">A: d_out×r</text>
+      <text x="268" y="108" font-size="20" class="t-c">×</text>
+      <rect x="290" y="88" width="140" height="22" class="acc"/><text x="360" y="130" text-anchor="middle" class="t-m">B: r × d_in</text>
+      <text x="460" y="108" font-size="22" class="t-c">=</text>
+      <rect x="490" y="30" width="140" height="140" rx="4" style="fill:color-mix(in srgb,var(--c) 10%,var(--surface));stroke:var(--c);stroke-width:1.5"/><text x="560" y="105" text-anchor="middle">W + ΔW</text>
+    </svg>
+  </figure>
+  <div class="bench" data-w="lora"></div>
+
+  <h3>Data, sampling, evaluation</h3>
+  <div class="flow" data-flow="ch10data"></div>
+  <div class="prose"><p>Sampling uses hand-written prompts containing the identifier ("A professional headshot of [V] smiling in front of a plain white background", "…wearing a business suit, with a confident expression"), one image per prompt, with classifier-free guidance.</p></div>
+  <div class="grid3">
+    <div class="card"><h4>Text alignment</h4><p>CLIPScore against the prompt.</p></div>
+    <div class="card"><h4>Image quality</h4><p>FID, Inception score.</p></div>
+    <div class="card"><h4>Image alignment</h4><p>CLIP image–image similarity, DINO score (finer visual detail, e.g. jacket colour), and a face-recognition similarity for identity.</p></div>
+  </div>
+  <p class="note">Online: satisfaction ratings (1–5) and conversion to the paid service.</p>
+
+  <h3>Overall system</h3>
+  <div class="flow" data-flow="ch10sys"></div>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>Catastrophic forgetting</li><li>Choosing the rare token; prior preservation details</li><li>Output diversity after finetuning</li><li>Multiple sizes and aspect ratios (SDXL)</li><li>Tuning-free internals</li><li>Deepfake risk and PII handling</li></ul></details>
+</section>
+
+<!-- ================= CH 11 ================= -->
+<section class="ch mod-vid" id="ch11" data-ch="11">
+  <div class="ch-head"><div class="ch-num">11</div><div><div class="eyebrow">Video · latent diffusion Transformer</div><h2>Text-to-Video Generation</h2></div>
+  <div class="ch-meta"><span class="tag">LDM</span><span class="tag">Temporal attention</span><span class="tag">DiT</span><span class="tag">FVD</span><label class="donebox"><input type="checkbox" data-done="11">Studied</label></div></div>
+  <div class="prose"><p>Five-second, 720p, 24 fps silent videos from English prompts, any genre, a few minutes per video. 100 million captioned videos, a pretrained text-to-image model, 6,000+ H100 GPUs, and safety safeguards.</p></div>
+  <div class="dcard" data-card="11"></div>
+
+  <h3>Latent diffusion: denoise a compressed video</h3>
+  <div class="prose"><p>A video is many frames: 120 here, each with 3.6× the pixels of a 512² image, so naive pixel diffusion could take ~7 minutes. A separately trained VAE compresses the video in space and time; the diffusion model works in that small latent space; the VAE decoder returns pixels. Sora and Movie Gen follow this.</p></div>
+  <div class="bench" data-w="ldm"></div>
+  <div class="flow" data-flow="ch11ldm"></div>
+
+  <h3>Data preparation</h3>
+  <div class="grid2">
+    <div class="card"><h4>Videos</h4><ul><li>Drop low-res, short, slow-motion, distorted, duplicate and harmful videos</li><li>Split into 5 s clips, re-encode to 24 fps, resize to 1280×720</li><li>Precompute and cache latents: ~2 MB each, ~200 TB for 100M videos</li></ul></div>
+    <div class="card"><h4>Captions</h4><ul><li>Generate missing ones (LLaMa3-Video, LLaVA)</li><li>Re-caption everything into longer, detailed descriptions (Sora showed this matters)</li><li>Precompute caption embeddings</li></ul></div>
+  </div>
+
+  <h3>Adding time to the architecture</h3>
+  <div class="grid2">
+    <div class="card"><h4>U-Net for video</h4><p>Interleave <b>temporal convolution</b> (3D kernels across frames) and <b>temporal attention</b> (each feature attends to the same location in other frames) in every block. Stable Video Diffusion, Emu Video.</p></div>
+    <div class="card"><h4>DiT for video ✓</h4><p>Patchify into 3D space-time patches, add RoPE positions, Transformer with cross-attention to text, unpatchify (LayerNorm → Linear → reshape). Scales better with data and compute. Sora, Movie Gen.</p></div>
+  </div>
+  <figure class="fig">
+    <svg class="dg" viewBox="0 0 700 170" role="img" aria-label="Temporal attention linking the same patch across four frames">
+      <g id="frames"></g>
+      <text x="350" y="160" text-anchor="middle" class="t-m">temporal attention: the highlighted patch in frame 2 attends to its counterparts in frames 1, 3, 4</text>
+    </svg>
+  </figure>
+  <div class="bench" data-w="patch3d"></div>
+
+  <h3>Training challenges</h3>
+  <div class="grid2">
+    <div class="card"><h4>Not enough video–text data</h4><p>Treat images as one-frame videos and train jointly (chosen), or pretrain on images then finetune on video.</p></div>
+    <div class="card"><h4>Compute cost</h4><ul><li>Latent diffusion + cached latents</li><li>Spatial and temporal super-resolution models</li><li>Efficient attention, Mixture of Experts</li><li>Distributed training (tensor parallelism)</li></ul></div>
+  </div>
+  <div class="flow" data-flow="ch11eff"></div>
+
+  <h3>Evaluation</h3>
+  <div class="grid3">
+    <div class="card"><h4>Frame quality</h4><p>FID and IS averaged per frame (also LPIPS, KID). Blind to motion.</p></div>
+    <div class="card"><h4>Temporal consistency</h4><p><b>FVD</b>: FID's recipe with features from an I3D action-recognition network over whole clips.</p></div>
+    <div class="card"><h4>Video–text alignment</h4><p>Per-frame CLIP similarity to the prompt, aggregated by mean or max.</p></div>
+  </div>
+  <p class="note">Benchmarks: VBench, Movie Gen Bench. Human raters compare paired videos on alignment, quality and consistency. Online: CTR, time on page, feedback, conversion.</p>
+
+  <h3>Overall system</h3>
+  <div class="flow" data-flow="ch11sys"></div>
+  <details class="talk"><summary>Follow-up talking points</summary><ul><li>Variable durations, resolutions, aspect ratios</li><li>Inpainting, image-to-video, stylization, frame interpolation</li><li>Controlling motion amount and camera vs object motion</li><li>Progressive distillation; noise schedulers; noise-conditioning augmentation</li><li>Personalized and ControlNet video; Stable Cascade; the compression VAE</li></ul></details>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="ch mod-found" id="compare">
+  <div class="ch-head"><div class="ch-num">∑</div><div><div class="eyebrow">Cheat sheet</div><h2>All eleven systems side by side</h2></div></div>
+  <div class="prose"><p>The same framework rows for every chapter. Filter by modality to compare like with like.</p></div>
+  <div class="bench" data-w="matrix"></div>
+</section>
+
+<section class="ch mod-found" id="quiz">
+  <div class="ch-head"><div class="ch-num">?</div><div><div class="eyebrow">Self-check</div><h2>Practice quiz</h2></div></div>
+  <div class="bench" data-w="quiz"></div>
+</section>
+
+<section class="ch mod-found" id="glossary">
+  <div class="ch-head"><div class="ch-num">Aa</div><div><div class="eyebrow">Reference</div><h2>Glossary</h2></div></div>
+  <div class="bench" data-w="glossary"></div>
+</section>
+
+<footer>A study companion for <i>Generative AI System Design Interview</i> by Ali Aminian and Hao Sheng. Summaries and interactive models are simplified illustrations of the book's ideas; numbers in the widgets are toy examples unless marked as from the book. Your "Studied" ticks are saved in this browser only.</footer>
+</div>
+
+<!--TFL:FOOTER-->
+<footer class="tfl-foot">
+  <div class="tfl-foot-inner">
+    <div class="tfl-foot-grid">
+      <div>
+        <a class="tfl-foot-brand" href="https://thefinalleap.top/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="tfl-foot-mark" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1E4EC4"/><path d="M12 28L20 18L28 24L34 14" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polygon points="34,14 34,20 28,14" fill="#ED9010"/><circle cx="20" cy="18" r="2.5" fill="#ED9010"/><circle cx="28" cy="24" r="2.5" fill="#ED9010"/></svg><span>The Final Leap</span></a>
+        <p class="tfl-foot-blurb">Precision enterprise consulting, forward-deployed engineering, and verifiable outcome delivery for global software teams.</p>
+        <ul class="tfl-contact">
+          <li><span class="tfl-ms" aria-hidden="true">mail</span><a href="mailto:support@thefinalleap.top">support@thefinalleap.top</a></li>
+          <li><span class="tfl-ms" aria-hidden="true">call</span><a href="tel:+912035027964">+91 20 3502 7964</a></li>
+          <li><span class="tfl-ms" aria-hidden="true">schedule</span><span>Mon–Sat, 9 AM – 7 PM IST</span></li>
+        </ul>
+        <a class="tfl-foot-call" href="https://thefinalleap.top/contact/#booking-form">Book a Discovery Call<span class="tfl-ms" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="https://thefinalleap.top/about-us/">About Us</a></li>
+          <li><a href="https://thefinalleap.top/consulting/">Consulting</a></li>
+          <li><a href="https://thefinalleap.top/training/">Training</a></li>
+          <li><a href="https://thefinalleap.top/case-studies/">Case Studies</a></li>
+          <li><a href="https://thefinalleap.top/insights/">Insights</a></li>
+          <li><a href="https://thefinalleap.top/start/">Start Free (Students)</a></li>
+          <li><a href="https://thefinalleap.top/free/">Free Courses</a></li>
+          <li><a href="https://thefinalleap.top/extensions/">Extensions</a></li>
+          <li><a href="https://thefinalleap.top/careers/">Careers</a></li>
+          <li><a href="https://thefinalleap.top/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="https://thefinalleap.top/training/fde-launchpad/">FDE Launchpad</a></li>
+          <li><a href="https://thefinalleap.top/training/ai-specialist/">AI Specialist</a></li>
+          <li><a href="https://thefinalleap.top/training/10x-engineer/">10x Engineer</a></li>
+          <li><a href="https://thefinalleap.top/training/leadership-track/">Leadership Track</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://thefinalleap.top/consulting/ai-adoption-value-consulting/">AI Adoption &amp; Value Consulting</a></li>
+          <li><a href="https://thefinalleap.top/consulting/engineering-excellence-consulting/">Engineering Excellence Consulting</a></li>
+          <li><a href="https://thefinalleap.top/methodology/">Our Methodology</a></li>
+          <li><a href="https://thefinalleap.top/careers/#open-roles">Open Roles</a></li>
+          <li><a href="https://thefinalleap.top/legal/#security">Security &amp; Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tfl-offices">
+      <span>Global Operational Presence</span>
+      <div class="tfl-office-grid">
+        <div class="tfl-office"><div class="tfl-office-head"><span class="tfl-ms" aria-hidden="true">location_on</span><span>India</span><span class="tag">HQ</span></div><p>RH 25, Phase 3, Manjri Greens, Manjri BK, Pune, MH, India – 412307</p></div>
+        <div class="tfl-office"><div class="tfl-office-head"><span class="tfl-ms" aria-hidden="true">location_on</span><span>United States</span><span class="tag">AMER</span></div><p>100 Montgomery St, Suite 1800, San Francisco, CA 94104, USA</p></div>
+        <div class="tfl-office"><div class="tfl-office-head"><span class="tfl-ms" aria-hidden="true">location_on</span><span>Germany</span><span class="tag">EMEA</span></div><p>Taunusanlage 8, 60329 Frankfurt am Main, Germany</p></div>
+        <div class="tfl-office"><div class="tfl-office-head"><span class="tfl-ms" aria-hidden="true">location_on</span><span>New Zealand</span><span class="tag">APAC</span></div><p>188 Quay Street, Auckland CBD, Auckland 1010, New Zealand</p></div>
+      </div>
+    </div>
+    <div class="tfl-foot-legal">
+      <div>© <span data-year>2026</span> The Final Leap. All rights reserved.</div>
+      <nav aria-label="Legal">
+        <a href="https://thefinalleap.top/legal/#privacy">Privacy Policy</a>
+        <a href="https://thefinalleap.top/legal/#terms">Terms of Service</a>
+        <a href="https://thefinalleap.top/legal/#security">Security</a>
+        <a href="https://thefinalleap.top/legal/#compliance">Compliance</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><span class="tfl-ms" style="font-size:16px;color:inherit" aria-hidden="true">public</span> LinkedIn</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!--/TFL:FOOTER-->
+<script src="app.js"></script>
+
+<!--TFL:SCRIPTS-->
+<script src="/shared/v1/chrome.js" defer></script>
+<!--/TFL:SCRIPTS-->
+<script>
+(function(){
+  var btn=document.getElementById('tocToggle'), panel=document.getElementById('contentsPanel');
+  if(!btn||!panel) return;
+  var KEY='tfl_contents_open';
+  function set(open,save){
+    panel.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    var i=btn.querySelector('.ms'); if(i) i.textContent=open?'expand_less':'list';
+    if(save){ try{ localStorage.setItem(KEY,open?'1':'0'); }catch(e){} }
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  set(saved==='1',false);
+  btn.addEventListener('click',function(){ set(!panel.classList.contains('open'),true); });
+})();
+</script>
+</body></html>

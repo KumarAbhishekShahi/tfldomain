@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="t d" font-family='Plus Jakarta Sans, Segoe UI, Arial, sans-serif'>
+<title id="t">Abstract backdrop</title><desc id="d">A faint measurement grid with a rising trend line.</desc>
+<defs>
+<linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E4EC4"/><stop offset="1" stop-color="#1D1A4E"/></linearGradient>
+<linearGradient id="gWarm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E4EC4"/><stop offset="1" stop-color="#ED9010"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#1D1A4E" stroke-opacity=".06"/></pattern>
+</defs>
+<rect width="1200" height="600" fill="#F5F8FE"/><rect width="1200" height="600" fill="url(#grid)"/><circle cx="980" cy="120" r="260" fill="#1E4EC4" fill-opacity=".05"/><circle cx="1120" cy="420" r="200" fill="#ED9010" fill-opacity=".05"/><path d="M0,470 C120,460 180,400 260,410 C340,420 380,470 460,440 C540,410 580,300 680,290 C780,280 820,340 900,300 C980,260 1020,150 1200,120" fill="none" stroke="#1E4EC4" stroke-opacity=".22" stroke-width="3"/><path d="M0,470 C120,460 180,400 260,410 C340,420 380,470 460,440 C540,410 580,300 680,290 C780,280 820,340 900,300 C980,260 1020,150 1200,120 L1200,600 L0,600 Z" fill="#1E4EC4" fill-opacity=".04"/></svg>

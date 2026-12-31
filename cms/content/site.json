@@ -1,0 +1,43 @@
+{
+    "site_url": "https://thefinalleap.top",
+    "tagline": "Precision enterprise consulting, forward-deployed engineering, and verifiable outcome delivery for global software teams.",
+    "email": "support@thefinalleap.top",
+    "phone": "+91 20 3502 7964",
+    "hours": "Mon–Sat, 9 AM – 7 PM IST",
+    "linkedin": "https://linkedin.com",
+    "offices": [
+        {
+            "tag": "HQ",
+            "country": "India",
+            "role": "Central Innovation Lab",
+            "address": "RH 25, Phase 3, Manjri Greens, Manjri BK, Pune, MH, India – 412307",
+            "zone": "UTC+5:30 (IST)",
+            "icon": "location_city"
+        },
+        {
+            "tag": "AMER",
+            "country": "United States",
+            "role": "Enterprise Partnerships",
+            "address": "100 Montgomery St, Suite 1800, San Francisco, CA 94104, USA",
+            "zone": "UTC-8:00 (PST)",
+            "icon": "domain"
+        },
+        {
+            "tag": "EMEA",
+            "country": "Germany",
+            "role": "Regulatory & FinTech Hub",
+            "address": "Taunusanlage 8, 60329 Frankfurt am Main, Germany",
+            "zone": "UTC+1:00 (CET)",
+            "icon": "apartment"
+        },
+        {
+            "tag": "APAC",
+            "country": "New Zealand",
+            "role": "Delivery & Systems Lab",
+            "address": "188 Quay Street, Auckland CBD, Auckland 1010, New Zealand",
+            "zone": "UTC+12:00 (NZST)",
+            "icon": "corporate_fare"
+        }
+    ],
+    "og_image": "assets/img/og-default.jpg"
+}

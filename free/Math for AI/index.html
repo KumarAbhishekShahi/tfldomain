@@ -1,0 +1,1054 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!--TFL:HEAD-->
+<link rel="stylesheet" href="/shared/v1/chrome.css">
+<!--/TFL:HEAD-->
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Math for AI, Made Friendly</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Flex:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;800&family=Shantell+Sans:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a tutor's workbook. One calm reading column; each module has its own colour; every lesson is a "page"
+   with the same rhythm: plain words → picture/analogy → formula decoder → worked example → try it → at TiffinBox → in AI → quick check.
+   Lexend is chosen for reading ease; Shantell Sans is the tutor's handwriting for side-notes. */
+:root{
+  --bg:#F2F7FA; --surface:#FFFFFF; --surface2:#E8F0F4; --ink:#13202B; --muted:#566977; --line:#D3DFE6;
+  --m0:#4C5BD4; --m1:#1F72D6; --m2:#E0570C; --m3:#8A3FE8; --m4:#0F9A57; --m5:#D22F6A; --m6:#0A929E; --m7:#B88000;
+  --good:#12935A; --bad:#D23C3C; --c:var(--m0);
+  --display:"Lexend", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body:"Lexend", "Segoe UI", system-ui, sans-serif;
+  --hand:"Shantell Sans", "Comic Neue", "Segoe Print", cursive;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media not all{:root:not([data-theme="light"]){
+  --bg:#0C141A; --surface:#14202A; --surface2:#1B2A36; --ink:#E5EEF4; --muted:#93A7B5; --line:#284050;
+  --m0:#8E9BFF; --m1:#5EA8FF; --m2:#FF8A4C; --m3:#B98BFF; --m4:#3FD08A; --m5:#FF6E9C; --m6:#3CCFD9; --m7:#F2B935;
+  --good:#45D18B; --bad:#FF7272; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C141A; --surface:#14202A; --surface2:#1B2A36; --ink:#E5EEF4; --muted:#93A7B5; --line:#284050;
+  --m0:#8E9BFF; --m1:#5EA8FF; --m2:#FF8A4C; --m3:#B98BFF; --m4:#3FD08A; --m5:#FF6E9C; --m6:#3CCFD9; --m7:#F2B935;
+  --good:#45D18B; --bad:#FF7272; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-weight:300;font-size:17px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+b,strong{font-weight:600}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3,h4,h5{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0;font-weight:800}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);letter-spacing:-.02em}
+h3{font-size:clamp(1.3rem,3.4vw,1.65rem);letter-spacing:-.01em}
+h4{font-size:1.05rem;font-weight:600}
+h5{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--c)}
+p{margin:.55rem 0}
+.prose{max-width:66ch}
+a{color:var(--c)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hand{font-family:var(--hand);font-weight:500}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.top-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 16px}
+.brand{font-weight:800;font-family:var(--display);white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{font-size:.78rem;font-weight:400;white-space:nowrap;text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:999px;border:1.5px solid var(--mc,var(--line));background:var(--surface)}
+.chip.active{background:var(--mc);color:var(--surface)}
+.xp{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.78rem;white-space:nowrap}
+.xp b{color:var(--m7)}
+.ring{width:30px;height:30px;flex:none}
+.ftog{font-size:.75rem;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.ftog[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+/* hero */
+.hero{padding-block:44px 20px;display:grid;gap:22px}
+.hero h1{font-size:clamp(2.5rem,8vw,4.8rem);letter-spacing:-.045em;line-height:.95;font-weight:800}
+.hero h1 em{font-style:normal;font-family:var(--hand);font-weight:700;color:var(--m2);letter-spacing:-.01em}
+.lede{font-size:1.15rem;max-width:60ch;color:var(--muted)}
+.promise{display:flex;flex-wrap:wrap;gap:8px}
+.promise span{font-size:.82rem;padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.path a{display:grid;gap:6px;padding:14px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);text-decoration:none;color:var(--ink);position:relative}
+.path a:hover{border-color:var(--mc)}
+.path .mn{font-family:var(--hand);font-weight:700;color:var(--mc);font-size:1.1rem}
+.path b{font-family:var(--display);font-size:1.05rem}
+.path small{font-size:.8rem;color:var(--muted);line-height:1.35}
+.mbar{height:6px;border-radius:9px;background:var(--surface2);overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:var(--mc);transition:width .4s}
+
+/* case study */
+.case-hero{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:14px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.feat div{border-radius:14px;padding:12px 14px;background:var(--surface2);min-width:0}
+.feat b{display:block;font-family:var(--display)}
+.feat .uses{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.feat .uses a{font-size:.7rem;font-family:var(--mono);text-decoration:none;padding:2px 7px;border-radius:6px;color:var(--surface);background:var(--mc)}
+
+/* modules & lessons */
+section.mod{padding-block:56px 10px;scroll-margin-top:56px}
+.mod-head{display:grid;gap:8px;padding:26px 24px;border-radius:22px;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--line))}
+.mod-head .mnum{font-family:var(--hand);font-weight:700;color:var(--c);font-size:1.25rem}
+.mod-head p{max-width:62ch;margin:0}
+.mod-head .lessons{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mod-head .lessons a{font-size:.78rem;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.mod-head .lessons a.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--surface))}
+#m0{--c:var(--m0)}#m1{--c:var(--m1)}#m2{--c:var(--m2)}#m3{--c:var(--m3)}#m4{--c:var(--m4)}#m5{--c:var(--m5)}#m6{--c:var(--m6)}#m7{--c:var(--m7)}#finale{--c:var(--m7)}
+article.lesson{margin-top:26px;padding:22px clamp(16px,3vw,28px);background:var(--surface);border:1.5px solid var(--line);border-radius:22px;scroll-margin-top:64px;transition:opacity .35s, filter .35s}
+body.focus article.lesson:not(.cur){opacity:.22;filter:saturate(.3)}
+body.focus .mod-head{opacity:.4}
+.l-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.l-num{font-family:var(--hand);font-weight:700;color:var(--c);font-size:1.3rem}
+.l-time{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.plain{font-size:1.06rem;max-width:66ch}
+.plain::first-line{font-weight:400}
+.think{font-family:var(--hand);font-size:1.02rem;background:color-mix(in srgb,var(--c) 9%,var(--surface));border:1.5px dashed color-mix(in srgb,var(--c) 50%,var(--line));border-radius:14px;padding:12px 16px;margin:14px 0}
+.think::before{content:"Think of it like this";display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+.fx{font-family:var(--mono);font-size:1.08rem;background:var(--surface2);border-radius:14px;padding:16px 18px;margin:14px 0 0;overflow-x:auto;white-space:nowrap;text-align:center;border-left:4px solid var(--c)}
+.fx sub,.fx sup{font-size:.7em}
+.fx [data-s]{border-radius:5px;padding:0 2px;transition:background .15s;cursor:help}
+.fx [data-s].lit{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .25em;line-height:1.35}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em}
+.op{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1;text-align:center;margin:0 .15em}
+.op small{font-size:.6em}.op big{font-size:1.5em}
+.dec{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.dec span{font-size:.82rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 10px;cursor:help}
+.dec span b{font-family:var(--mono);color:var(--c);margin-right:4px}
+.dec span.lit{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface))}
+.worked{border-radius:16px;border:1.5px solid var(--line);padding:14px 16px;margin:14px 0}
+.steps{margin:8px 0 0;padding-left:1.3rem;display:grid;gap:4px}
+.steps li::marker{font-family:var(--hand);font-weight:700;color:var(--c)}
+.steps .ans{font-family:var(--mono);background:color-mix(in srgb,var(--c) 14%,transparent);padding:1px 6px;border-radius:6px;font-weight:600}
+.ex2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.ex2>div{background:var(--surface2);border-radius:14px;padding:12px 14px;min-width:0;font-size:.93rem}
+.ex2 h5{margin-bottom:4px}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0}
+.where>div{border-radius:14px;padding:12px 16px;font-size:.93rem;min-width:0}
+.where .tb{background:color-mix(in srgb,var(--m2) 10%,var(--surface));border:1.5px solid color-mix(in srgb,var(--m2) 35%,var(--line))}
+.where .ai{background:color-mix(in srgb,var(--m1) 9%,var(--surface));border:1.5px solid color-mix(in srgb,var(--m1) 35%,var(--line))}
+.where h5{color:var(--ink)}
+.where .tb h5::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--m2);margin-right:6px}
+.where .ai h5::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--m1);margin-right:6px}
+.remember{font-family:var(--hand);font-weight:700;font-size:1.05rem;margin:14px 0 4px}
+.remember::before{content:"Remember → ";color:var(--c)}
+
+/* bench (widgets) */
+.bench{border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:18px;margin:16px 0;overflow:hidden;background:var(--surface)}
+.bench>header{display:flex;gap:10px;align-items:center;padding:10px 16px;background:color-mix(in srgb,var(--c) 11%,var(--surface));border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bench>header b{font-family:var(--display)}
+.bench>header .eyebrow{color:var(--c);font-weight:600}
+.bench .in{padding:16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.ctl{display:grid;gap:2px;font-size:.8rem;color:var(--muted);min-width:140px;flex:1}
+.ctl output{font-family:var(--mono);color:var(--ink);font-size:.85rem;font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:var(--c)}
+.ctl input[type=number],.ctl input[type=text],.ctl select,textarea{background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 9px;width:100%}
+textarea{font-family:var(--mono);font-size:.85rem;min-height:60px;resize:vertical}
+.btn{font-weight:600;font-size:.85rem;padding:7px 14px;border-radius:10px;border:1.5px solid var(--c);background:var(--c);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--c)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:11px;overflow:hidden;max-width:100%}
+.seg button{border:0;border-right:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;font-size:.82rem;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--c);color:var(--surface);font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{background:var(--surface2);border-radius:12px;padding:9px 13px;min-width:120px;flex:1}
+.stat small{display:block;font-size:.72rem;color:var(--muted)}
+.stat span{font-family:var(--mono);font-weight:600;font-size:1.02rem;font-variant-numeric:tabular-nums}
+.stat.hot{background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:var(--surface2);touch-action:none}
+.note{font-size:.84rem;color:var(--muted)}
+.tutor{font-family:var(--hand);font-size:.98rem;color:var(--ink);background:color-mix(in srgb,var(--m7) 14%,var(--surface));border-radius:12px;padding:8px 12px}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:96px 1fr 62px;gap:8px;align-items:center;font-family:var(--mono);font-size:.8rem}
+.bar .tr{height:16px;background:var(--surface2);border-radius:5px;overflow:hidden;position:relative}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:5px;transition:width .25s}
+.bar .tr b{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--muted) 30%,transparent);border-radius:5px}
+.bar.alt .tr i{background:var(--m2)}
+.mat{display:inline-grid;gap:4px;padding:6px 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;vertical-align:middle}
+.mat span{font-family:var(--mono);min-width:34px;text-align:center;padding:3px 6px;border-radius:6px;font-variant-numeric:tabular-nums}
+.mat span.hr{background:color-mix(in srgb,var(--m2) 30%,transparent)}
+.mat span.hc{background:color-mix(in srgb,var(--m1) 30%,transparent)}
+.mat span.ho{background:var(--c);color:var(--surface)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.dg{display:block;max-width:100%;height:auto;margin:0 auto}
+.dg text{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+.dg .t-m{fill:var(--muted)} .dg .t-c{fill:var(--c);font-weight:600}
+.dg .box{fill:var(--surface2);stroke:var(--line);stroke-width:1.5}
+.dg .acc{fill:color-mix(in srgb,var(--c) 18%,var(--surface));stroke:var(--c);stroke-width:1.5}
+.dg .ln{stroke:var(--muted);stroke-width:1.5;fill:none}
+.dg .lc{stroke:var(--c);stroke-width:2.5;fill:none}
+.fig{background:var(--surface2);border-radius:16px;padding:16px;margin:14px 0;overflow-x:auto}
+.fig figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
+
+/* checks */
+.check{border-top:1.5px dashed var(--line);margin-top:18px;padding-top:14px}
+.check .qq{font-weight:400}
+.check .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.check button.opt{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:11px;padding:7px 14px;cursor:pointer;font-size:.9rem;text-align:left}
+.check button.opt:hover:not(:disabled){border-color:var(--c)}
+.check button.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--surface))}
+.check button.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
+.check .why{font-size:.88rem;margin-top:8px}
+.check .why.ok{color:var(--good)}
+.gotit{display:inline-flex;gap:8px;align-items:center;margin-top:12px;font-size:.88rem;cursor:pointer;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line)}
+.gotit input{accent-color:var(--good);width:17px;height:17px}
+.gotit:has(input:checked){border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:999px;font-family:var(--hand);font-weight:700;z-index:20;transition:transform .35s;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.sheet div{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;border-top:4px solid var(--mc);min-width:0}
+.sheet b{font-family:var(--display);display:block;font-size:.95rem}
+.sheet code{display:block;margin:6px 0;font-size:.85rem;white-space:normal}
+.sheet small{color:var(--muted);font-size:.8rem}
+footer{padding-block:40px 70px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:50px}
+@media (max-width:560px){body{font-size:16px}.bar{grid-template-columns:72px 1fr 52px}.brand{display:none}.xp span.lbl{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== The Final Leap shared look & feel ===== */
+:root{
+  --bg:#F5F8FE; --surface:#FFFFFF; --surface2:#EAF0FD;
+  --ink:#1D1A4E; --muted:#616670; --line:#E5E7EB;
+  --m0:#1E4EC4; --m1:#0E7C86; --m2:#ED9010; --m3:#6B3FC4;
+  --m4:#157F4B; --m5:#C2255C; --m6:#0891B2; --m7:#92400E;
+  --good:#157F4B; --bad:#C0372B;
+  --display:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --ui:"Roboto Flex",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --primary:#1E4EC4; --primary-hover:#163CA0; --gold:#ED9010;
+  --heading:#1D1A4E; --border:#E5E7EB; --ice:#F5F8FE; --white:#fff;
+  --foot-text:#C4C5D6; --foot-gold:#FCD576;
+}
+html{scroll-padding-top:148px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.ms{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;vertical-align:-.18em;-webkit-font-feature-settings:'liga'}
+a{color:var(--primary)}
+.wrap{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+footer{font-family:var(--ui)}
+.crumb{font-size:13px;color:var(--muted);font-family:var(--ui);padding:16px 0 0;margin:0}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--primary)}
+.crumb span[aria-current]{color:var(--heading);font-weight:600}
+/* ---------- Site chrome: header (mirrors cms/chrome.php) ---------- */
+.read-bar{height:3px;background:var(--border)}
+.read-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--gold));transition:width .12s linear}
+
+/* ---------- Buttons (site scale: 4px radius, 14px/600) ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:4px;border:1px solid transparent;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:600;font-size:14px;padding:10px 20px;cursor:pointer;transition:.15s ease;text-decoration:none;line-height:1.2}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover);color:#fff}
+.btn-ghost{background:var(--white);color:var(--heading);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-gold{background:var(--gold);color:#3b2302}
+.btn-gold:hover{background:#d87f08;color:#3b2302}
+.btn-sm{padding:7px 14px;font-size:13px}
+
+/* ---------- course bar: course title + contents control, BELOW the site header ---------- */
+:root{--site-head-h:83px}
+.course-bar{position:sticky;top:var(--site-head-h);z-index:40;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid #E5E7EB}
+.course-bar-in{width:100%;max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;height:52px;padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px))}
+.course-bar-title{font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:15px;color:#1D1A4E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:-.01em}
+.course-bar-sp{flex:1 1 auto;min-width:0}
+.toc-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid #E5E7EB;background:#fff;border-radius:4px;padding:7px 12px;font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:13px;line-height:1.2;color:#1D1A4E;cursor:pointer;white-space:nowrap;flex:none}
+.toc-toggle:hover{border-color:#1E4EC4;color:#1E4EC4}
+.toc-toggle[aria-expanded=true]{border-color:#1E4EC4;color:#1E4EC4;background:#EAF0FD}
+.toc-toggle .ms{font-size:18px}
+.course-bar .prog,.course-bar .xp,.course-bar .ftog{flex:none}
+.contents-panel{display:none;background:#F5F8FE;border-bottom:1px solid #E5E7EB}
+.contents-panel.open{display:block}
+.contents-panel-in{width:100%;max-width:1280px;margin:0 auto;padding:12px max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px))}
+.contents-panel .chips{padding-bottom:2px}
+@media(max-width:560px){
+  :root{--site-head-h:71px}
+  .course-bar-in{height:48px;gap:8px}
+  .course-bar-title{font-size:14px}
+}
+
+/* ---------- Site chrome: footer (mirrors cms/chrome.php) ---------- */
+</style>
+
+<!--TFL:HEADER-->
+<header class="tfl-head">
+  <div class="tfl-head-bar">
+    <a class="tfl-logo" href="https://thefinalleap.top/" aria-label="The Final Leap — home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 60" class="tfl-logo-svg" role="img" aria-label="The Final Leap — 10X Engineering &amp; AI"><g transform="translate(4,10)"><rect width="40" height="40" rx="10" fill="#1E4EC4"/><path d="M12 28L20 18L28 24L34 14" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polygon points="34,14 34,20 28,14" fill="#ED9010"/><circle cx="20" cy="18" r="2.5" fill="#ED9010"/><circle cx="28" cy="24" r="2.5" fill="#ED9010"/></g><text x="56" y="32" font-family="'Plus Jakarta Sans',Arial,sans-serif" font-weight="800" font-size="21" fill="#1D1A4E" letter-spacing="-0.5">The Final Leap</text><text x="57" y="46" font-family="'Roboto Flex',Arial,sans-serif" font-weight="600" font-size="9.5" fill="#ED9010" letter-spacing="1.3">10X ENGINEERING &amp; AI</text></svg></a>
+    <nav class="tfl-nav" aria-label="Primary"><a href="https://thefinalleap.top/">Home</a><a href="https://thefinalleap.top/about-us/">About Us</a><a href="https://thefinalleap.top/consulting/">Consulting</a><a href="https://thefinalleap.top/training/">Training</a><a href="https://thefinalleap.top/case-studies/">Case Studies</a><a href="https://thefinalleap.top/insights/">Insights</a><a href="https://thefinalleap.top/careers/">Careers</a></nav>
+    <div class="tfl-head-actions">
+      <a class="tfl-cta tfl-cta-head" href="https://thefinalleap.top/contact/#booking-form">Book a Discovery Call</a>
+      <button id="tflMenuBtn" type="button" class="tfl-iconbtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="tflDrawer"><span class="tfl-ms" id="tflMenuIcon" aria-hidden="true">menu</span></button>
+    </div>
+  </div>
+  <div id="tflDrawer" class="tfl-drawer"><a href="https://thefinalleap.top/">Home</a><a href="https://thefinalleap.top/about-us/">About Us</a><a href="https://thefinalleap.top/consulting/">Consulting</a><a href="https://thefinalleap.top/training/">Training</a><a href="https://thefinalleap.top/case-studies/">Case Studies</a><a href="https://thefinalleap.top/insights/">Insights</a><a href="https://thefinalleap.top/careers/">Careers</a><a class="tfl-cta" href="https://thefinalleap.top/contact/#booking-form">Book a Discovery Call</a></div>
+</header>
+<!--/TFL:HEADER-->
+
+<div class="course-bar">
+  <div class="course-bar-in">
+    <span class="course-bar-title">Math for AI, Made Friendly</span>
+    <span class="course-bar-sp"></span>
+    <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="contentsPanel"><span class="ms" aria-hidden="true">list</span> Contents</button>
+    <button class="ftog" id="focusBtn" type="button" aria-pressed="false" title="Dim everything except the lesson you're reading">Focus mode</button>
+  <div class="xp"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--surface2)" stroke-width="5"/><circle id="ringArc" cx="18" cy="18" r="15" fill="none" stroke="var(--good)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)"/></svg><span><span id="doneCount">0</span><span class="lbl"> lessons</span> · <b id="xpCount">0</b> XP</span></div>
+  </div>
+</div>
+<div class="contents-panel" id="contentsPanel"><div class="contents-panel-in">
+  <nav class="chips" id="chips" aria-label="Modules"></nav>
+</div></div>
+
+<div class="wrap">
+<p class="crumb"><a href="/">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="/free/">Free courses</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Math for AI</span></p>
+<section class="hero" id="top">
+  <div class="eyebrow">A gentle, hands-on course</div>
+  <h1>Math for AI,<br><em>made friendly.</em></h1>
+  <p class="lede">Every piece of math you need for machine learning, deep learning and generative AI, explained in plain words, drawn as pictures, and practiced with sliders you can drag. No prior skill assumed. If you can add, subtract, multiply and divide, you can finish this.</p>
+  <div class="promise"><span>44 short lessons</span><span>8 modules</span><span>~45 interactive tools</span><span>A quick check in every lesson</span><span>One real case study all the way through</span></div>
+  <p class="tutor">How to use this: read one lesson at a time, play with its tool until the picture makes sense, answer the quick check, then tick "I've got this". Turn on <b>Focus mode</b> (top right) to dim everything except the lesson you're on.</p>
+  <div class="path" id="path"></div>
+</section>
+
+<section class="case-hero" id="case">
+  <div class="eyebrow">The case study you'll follow</div>
+  <h3>Meet TiffinBox, a food-delivery app with six AI features</h3>
+  <p class="prose">TiffinBox is a made-up delivery app that wants to use AI everywhere. Each feature below needs math. Every lesson ends by showing exactly where that lesson's idea lives inside TiffinBox, so the math always has a job.</p>
+  <div class="feat">
+    <div style="--mc:var(--m2)"><b>1 · Delivery-time predictor</b>"Your food arrives in 27 minutes." Learns from distance, rain and order size.<div class="uses"><a href="#l-line">lines</a><a href="#l-deriv">derivatives</a><a href="#l-gd">gradient descent</a><a href="#l-mse">loss</a><a href="#l-reg">regression</a></div></div>
+    <div style="--mc:var(--m1)"><b>2 · "You might like" recommender</b>Suggests dishes similar to what you love.<div class="uses"><a href="#l-vec">vectors</a><a href="#l-dot">dot product</a><a href="#l-matmul">matrices</a><a href="#l-svd">SVD</a><a href="#l-emb">embeddings</a></div></div>
+    <div style="--mc:var(--m3)"><b>3 · Fake-review detector</b>Flags reviews that look paid-for.<div class="uses"><a href="#l-bayes">Bayes</a><a href="#l-neuron">logistic regression</a><a href="#l-ce">cross-entropy</a><a href="#l-prf">precision &amp; recall</a></div></div>
+    <div style="--mc:var(--m5)"><b>4 · TiffinBot, the help chatbot</b>An LLM that answers "where's my order?" using company docs.<div class="uses"><a href="#l-softmax">softmax</a><a href="#l-attn">attention</a><a href="#l-entropy">entropy</a><a href="#l-sample">sampling</a></div></div>
+    <div style="--mc:var(--m6)"><b>5 · Menu-photo generator</b>Diffusion model that creates dish photos for new restaurants.<div class="uses"><a href="#l-dist">normal distribution</a><a href="#l-diff">noise &amp; diffusion</a><a href="#l-kl">KL divergence</a></div></div>
+    <div style="--mc:var(--m4)"><b>6 · Demand forecasting &amp; A/B tests</b>How many riders at 8 pm? Is the new button better?<div class="uses"><a href="#l-desc">averages</a><a href="#l-dist">Poisson</a><a href="#l-clt">confidence</a><a href="#l-ab">A/B testing</a></div></div>
+  </div>
+</section>
+
+<!-- ======================= MODULE 0 ======================= -->
+<section class="mod" id="m0" data-mod="0">
+  <div class="mod-head"><span class="mnum">Module 0</span><h2>The language of math</h2><p>Before the big ideas, learn to read the symbols. Most "scary" formulas are just short notes for things you already do with a calculator.</p><div class="lessons" data-lessons></div></div>
+
+  <article class="lesson" id="l-notation" data-l="notation" data-t="Reading math notation">
+    <div class="l-head"><span class="l-num">0.1</span><h3>Reading math notation</h3><span class="l-time">6 min</span></div>
+    <p class="plain">Math symbols are abbreviations. Letters stand for numbers you don't know yet, little numbers below a letter count which item you mean, and a big Greek Σ just means "add them all up".</p>
+    <div class="think">A formula is a recipe written in shorthand. x<sub>3</sub> is "ingredient number 3". Σ is "mix everything in the bowl".</div>
+    <div class="tbl"><table><thead><tr><th>Symbol</th><th>Read it as</th><th>Example</th></tr></thead><tbody>
+      <tr><td class="num">x, y, w</td><td>a number we name with a letter</td><td>w = 4.5 (minutes per km)</td></tr>
+      <tr><td class="num">x<sub>i</sub></td><td>"x sub i": the i-th item of a list</td><td>x = [12, 15, 9] → x<sub>2</sub> = 15</td></tr>
+      <tr><td class="num">Σ x<sub>i</sub></td><td>sum of all x's</td><td>12 + 15 + 9 = 36</td></tr>
+      <tr><td class="num">Π x<sub>i</sub></td><td>product of all x's</td><td>2 × 3 × 4 = 24</td></tr>
+      <tr><td class="num">f(x)</td><td>a function: a machine that turns x into an answer</td><td>f(x) = 2x → f(5) = 10</td></tr>
+      <tr><td class="num">ŷ</td><td>"y-hat": a <i>predicted</i> value</td><td>ŷ = 27 min, real y = 30 min</td></tr>
+      <tr><td class="num">|x|, ‖v‖</td><td>size: absolute value, length of a vector</td><td>|−3| = 3</td></tr>
+      <tr><td class="num">≈, ∝</td><td>approximately; "grows in proportion to"</td><td>π ≈ 3.14</td></tr>
+      <tr><td class="num">∈, ℝ</td><td>"is in"; the real numbers</td><td>x ∈ ℝ means x is an ordinary number</td></tr>
+      <tr><td class="num">θ (theta)</td><td>the model's adjustable settings (parameters)</td><td>θ = {w, b}</td></tr>
+      <tr><td class="num">α, η</td><td>learning rate (step size)</td><td>η = 0.01</td></tr>
+      <tr><td class="num">μ, σ</td><td>mean (mu), standard deviation (sigma)</td><td>μ = 30 min, σ = 5 min</td></tr>
+      <tr><td class="num">∂, ∇</td><td>partial derivative; gradient ("nabla")</td><td>module 2</td></tr>
+      <tr><td class="num">P(A | B)</td><td>probability of A given B happened</td><td>module 3</td></tr></tbody></table></div>
+    <div class="fx"><span class="op"><small>n</small><big data-s="sig">Σ</big><small data-s="i">i = 1</small></span> <span data-s="x">x<sub>i</sub></span> = x<sub>1</sub> + x<sub>2</sub> + … + x<sub data-s="n">n</sub></div>
+    <div class="dec"><span data-s="sig"><b>Σ</b>"add up"</span><span data-s="i"><b>i = 1</b>start counting at item 1</span><span data-s="n"><b>n</b>stop at the last item (n items)</span><span data-s="x"><b>x_i</b>the item at position i</span></div>
+    <div class="bench" data-w="sigma"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Average delivery time is (1/n) Σ t<sub>i</sub>: add every delivery time, divide by how many there were.</div><div class="ai"><h5>In AI</h5>Almost every loss function is a Σ over training examples; probabilities of a sentence are a Π over words.</div></div>
+    <p class="remember">Σ adds a list, Π multiplies a list, a hat means "predicted".</p>
+    <div class="check" data-q="notation"></div>
+  </article>
+
+  <article class="lesson" id="l-line" data-l="line" data-t="Functions and straight lines">
+    <div class="l-head"><span class="l-num">0.2</span><h3>Functions and straight lines</h3><span class="l-time">7 min</span></div>
+    <p class="plain">A function takes an input and gives exactly one output. The simplest useful one is a straight line: start somewhere, then go up by the same amount for every step right. That one idea is the seed of all machine learning.</p>
+    <div class="think">A taxi fare: a fixed starting fee plus a fixed price per km. The fee is <b>b</b> (intercept), the price per km is <b>w</b> (slope).</div>
+    <div class="fx"><span data-s="y">ŷ</span> = <span data-s="w">w</span> · <span data-s="x">x</span> + <span data-s="b">b</span></div>
+    <div class="dec"><span data-s="y"><b>ŷ</b>predicted output</span><span data-s="w"><b>w</b>slope / weight: how much ŷ changes per 1 unit of x</span><span data-s="x"><b>x</b>input</span><span data-s="b"><b>b</b>intercept / bias: value when x = 0</span></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>TiffinBox guesses: every km adds 4.5 minutes, and cooking + pickup takes 10 minutes. So w = 4.5, b = 10.</li><li>An order is 4 km away: ŷ = 4.5 × 4 + 10 = 18 + 10.</li><li>Prediction: <span class="ans">28 minutes</span>.</li></ol></div>
+    <div class="bench" data-w="line"></div>
+    <div class="ex2"><div><h5>Example 2</h5>Phone plan: base fee 200 + 2 per GB. For 15 GB: 2 × 15 + 200 = 230.</div><div><h5>Example 3 · negative slope</h5>Battery: 100% − 8% per hour. After 5 h: −8 × 5 + 100 = 60%.</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>The very first delivery-time model is just this line. "Learning" means finding the best w and b from past orders (lesson 6.2).</div><div class="ai"><h5>In AI</h5>A neuron is w·x + b with many inputs. A large language model is billions of these, stacked.</div></div>
+    <p class="remember">w is the steepness, b is where you start. Learning = tuning w and b.</p>
+    <div class="check" data-q="line"></div>
+  </article>
+
+  <article class="lesson" id="l-explog" data-l="explog" data-t="Exponents and logarithms">
+    <div class="l-head"><span class="l-num">0.3</span><h3>Exponents and logarithms</h3><span class="l-time">8 min</span></div>
+    <p class="plain">An exponent is repeated multiplication: 2<sup>3</sup> = 2 × 2 × 2 = 8. A logarithm asks the reverse question: "how many times do I multiply 2 to get 8?" Answer: 3. Logs turn huge multiplications into small additions, which is why AI uses them everywhere.</p>
+    <div class="think">Folding paper. Each fold doubles the thickness (exponent). The log tells you how many folds you made from the final thickness.</div>
+    <div class="fx"><span data-s="b">b</span><sup data-s="k">k</sup> = <span data-s="n">n</span> &nbsp;⇔&nbsp; log<sub data-s="b">b</sub>(<span data-s="n">n</span>) = <span data-s="k">k</span> &nbsp;&nbsp;&nbsp; e ≈ 2.718, &nbsp;ln = log<sub>e</sub></div>
+    <div class="dec"><span data-s="b"><b>b</b>base: what you multiply by</span><span data-s="k"><b>k</b>exponent: how many times</span><span data-s="n"><b>n</b>result</span></div>
+    <div class="tbl"><table><thead><tr><th>Rule</th><th>Example</th><th>Why AI cares</th></tr></thead><tbody>
+      <tr><td class="num">log(a × b) = log a + log b</td><td>log₂(4×8) = 2 + 3 = 5</td><td>Probability of a sentence = product of word probabilities → sum of logs (no tiny numbers)</td></tr>
+      <tr><td class="num">log(a / b) = log a − log b</td><td>log₂(8/2) = 3 − 1 = 2</td><td>Log-ratios in KL divergence</td></tr>
+      <tr><td class="num">log(a<sup>k</sup>) = k·log a</td><td>log₂(2⁵) = 5</td><td>Simplifies likelihoods</td></tr>
+      <tr><td class="num">log(1) = 0, log(x&lt;1) &lt; 0</td><td>ln(0.5) ≈ −0.69</td><td>Why −log(p) is a positive "surprise"</td></tr>
+      <tr><td class="num">e<sup>x</sup> is always positive</td><td>e<sup>−3</sup> ≈ 0.05</td><td>Softmax uses eˣ to turn any score into a positive number</td></tr></tbody></table></div>
+    <div class="bench" data-w="explog"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>TiffinBot assigns words in "your food is here" probabilities 0.2, 0.5, 0.6, 0.4.</li><li>Multiply: 0.2 × 0.5 × 0.6 × 0.4 = 0.024. With 1,000 words this would be unreadably tiny.</li><li>Use logs instead: ln 0.2 + ln 0.5 + ln 0.6 + ln 0.4 = −1.61 − 0.69 − 0.51 − 0.92 = <span class="ans">−3.73</span>, and e<sup>−3.73</sup> ≈ 0.024. Same answer, safe numbers.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Order volume grows 8% a month: orders = 10,000 × 1.08<sup>months</sup>. "When do we hit 20,000?" is a log question: log(2)/log(1.08) ≈ 9 months.</div><div class="ai"><h5>In AI</h5>Log-loss, log-likelihood, softmax (eˣ), learning-rate schedules, perplexity, and every log-scale chart of model size.</div></div>
+    <p class="remember">Exponent = multiply repeatedly. Log = count the multiplications. Logs turn × into +.</p>
+    <div class="check" data-q="explog"></div>
+  </article>
+
+  <article class="lesson" id="l-trig" data-l="trig" data-t="Angles, sine and cosine">
+    <div class="l-head"><span class="l-num">0.4</span><h3>Angles, sine and cosine</h3><span class="l-time">6 min</span></div>
+    <p class="plain">Walk around a circle of radius 1. At any angle θ, cosine is how far right you are and sine is how far up. That's all you need: cos tells you how much two directions agree (1 = same, 0 = unrelated, −1 = opposite).</p>
+    <div class="think">A clock hand of length 1. Its shadow on the floor is cos θ; its shadow on the wall is sin θ.</div>
+    <div class="fx">point on circle = (<span data-s="c">cos θ</span>, <span data-s="s">sin θ</span>), &nbsp;&nbsp; cos²θ + sin²θ = 1</div>
+    <div class="dec"><span data-s="c"><b>cos θ</b>horizontal part, from −1 to 1</span><span data-s="s"><b>sin θ</b>vertical part, from −1 to 1</span></div>
+    <div class="bench" data-w="trig"></div>
+    <div class="ex2"><div><h5>Key values</h5>cos 0° = 1 · cos 60° = 0.5 · cos 90° = 0 · cos 180° = −1</div><div><h5>Radians</h5>AI code uses radians: 180° = π ≈ 3.14 rad, 90° = π/2.</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>"How similar is your taste to this dish?" is the cosine of the angle between two taste arrows (lesson 1.3). The rider map also uses sin/cos to compute distances on Earth.</div><div class="ai"><h5>In AI</h5>Cosine similarity for search and RAG; sine-cosine positional encodings and RoPE rotations in Transformers.</div></div>
+    <p class="remember">cos θ = how much two directions point the same way.</p>
+    <div class="check" data-q="trig"></div>
+  </article>
+</section>
+
+<!-- ======================= MODULE 1 ======================= -->
+<section class="mod" id="m1" data-mod="1">
+  <div class="mod-head"><span class="mnum">Module 1</span><h2>Linear algebra: the math of lists and tables</h2><p>AI stores everything as lists of numbers (vectors) and tables of numbers (matrices). A photo, a word, a user's taste: all become arrows in space. Linear algebra is how we compare, combine and transform them.</p><div class="lessons" data-lessons></div></div>
+
+  <article class="lesson" id="l-shapes" data-l="shapes" data-t="Scalars, vectors, matrices, tensors">
+    <div class="l-head"><span class="l-num">1.1</span><h3>Scalars, vectors, matrices, tensors</h3><span class="l-time">5 min</span></div>
+    <p class="plain">A <b>scalar</b> is one number. A <b>vector</b> is a list of numbers. A <b>matrix</b> is a table (rows × columns). A <b>tensor</b> is the general name for any number of dimensions: a stack of tables, a stack of stacks, and so on.</p>
+    <figure class="fig"><svg class="dg" viewBox="0 0 700 170" role="img" aria-label="Scalar, vector, matrix and tensor shapes">
+      <rect x="30" y="60" width="40" height="40" rx="6" class="acc"/><text x="50" y="85" text-anchor="middle">7</text><text x="50" y="130" text-anchor="middle" class="t-c">scalar</text><text x="50" y="148" text-anchor="middle" class="t-m">shape ()</text>
+      <rect x="130" y="20" width="40" height="30" rx="5" class="acc"/><rect x="130" y="52" width="40" height="30" rx="5" class="acc"/><rect x="130" y="84" width="40" height="30" rx="5" class="acc"/>
+      <text x="150" y="40" text-anchor="middle">4.2</text><text x="150" y="72" text-anchor="middle">1</text><text x="150" y="104" text-anchor="middle">3</text><text x="150" y="134" text-anchor="middle" class="t-c">vector</text><text x="150" y="152" text-anchor="middle" class="t-m">shape (3,)</text>
+      <g transform="translate(240,20)"><rect width="40" height="30" rx="5" class="acc"/><rect x="42" width="40" height="30" rx="5" class="acc"/><rect x="84" width="40" height="30" rx="5" class="acc"/><rect y="32" width="40" height="30" rx="5" class="acc"/><rect x="42" y="32" width="40" height="30" rx="5" class="acc"/><rect x="84" y="32" width="40" height="30" rx="5" class="acc"/><text x="62" y="114" text-anchor="middle" class="t-c">matrix</text><text x="62" y="132" text-anchor="middle" class="t-m">shape (2, 3)</text></g>
+      <g transform="translate(450,10)"><rect x="24" y="0" width="124" height="62" rx="5" class="box"/><rect x="12" y="12" width="124" height="62" rx="5" class="box"/><rect x="0" y="24" width="124" height="62" rx="5" class="acc"/><text x="62" y="60" text-anchor="middle">R G B layers</text><text x="74" y="124" text-anchor="middle" class="t-c">tensor</text><text x="74" y="142" text-anchor="middle" class="t-m">shape (3, H, W)</text></g>
+    </svg></figure>
+    <div class="ex2"><div><h5>Scalar</h5>Temperature 31. Learning rate 0.001.</div><div><h5>Vector</h5>An order: [distance 4 km, items 3, raining 1] → (3,)</div><div><h5>Matrix</h5>1,000 orders × 3 features → (1000, 3). Rows are orders, columns are features.</div><div><h5>Tensor</h5>A colour photo 512×512 → (3, 512, 512). A batch of 32 photos → (32, 3, 512, 512).</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Each order is a vector of features; the whole order history is a matrix that trains the delivery-time model. Menu photos are tensors.</div><div class="ai"><h5>In AI</h5>PyTorch and TensorFlow are named after tensors. Most bugs in AI code are shape mismatches, so "what's the shape?" is the first question to ask.</div></div>
+    <p class="remember">Count the dimensions: 0 = scalar, 1 = vector, 2 = matrix, 3+ = tensor.</p>
+    <div class="check" data-q="shapes"></div>
+  </article>
+
+  <article class="lesson" id="l-vec" data-l="vec" data-t="Vectors: adding, scaling, length, distance">
+    <div class="l-head"><span class="l-num">1.2</span><h3>Vectors: adding, scaling, length, distance</h3><span class="l-time">9 min</span></div>
+    <p class="plain">A vector is an arrow: a direction and a size. Adding vectors means walking one arrow, then the other. Multiplying by a number stretches the arrow. The length (called the <b>norm</b>) comes from Pythagoras, and the distance between two points is the length of the arrow joining them.</p>
+    <div class="think">Directions to a shop: "3 blocks east, 4 blocks north" is the vector [3, 4]. How far as the crow flies? √(3² + 4²) = 5 blocks.</div>
+    <div class="fx"><span data-s="a">a</span> + <span data-s="b">b</span> = [a<sub>1</sub>+b<sub>1</sub>, a<sub>2</sub>+b<sub>2</sub>] &nbsp;&nbsp; <span data-s="k">k</span>·a = [k·a<sub>1</sub>, k·a<sub>2</sub>] &nbsp;&nbsp; <span data-s="n">‖a‖</span> = √(a<sub>1</sub>² + a<sub>2</sub>² + …)</div>
+    <div class="dec"><span data-s="a"><b>a</b>first arrow</span><span data-s="b"><b>b</b>second arrow</span><span data-s="k"><b>k</b>a plain number (scalar)</span><span data-s="n"><b>‖a‖</b>length, L2 norm</span></div>
+    <div class="bench" data-w="vectors"></div>
+    <div class="worked"><h5>Worked example: distance between two restaurants</h5><ol class="steps"><li>Restaurant A at [2, 1] km, B at [5, 5] km on the city grid.</li><li>Arrow from A to B: [5−2, 5−1] = [3, 4].</li><li><b>Euclidean (L2)</b> distance: √(3² + 4²) = √25 = <span class="ans">5 km</span> straight line.</li><li><b>Manhattan (L1)</b> distance (following streets): |3| + |4| = <span class="ans">7 km</span>.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Rider dispatch picks the nearest free rider by distance. In feature space, two customers are "similar" when their vectors are close.</div><div class="ai"><h5>In AI</h5>L2 norm appears in weight decay regularization, k-nearest-neighbours, clustering, and vector search for RAG. L1 norm drives sparse models (Lasso).</div></div>
+    <p class="remember">Add arrows tip-to-tail. Length = √(sum of squares).</p>
+    <div class="check" data-q="vec"></div>
+  </article>
+
+  <article class="lesson" id="l-dot" data-l="dot" data-t="Dot product and cosine similarity">
+    <div class="l-head"><span class="l-num">1.3</span><h3>Dot product and cosine similarity</h3><span class="l-time">10 min</span></div>
+    <p class="plain">The dot product multiplies two vectors position by position and adds the results. It's big when two vectors point the same way and zero when they're unrelated. Divide by both lengths and you get <b>cosine similarity</b>: a score from −1 to 1 that ignores size and only compares direction.</p>
+    <div class="think">Two people rate spicy, sweet and healthy food. If both love spicy and hate sweet, their "agreement score" is high. The dot product is that agreement score.</div>
+    <div class="fx"><span data-s="d">a · b</span> = a<sub>1</sub>b<sub>1</sub> + a<sub>2</sub>b<sub>2</sub> + … &nbsp;&nbsp;&nbsp;&nbsp; <span data-s="c">cos θ</span> = <span class="fr"><span>a · b</span><span data-s="n">‖a‖ ‖b‖</span></span></div>
+    <div class="dec"><span data-s="d"><b>a·b</b>dot product: multiply pairs, add</span><span data-s="n"><b>‖a‖‖b‖</b>product of lengths (removes size)</span><span data-s="c"><b>cos θ</b>cosine similarity: 1 same, 0 unrelated, −1 opposite</span></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>Your taste [spicy 5, sweet 1, healthy 3]. Paneer tikka [5, 0, 2].</li><li>Dot: 5×5 + 1×0 + 3×2 = 25 + 0 + 6 = 31.</li><li>Lengths: ‖you‖ = √(25+1+9) = 5.92, ‖paneer‖ = √(25+0+4) = 5.39.</li><li>Cosine: 31 / (5.92 × 5.39) = 31 / 31.9 = <span class="ans">0.97</span>, a very strong match.</li></ol></div>
+    <div class="bench" data-w="recommend"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>The "You might like" row sorts dishes by cosine similarity between your taste vector and each dish vector.</div><div class="ai"><h5>In AI</h5>Attention scores in Transformers are dot products of queries and keys. RAG retrieves documents by cosine similarity. CLIPScore is a cosine.</div></div>
+    <p class="remember">Dot product = multiply pairs and add. Cosine = dot product without the size.</p>
+    <div class="check" data-q="dot"></div>
+  </article>
+
+  <article class="lesson" id="l-matmul" data-l="matmul" data-t="Matrix multiplication">
+    <div class="l-head"><span class="l-num">1.4</span><h3>Matrix multiplication</h3><span class="l-time">10 min</span></div>
+    <p class="plain">To multiply two matrices, take each <b>row</b> of the first and each <b>column</b> of the second and compute their dot product. The inner sizes must match: (2 × <u>3</u>) times (<u>3</u> × 2) works and gives a (2 × 2) result. That's the whole rule.</p>
+    <div class="think">A restaurant bill. Rows are customers, columns of the price table are cost and calories. Each customer's total cost is "quantities · prices", a dot product.</div>
+    <div class="fx">(<span data-s="a">A</span><span data-s="b">B</span>)<sub data-s="ij">ij</sub> = <span class="op"><small>&nbsp;</small><big>Σ</big><small>k</small></span> A<sub>ik</sub> B<sub>kj</sub> &nbsp;&nbsp;&nbsp; shapes: (m × <b>n</b>)·(<b>n</b> × p) → (m × p)</div>
+    <div class="dec"><span data-s="a"><b>A</b>left matrix: use its rows</span><span data-s="b"><b>B</b>right matrix: use its columns</span><span data-s="ij"><b>ij</b>row i of A meets column j of B</span></div>
+    <div class="bench" data-w="matmul"></div>
+    <div class="ex2"><div><h5>Order matters</h5>A·B is usually not B·A. Shapes may not even allow it.</div><div><h5>Identity I</h5>The matrix with 1s on the diagonal. A·I = A, like multiplying by 1.</div><div><h5>Transpose Aᵀ</h5>Flip rows and columns: (2×3) becomes (3×2). Used in QKᵀ in attention.</div><div><h5>Inverse A⁻¹</h5>Undoes A: A·A⁻¹ = I. Exists only if A doesn't squash space flat.</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>One matrix multiply computes predictions for all 10,000 orders at once: (10,000 × 3 features) · (3 × 1 weights) = 10,000 predicted times.</div><div class="ai"><h5>In AI</h5>A neural network layer is output = X·W + b. GPUs exist to do matrix multiplication fast; a GPT forward pass is mostly matmuls.</div></div>
+    <p class="remember">Row of the left · column of the right. Inner sizes must match.</p>
+    <div class="check" data-q="matmul"></div>
+  </article>
+
+  <article class="lesson" id="l-transform" data-l="transform" data-t="Matrices as transformations, determinant, eigenvectors">
+    <div class="l-head"><span class="l-num">1.5</span><h3>Matrices move space: determinant and eigenvectors</h3><span class="l-time">10 min</span></div>
+    <p class="plain">A 2×2 matrix is a machine that moves every point of the plane: it can stretch, squash, rotate or flip. The <b>determinant</b> tells how much areas grow (2 = doubled, 0 = flattened to a line). <b>Eigenvectors</b> are the special directions that don't turn, they only stretch; the stretch factor is the <b>eigenvalue</b>.</p>
+    <div class="think">Pull a rubber sheet with a grid on it. Most arrows drawn on the sheet change direction, but a few just get longer along the line they were already on. Those are the eigenvectors.</div>
+    <div class="fx"><span data-s="A">A</span><span data-s="v">v</span> = <span data-s="l">λ</span><span data-s="v">v</span> &nbsp;&nbsp;&nbsp;&nbsp; det <span class="mat" style="grid-template-columns:repeat(2,auto)"><span>a</span><span>b</span><span>c</span><span>d</span></span> = ad − bc</div>
+    <div class="dec"><span data-s="A"><b>A</b>the transformation</span><span data-s="v"><b>v</b>eigenvector: direction that stays put</span><span data-s="l"><b>λ</b>eigenvalue (lambda): how much it stretches</span></div>
+    <div class="bench" data-w="transform"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>A = [[2, 0], [0, 3]] stretches x by 2 and y by 3.</li><li>det = 2×3 − 0×0 = <span class="ans">6</span>: every area becomes 6× bigger.</li><li>Eigenvectors: [1, 0] (λ = 2) and [0, 1] (λ = 3). Pushing the x-axis only stretches it.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Eigenvectors of the "who orders what" matrix reveal hidden taste directions like "comfort food lovers" (next lesson).</div><div class="ai"><h5>In AI</h5>PCA, spectral clustering, Google's PageRank, and checking whether training is stable (eigenvalues of the Hessian) all use eigenvectors.</div></div>
+    <p class="remember">A matrix moves space; det = area scale; eigenvectors keep their direction.</p>
+    <div class="check" data-q="transform"></div>
+  </article>
+
+  <article class="lesson" id="l-pca" data-l="pca" data-t="PCA: finding the main direction">
+    <div class="l-head"><span class="l-num">1.6</span><h3>PCA: finding the main direction in data</h3><span class="l-time">8 min</span></div>
+    <p class="plain">Principal Component Analysis finds the direction along which your data spreads out the most. Squash the data onto that line and you keep most of the information with fewer numbers. Mathematically, that best line is the top eigenvector of the data's covariance matrix.</p>
+    <div class="think">Photographing a long sofa. Shoot it from the side, not from the end, so the photo shows as much of it as possible. PCA picks the best camera angle.</div>
+    <div class="bench" data-w="pca"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>TiffinBox records order value and number of items. They rise together, so the cloud is a tilted oval.</li><li>PCA's first direction runs along the oval: "basket size".</li><li>Projecting onto it keeps <span class="ans">~95%</span> of the variation with one number instead of two.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Compress 200 customer features into 10 "taste components" before clustering customers into segments.</div><div class="ai"><h5>In AI</h5>Visualizing embeddings in 2D, denoising, speeding up training, and understanding what features a model learned.</div></div>
+    <p class="remember">PCA = rotate to the direction of biggest spread, then drop the small directions.</p>
+    <div class="check" data-q="pca"></div>
+  </article>
+
+  <article class="lesson" id="l-svd" data-l="svd" data-t="SVD and low rank">
+    <div class="l-head"><span class="l-num">1.7</span><h3>SVD and low rank: compressing a matrix</h3><span class="l-time">9 min</span></div>
+    <p class="plain">Singular Value Decomposition breaks any matrix into a sum of simple "layers", each one a column times a row, ordered from most important to least. Keep only the top few layers (low <b>rank</b>) and you get a small, close copy of the original.</p>
+    <div class="think">Describing a song with only the loudest instruments. The first few already sound like the song; the rest add detail.</div>
+    <div class="fx"><span data-s="M">M</span> = <span data-s="U">U</span> <span data-s="S">Σ</span> <span data-s="V">V</span><sup>T</sup> &nbsp;≈&nbsp; σ<sub>1</sub>u<sub>1</sub>v<sub>1</sub><sup>T</sup> + σ<sub>2</sub>u<sub>2</sub>v<sub>2</sub><sup>T</sup> + … + σ<sub data-s="k">k</sub>u<sub>k</sub>v<sub>k</sub><sup>T</sup></div>
+    <div class="dec"><span data-s="M"><b>M</b>any matrix (an image, a ratings table)</span><span data-s="U"><b>U</b>column patterns</span><span data-s="S"><b>Σ</b>importance of each layer (singular values)</span><span data-s="V"><b>Vᵀ</b>row patterns</span><span data-s="k"><b>k</b>how many layers you keep (rank)</span></div>
+    <div class="bench" data-w="svd"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>The users × dishes ratings matrix has huge gaps. Low-rank factorization fills them in: that's classic "people like you also ordered…" (matrix factorization).</div><div class="ai"><h5>In AI</h5>LoRA finetunes LLMs by learning a low-rank update A·B instead of the full matrix. Model compression and latent semantic analysis use the same idea.</div></div>
+    <p class="remember">Most real matrices are "mostly simple". Keep the top-k layers.</p>
+    <div class="check" data-q="svd"></div>
+  </article>
+
+  <article class="lesson" id="l-emb" data-l="emb" data-t="Embeddings: meaning as vectors">
+    <div class="l-head"><span class="l-num">1.8</span><h3>Embeddings: meaning as vectors</h3><span class="l-time">7 min</span></div>
+    <p class="plain">An embedding gives every word, dish, image or user a vector so that similar things land close together. Nobody hand-picks the numbers; the model learns them. Then all the tools you just learned (distance, dot product, cosine) work on meaning.</p>
+    <div class="think">A map of a city where restaurants are placed by vibe instead of address. Dessert places cluster in one corner, spicy street food in another.</div>
+    <div class="bench" data-w="embmap"></div>
+    <div class="ex2"><div><h5>Famous example</h5>vector("king") − vector("man") + vector("woman") ≈ vector("queen"). Directions carry meaning.</div><div><h5>Sizes</h5>Real embeddings have 256–4,096 numbers each. We draw 2 so you can see them.</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Search "something cheesy and warm" finds "mac and cheese" with no shared words, because their embeddings are close.</div><div class="ai"><h5>In AI</h5>Every LLM begins with an embedding table. RAG, semantic search, CLIP and recommendation all run on embeddings.</div></div>
+    <p class="remember">Embedding = coordinates for meaning. Close vectors = similar meaning.</p>
+    <div class="check" data-q="emb"></div>
+  </article>
+</section>
+
+<!-- ======================= MODULE 2 ======================= -->
+<section class="mod" id="m2" data-mod="2">
+  <div class="mod-head"><span class="mnum">Module 2</span><h2>Calculus: the math of change</h2><p>Learning means "nudge the knobs so the error goes down". Calculus tells you which way is down and how steep it is. You only need a few ideas: slope, derivative, chain rule, gradient.</p><div class="lessons" data-lessons></div></div>
+
+  <article class="lesson" id="l-deriv" data-l="deriv" data-t="Slope and the derivative">
+    <div class="l-head"><span class="l-num">2.1</span><h3>Slope and the derivative</h3><span class="l-time">10 min</span></div>
+    <p class="plain">For a straight line the slope is the same everywhere. For a curve the slope changes. The <b>derivative</b> is the slope at one exact point: zoom in until the curve looks straight, then measure "rise over run".</p>
+    <div class="think">Your car's speedometer. Distance is the curve; speed is its derivative, how fast distance changes right now.</div>
+    <div class="fx"><span data-s="f">f′(x)</span> = <span class="op"><small>&nbsp;</small><big style="font-size:1em">lim</big><small data-s="h">h→0</small></span> <span class="fr"><span>f(x + <span data-s="h">h</span>) − f(x)</span><span data-s="h">h</span></span></div>
+    <div class="dec"><span data-s="f"><b>f′(x)</b>derivative: slope at x (also written df/dx)</span><span data-s="h"><b>h</b>a tiny step; we let it shrink toward 0</span></div>
+    <div class="bench" data-w="deriv"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>f(x) = x². At x = 3, take h = 0.01: (3.01² − 3²) / 0.01 = (9.0601 − 9) / 0.01 = 6.01.</li><li>With h = 0.0001 you get 6.0001. It's heading to <span class="ans">6</span>.</li><li>The rule says f′(x) = 2x = 2 × 3 = 6. Same answer.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>"If I change the minutes-per-km weight a little, how much does the prediction error change?" That's a derivative, and it tells training which way to move the weight.</div><div class="ai"><h5>In AI</h5>Every training step computes derivatives of the loss with respect to every parameter. Frameworks do it automatically (autograd).</div></div>
+    <p class="remember">Derivative = slope right here. Positive = going up, negative = going down, zero = flat (top or bottom).</p>
+    <div class="check" data-q="deriv"></div>
+  </article>
+
+  <article class="lesson" id="l-rules" data-l="rules" data-t="Derivative rules">
+    <div class="l-head"><span class="l-num">2.2</span><h3>Derivative rules you'll actually use</h3><span class="l-time">8 min</span></div>
+    <p class="plain">You don't compute limits by hand. A handful of rules covers nearly everything in AI. Learn the pattern, then practise below.</p>
+    <div class="tbl"><table><thead><tr><th>Rule</th><th>Function</th><th>Derivative</th><th>Example</th></tr></thead><tbody>
+      <tr><td>Constant</td><td class="num">c</td><td class="num">0</td><td>f = 7 → 0 (flat line)</td></tr>
+      <tr><td>Power</td><td class="num">x<sup>n</sup></td><td class="num">n·x<sup>n−1</sup></td><td>x³ → 3x²</td></tr>
+      <tr><td>Constant multiple</td><td class="num">c·f</td><td class="num">c·f′</td><td>5x² → 10x</td></tr>
+      <tr><td>Sum</td><td class="num">f + g</td><td class="num">f′ + g′</td><td>x² + 3x → 2x + 3</td></tr>
+      <tr><td>Product</td><td class="num">f·g</td><td class="num">f′g + fg′</td><td>x·eˣ → eˣ + x·eˣ</td></tr>
+      <tr><td>Exponential</td><td class="num">e<sup>x</sup></td><td class="num">e<sup>x</sup></td><td>its own slope!</td></tr>
+      <tr><td>Log</td><td class="num">ln x</td><td class="num">1/x</td><td>at x = 2 → 0.5</td></tr>
+      <tr><td>Sigmoid</td><td class="num">σ(x)</td><td class="num">σ(x)(1 − σ(x))</td><td>at 0 → 0.5 × 0.5 = 0.25</td></tr>
+      <tr><td>ReLU</td><td class="num">max(0, x)</td><td class="num">1 if x &gt; 0 else 0</td><td>simplest of all</td></tr></tbody></table></div>
+    <div class="worked"><h5>Worked example: the squared error</h5><ol class="steps"><li>Error for one order: E(w) = (w·x − y)², with x = 4 km, y = 30 min.</li><li>Expand mentally as (something)²; derivative of u² is 2u, times the derivative of the inside (x): E′(w) = 2(w·x − y)·x.</li><li>At w = 5: 2(20 − 30)·4 = <span class="ans">−80</span>. Negative slope: raising w lowers the error.</li></ol></div>
+    <div class="bench" data-w="drill"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>The exact formula above is what updates the delivery model's "minutes per km" weight.</div><div class="ai"><h5>In AI</h5>Activation derivatives (sigmoid, ReLU) decide how well gradients flow through deep networks; tiny derivatives cause "vanishing gradients".</div></div>
+    <p class="remember">Power rule: bring the exponent down, subtract one.</p>
+    <div class="check" data-q="rules"></div>
+  </article>
+
+  <article class="lesson" id="l-chain" data-l="chain" data-t="The chain rule">
+    <div class="l-head"><span class="l-num">2.3</span><h3>The chain rule</h3><span class="l-time">9 min</span></div>
+    <p class="plain">When one thing depends on another, which depends on a third, the rates multiply. If y changes 2× as fast as u, and u changes 3× as fast as x, then y changes 6× as fast as x. This one rule is how neural networks learn (backpropagation).</p>
+    <div class="think">Gears. Turn the small gear once, the middle turns 3 times, the big one turns 2 times per middle turn: 3 × 2 = 6 turns total.</div>
+    <div class="fx"><span class="fr"><span data-s="y">dy</span><span data-s="x">dx</span></span> = <span class="fr"><span data-s="y">dy</span><span data-s="u">du</span></span> · <span class="fr"><span data-s="u">du</span><span data-s="x">dx</span></span></div>
+    <div class="dec"><span data-s="x"><b>x</b>the knob you turn</span><span data-s="u"><b>u</b>a middle step</span><span data-s="y"><b>y</b>the final result</span></div>
+    <div class="bench" data-w="chain"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>u = 3x + 1, y = u². At x = 2: u = 7, y = 49.</li><li>dy/du = 2u = 14. du/dx = 3.</li><li>dy/dx = 14 × 3 = <span class="ans">42</span>. Nudge x by 0.01 → y grows by about 0.42.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Rain → longer cooking queue → later pickup → later delivery. The effect of rain on delivery time is the product of each link's effect.</div><div class="ai"><h5>In AI</h5>A network is layers inside layers. Backprop applies the chain rule from the loss back through every layer (lesson 7.2).</div></div>
+    <p class="remember">Chained effects multiply.</p>
+    <div class="check" data-q="chain"></div>
+  </article>
+
+  <article class="lesson" id="l-grad" data-l="grad" data-t="Partial derivatives and the gradient">
+    <div class="l-head"><span class="l-num">2.4</span><h3>Partial derivatives and the gradient</h3><span class="l-time">9 min</span></div>
+    <p class="plain">Real models have many knobs. A <b>partial derivative</b> asks: if I turn only this one knob, how fast does the output change? Collect all the partial derivatives into a vector and you have the <b>gradient</b>, an arrow pointing in the direction of steepest uphill.</p>
+    <div class="think">Standing on a hillside in fog. Feel the slope east-west, then north-south. Together they point straight uphill. Walk the opposite way to go down.</div>
+    <div class="fx"><span data-s="g">∇f</span>(w, b) = [ <span class="fr"><span data-s="p">∂f</span><span>∂w</span></span> , <span class="fr"><span data-s="p">∂f</span><span>∂b</span></span> ]</div>
+    <div class="dec"><span data-s="p"><b>∂</b>"partial": change only one variable, hold the rest still</span><span data-s="g"><b>∇f</b>gradient: all partials together, points uphill</span></div>
+    <div class="bench" data-w="gradfield"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>f(w, b) = w² + 3b².</li><li>∂f/∂w = 2w (treat b as a constant). ∂f/∂b = 6b.</li><li>At (1, 1): ∇f = [<span class="ans">2, 6</span>]. The b-direction is three times steeper.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>The delivery model has three weights (distance, rain, items) plus a bias: its gradient is a 4-number arrow.</div><div class="ai"><h5>In AI</h5>GPT-scale models have gradients with billions of entries, computed every training step.</div></div>
+    <p class="remember">Gradient = arrow of steepest uphill. Learning walks the other way.</p>
+    <div class="check" data-q="grad"></div>
+  </article>
+
+  <article class="lesson" id="l-gd" data-l="gd" data-t="Gradient descent">
+    <div class="l-head"><span class="l-num">2.5</span><h3>Gradient descent: how machines learn</h3><span class="l-time">10 min</span></div>
+    <p class="plain">Start with a random guess. Measure the slope of the error. Step a little downhill. Repeat. The step size is the <b>learning rate</b>: too small and you crawl, too big and you overshoot and bounce around or fly off.</p>
+    <div class="think">Walking down a dark valley with a torch that only shows the ground at your feet. Small careful steps downhill eventually reach the bottom.</div>
+    <div class="fx"><span data-s="w">w</span><sub>new</sub> = w<sub>old</sub> − <span data-s="e">η</span> · <span data-s="g">f′(w<sub>old</sub>)</span></div>
+    <div class="dec"><span data-s="w"><b>w</b>the knob (weight)</span><span data-s="e"><b>η</b>learning rate (eta), the step size</span><span data-s="g"><b>f′</b>slope of the error</span></div>
+    <div class="bench" data-w="gd1"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>Error f(w) = (w − 3)² + 1. Start at w = 0, η = 0.1.</li><li>Slope f′(0) = 2(0 − 3) = −6. New w = 0 − 0.1 × (−6) = 0.6.</li><li>Slope at 0.6 = −4.8 → w = 1.08. Then 1.464, 1.77… approaching <span class="ans">3</span>, the bottom.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Training the delivery predictor is thousands of these steps over past orders.</div><div class="ai"><h5>In AI</h5>Every neural network, from a tiny classifier to GPT, is trained with gradient descent or a variant (Adam, lesson 6.3).</div></div>
+    <p class="remember">Step = −(learning rate) × (slope). Repeat until flat.</p>
+    <div class="check" data-q="gd"></div>
+  </article>
+
+  <article class="lesson" id="l-act" data-l="act" data-t="Activation functions">
+    <div class="l-head"><span class="l-num">2.6</span><h3>Activation functions: sigmoid, tanh, ReLU</h3><span class="l-time">8 min</span></div>
+    <p class="plain">Stacking straight lines only ever gives another straight line. Activation functions add a bend after each layer so networks can learn curvy, complicated patterns. Each has a shape and a derivative that matters for learning.</p>
+    <div class="think">Light dimmers. ReLU: off below zero, then brighter and brighter. Sigmoid: a smooth switch from 0 to 1, perfect for "probability of yes".</div>
+    <div class="fx"><span data-s="s">σ(x)</span> = <span class="fr"><span>1</span><span>1 + e<sup>−x</sup></span></span> &nbsp;&nbsp; <span data-s="t">tanh(x)</span> = <span class="fr"><span>e<sup>x</sup> − e<sup>−x</sup></span><span>e<sup>x</sup> + e<sup>−x</sup></span></span> &nbsp;&nbsp; <span data-s="r">ReLU(x)</span> = max(0, x)</div>
+    <div class="dec"><span data-s="s"><b>σ</b>sigmoid: squashes to (0, 1)</span><span data-s="t"><b>tanh</b>squashes to (−1, 1)</span><span data-s="r"><b>ReLU</b>keeps positives, zeros negatives</span></div>
+    <div class="bench" data-w="act"></div>
+    <div class="ex2"><div><h5>Example</h5>Score 2.0 → σ = 1/(1+e<sup>−2</sup>) = 1/1.135 = 0.88 → "88% likely fake".</div><div><h5>Vanishing gradients</h5>At x = 6, σ′ ≈ 0.0025. Many layers of tiny slopes multiply to almost nothing, which is why deep nets prefer ReLU-like functions (GELU, SiLU).</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>The fake-review detector ends with a sigmoid to output a probability.</div><div class="ai"><h5>In AI</h5>ReLU/GELU inside Transformers' feed-forward layers; tanh in GAN generators; sigmoid in gates of LSTMs.</div></div>
+    <p class="remember">Activations add bends. Sigmoid → probability, ReLU → fast deep learning.</p>
+    <div class="check" data-q="act"></div>
+  </article>
+
+  <article class="lesson" id="l-integral" data-l="integral" data-t="Integrals: area and totals">
+    <div class="l-head"><span class="l-num">2.7</span><h3>Integrals: adding up tiny pieces</h3><span class="l-time">7 min</span></div>
+    <p class="plain">An integral is the area under a curve, found by slicing it into thin rectangles and adding them up. It's the opposite of a derivative: if speed is the derivative of distance, then distance is the integral of speed.</p>
+    <div class="think">Filling a bathtub from a tap that changes flow. The total water is the sum of (flow × a tiny time) over the whole time.</div>
+    <div class="fx"><span class="op"><small data-s="b">b</small><big data-s="i">∫</big><small data-s="a">a</small></span> f(x) <span data-s="dx">dx</span> ≈ Σ f(x<sub>i</sub>) · Δx</div>
+    <div class="dec"><span data-s="i"><b>∫</b>a smooth Σ: "add up"</span><span data-s="a"><b>a, b</b>start and end</span><span data-s="dx"><b>dx</b>width of each tiny slice</span></div>
+    <div class="bench" data-w="riemann"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Orders-per-minute curve over a day → its integral is total orders that day.</div><div class="ai"><h5>In AI</h5>Probabilities of continuous values are areas under a density curve; expectations are integrals; AUC-ROC is literally "area under curve"; diffusion models are described with integrals over time.</div></div>
+    <p class="remember">Integral = area = total. It undoes the derivative.</p>
+    <div class="check" data-q="integral"></div>
+  </article>
+</section>
+<!-- ======================= MODULE 3 ======================= -->
+<section class="mod" id="m3" data-mod="3">
+  <div class="mod-head"><span class="mnum">Module 3</span><h2>Probability: the math of "how likely"</h2><p>AI never knows for sure. It says "82% likely fake", "the next word is probably <i>food</i>". Probability is the language of that uncertainty, and generative AI is literally probability machines that sample.</p><div class="lessons" data-lessons></div></div>
+
+  <article class="lesson" id="l-prob" data-l="prob" data-t="Probability basics">
+    <div class="l-head"><span class="l-num">3.1</span><h3>Probability basics and the rules</h3><span class="l-time">9 min</span></div>
+    <p class="plain">Probability is a number from 0 (never) to 1 (always). For equally likely outcomes it's "ways it can happen ÷ all possible ways". Over many repeats, the share of times something happens settles near its probability: the <b>law of large numbers</b>.</p>
+    <div class="think">A shuffled deck: 13 hearts out of 52 cards, so P(heart) = 13/52 = 0.25. Draw thousands of times and about a quarter will be hearts.</div>
+    <div class="tbl"><table><thead><tr><th>Rule</th><th>Formula</th><th>TiffinBox example</th></tr></thead><tbody>
+      <tr><td>Complement ("not")</td><td class="num">P(not A) = 1 − P(A)</td><td>P(late) = 0.2 → P(on time) = 0.8</td></tr>
+      <tr><td>AND, independent</td><td class="num">P(A and B) = P(A)·P(B)</td><td>Two separate orders both late: 0.2 × 0.2 = 0.04</td></tr>
+      <tr><td>OR, can't both happen</td><td class="num">P(A or B) = P(A) + P(B)</td><td>Pays by card 0.6 or cash 0.1 → 0.7</td></tr>
+      <tr><td>OR, general</td><td class="num">P(A) + P(B) − P(A and B)</td><td>Rainy 0.3, late 0.2, both 0.1 → 0.4</td></tr>
+      <tr><td>Total = 1</td><td class="num">Σ P(outcomes) = 1</td><td>Rating 1–5 probabilities add to 1</td></tr></tbody></table></div>
+    <div class="bench" data-w="lln"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>"20% of orders are late" is a probability estimated from history. The more orders, the more trustworthy the estimate.</div><div class="ai"><h5>In AI</h5>Classifier outputs, next-word probabilities, dropout (each neuron kept with probability p), random initialization.</div></div>
+    <p class="remember">0 = never, 1 = always. "Not" = 1 − P. Independent "and" = multiply.</p>
+    <div class="check" data-q="prob"></div>
+  </article>
+
+  <article class="lesson" id="l-bayes" data-l="bayes" data-t="Conditional probability and Bayes' theorem">
+    <div class="l-head"><span class="l-num">3.2</span><h3>Conditional probability and Bayes' theorem</h3><span class="l-time">12 min</span></div>
+    <p class="plain">P(A | B) means "probability of A, now that we know B happened". Bayes' theorem flips it around: from "how often do fake reviews use the word <i>amazing</i>" to "if a review says <i>amazing</i>, how likely is it fake?". The surprise: when the thing is rare, even a good test gives many false alarms.</p>
+    <div class="think">Count people, not percentages. Out of 1,000 reviews, 50 are fake. The detector catches 45 of them, but also wrongly flags 95 of the 950 genuine ones. Flagged = 140, of which only 45 are fake: 32%.</div>
+    <div class="fx">P(<span data-s="a">fake</span> | <span data-s="b">flag</span>) = <span class="fr"><span><span data-s="l">P(flag | fake)</span> · <span data-s="p">P(fake)</span></span><span data-s="e">P(flag)</span></span></div>
+    <div class="dec"><span data-s="p"><b>P(fake)</b>prior: how common before evidence</span><span data-s="l"><b>P(flag|fake)</b>likelihood: how often fakes get flagged</span><span data-s="e"><b>P(flag)</b>evidence: how often anything gets flagged</span><span data-s="a"><b>P(fake|flag)</b>posterior: the updated belief</span></div>
+    <div class="bench" data-w="bayes"></div>
+    <div class="worked"><h5>Worked example (with the defaults)</h5><ol class="steps"><li>Prior P(fake) = 5%. Detector catches 90% of fakes; flags 10% of genuine reviews.</li><li>P(flag) = 0.9 × 0.05 + 0.1 × 0.95 = 0.045 + 0.095 = 0.14.</li><li>P(fake | flag) = 0.045 / 0.14 = <span class="ans">0.32</span>. Only a third of flags are truly fake.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Before auto-deleting flagged reviews, Bayes shows most flags would be innocent, so flagged reviews go to a human instead.</div><div class="ai"><h5>In AI</h5>Naive Bayes spam filters, Bayesian inference, calibrating classifiers, and the whole idea of "updating beliefs with data".</div></div>
+    <p class="remember">Posterior ∝ likelihood × prior. Rare things stay rare even after a positive test.</p>
+    <div class="check" data-q="bayes"></div>
+  </article>
+
+  <article class="lesson" id="l-ev" data-l="ev" data-t="Random variables, expected value, variance">
+    <div class="l-head"><span class="l-num">3.3</span><h3>Random variables, expected value and variance</h3><span class="l-time">10 min</span></div>
+    <p class="plain">A random variable is a number that comes out of a chance event, like the tip on an order. Its <b>expected value</b> is the long-run average: each outcome times its probability, added up. <b>Variance</b> measures how spread out the outcomes are; its square root is the <b>standard deviation</b>.</p>
+    <div class="think">A game: win 100 with probability 10%, else 0. Per play you "expect" 100 × 0.1 = 10, even though no single play ever pays 10.</div>
+    <div class="fx"><span data-s="e">E[X]</span> = Σ <span data-s="x">x</span> · <span data-s="p">P(x)</span> &nbsp;&nbsp;&nbsp; <span data-s="v">Var(X)</span> = E[(X − E[X])²] &nbsp;&nbsp;&nbsp; σ = √Var</div>
+    <div class="dec"><span data-s="x"><b>x</b>a possible value</span><span data-s="p"><b>P(x)</b>its probability</span><span data-s="e"><b>E[X]</b>expected value (mean, μ)</span><span data-s="v"><b>Var</b>average squared distance from the mean</span></div>
+    <div class="bench" data-w="ev"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>Tips: 0 (50%), 20 (30%), 50 (20%).</li><li>E = 0×0.5 + 20×0.3 + 50×0.2 = 0 + 6 + 10 = <span class="ans">16</span>.</li><li>Var = (0−16)²×0.5 + (20−16)²×0.3 + (50−16)²×0.2 = 128 + 4.8 + 231.2 = 364 → σ ≈ <span class="ans">19.1</span>.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Expected rider earnings per hour, expected late orders tonight, and how risky (variance) a new pricing idea is.</div><div class="ai"><h5>In AI</h5>Loss functions are expected errors; reinforcement learning maximizes expected reward (RLHF); variance shows up in batch norm and in "bias–variance".</div></div>
+    <p class="remember">Expected value = probability-weighted average. Variance = average squared spread.</p>
+    <div class="check" data-q="ev"></div>
+  </article>
+
+  <article class="lesson" id="l-dist" data-l="dist" data-t="Probability distributions">
+    <div class="l-head"><span class="l-num">3.4</span><h3>The distributions that matter</h3><span class="l-time">12 min</span></div>
+    <p class="plain">A distribution is the full menu of outcomes with their probabilities. Six shapes cover most of AI. Try each one below and watch how its knobs change the shape.</p>
+    <div class="tbl"><table><thead><tr><th>Distribution</th><th>Describes</th><th>Knobs</th><th>TiffinBox</th><th>AI</th></tr></thead><tbody>
+      <tr><td><b>Bernoulli</b></td><td>one yes/no</td><td>p</td><td>Is this order late?</td><td>Binary classifier output</td></tr>
+      <tr><td><b>Binomial</b></td><td>number of yeses in n tries</td><td>n, p</td><td>Late orders out of 20</td><td>Counting successes</td></tr>
+      <tr><td><b>Categorical</b></td><td>one of many choices</td><td>p₁…p<sub>k</sub></td><td>Which cuisine is ordered</td><td>Next-token prediction</td></tr>
+      <tr><td><b>Uniform</b></td><td>all values equally likely</td><td>a, b</td><td>Random coupon slot</td><td>Weight initialization</td></tr>
+      <tr><td><b>Poisson</b></td><td>count of events in a time window</td><td>λ (average rate)</td><td>Orders per minute</td><td>Count data, queues</td></tr>
+      <tr><td><b>Normal (Gaussian)</b></td><td>bell curve around an average</td><td>μ, σ</td><td>Delivery-time errors</td><td>Diffusion noise, VAEs, init</td></tr></tbody></table></div>
+    <div class="fx">Normal: <span data-s="f">p(x)</span> = <span class="fr"><span>1</span><span><span data-s="s">σ</span>√(2π)</span></span> e<sup>−(x − <span data-s="m">μ</span>)² / 2σ²</sup> &nbsp;&nbsp; Poisson: P(k) = <span class="fr"><span><span data-s="l">λ</span><sup>k</sup> e<sup>−λ</sup></span><span>k!</span></span></div>
+    <div class="dec"><span data-s="m"><b>μ</b>centre of the bell</span><span data-s="s"><b>σ</b>width of the bell</span><span data-s="l"><b>λ</b>average count per window</span><span data-s="f"><b>p(x)</b>density: height of the curve</span></div>
+    <div class="bench" data-w="dists"></div>
+    <div class="worked"><h5>Worked example: the 68–95–99.7 rule</h5><ol class="steps"><li>Delivery times are roughly Normal with μ = 30, σ = 5 minutes.</li><li>68% arrive within 1σ: 25–35 min. 95% within 2σ: 20–40 min.</li><li>So promising "within 40 minutes" is kept about <span class="ans">97.5%</span> of the time (95% inside plus the 2.5% early tail).</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Poisson with λ = 4 orders/min at a kitchen: P(10+ orders in a minute) is tiny, so the kitchen staffs for ~8.</div><div class="ai"><h5>In AI</h5>Diffusion models add Gaussian noise; LLMs sample from a categorical distribution over the vocabulary; VAEs assume a Gaussian latent.</div></div>
+    <p class="remember">Pick the distribution that matches the kind of outcome: yes/no, count, choice, or continuous.</p>
+    <div class="check" data-q="dist"></div>
+  </article>
+
+  <article class="lesson" id="l-joint" data-l="joint" data-t="Joint, marginal and conditional distributions">
+    <div class="l-head"><span class="l-num">3.5</span><h3>Joint, marginal and conditional; independence</h3><span class="l-time">8 min</span></div>
+    <p class="plain">A <b>joint</b> table shows how often two things happen together. Add along a row or column to get a <b>marginal</b> (one variable alone). Divide a cell by its row total to get a <b>conditional</b>. Two variables are <b>independent</b> when knowing one doesn't change the other.</p>
+    <div class="fx">P(<span data-s="a">late</span> | <span data-s="b">rain</span>) = <span class="fr"><span>P(late, rain)</span><span>P(rain)</span></span> &nbsp;&nbsp; independent ⇔ P(late | rain) = P(late)</div>
+    <div class="dec"><span data-s="a"><b>late</b>outcome we care about</span><span data-s="b"><b>rain</b>condition we know</span></div>
+    <div class="bench" data-w="joint"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>If P(late | rain) is much bigger than P(late), rain is a useful feature for the delivery model.</div><div class="ai"><h5>In AI</h5>A language model is a chain of conditionals: P(sentence) = P(w₁)·P(w₂|w₁)·P(w₃|w₁,w₂)… Naive Bayes assumes features are independent given the class.</div></div>
+    <p class="remember">Joint = together, marginal = add up, conditional = divide by the known part.</p>
+    <div class="check" data-q="joint"></div>
+  </article>
+
+  <article class="lesson" id="l-mle" data-l="mle" data-t="Likelihood and maximum likelihood">
+    <div class="l-head"><span class="l-num">3.6</span><h3>Likelihood and maximum likelihood (MLE)</h3><span class="l-time">9 min</span></div>
+    <p class="plain">Probability goes from a model to data ("if the coin is fair, how likely is this result?"). <b>Likelihood</b> goes backwards: given the data you saw, which model setting makes it most likely? Picking that best setting is <b>maximum likelihood estimation</b>, and it's what training a model really does.</p>
+    <div class="think">You flip a coin 10 times and get 7 heads. Which bias p best "explains" that? Try p = 0.5, 0.7, 0.9: 0.7 makes 7-out-of-10 most likely.</div>
+    <div class="fx"><span data-s="L">L(p)</span> = <span data-s="P">Π</span> P(x<sub>i</sub> | p) &nbsp;→&nbsp; maximize <span data-s="ll">log L</span> = Σ log P(x<sub>i</sub> | p) &nbsp;⇔&nbsp; minimize <span data-s="nll">−log L</span></div>
+    <div class="dec"><span data-s="L"><b>L(p)</b>likelihood of all data at setting p</span><span data-s="P"><b>Π</b>multiply: data points are independent</span><span data-s="ll"><b>log L</b>logs make it a sum (lesson 0.3)</span><span data-s="nll"><b>−log L</b>negative log-likelihood = the loss</span></div>
+    <div class="bench" data-w="mle"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Estimating "20% of orders are late" by counting is MLE for a Bernoulli. Fitting the delivery line with squared error is MLE assuming Gaussian noise.</div><div class="ai"><h5>In AI</h5>Training an LLM with cross-entropy = maximizing the likelihood of the training text. "Minimize loss" and "maximize likelihood" are the same thing.</div></div>
+    <p class="remember">MLE = choose the settings that make your data least surprising.</p>
+    <div class="check" data-q="mle"></div>
+  </article>
+
+  <article class="lesson" id="l-sample" data-l="sample" data-t="Sampling and Monte Carlo">
+    <div class="l-head"><span class="l-num">3.7</span><h3>Sampling and Monte Carlo</h3><span class="l-time">7 min</span></div>
+    <p class="plain">Sampling means drawing random outcomes according to their probabilities, like a weighted lucky dip. <b>Monte Carlo</b> methods answer hard questions by sampling many times and averaging. Generative AI <i>is</i> sampling: every word, pixel or note is drawn from a learned distribution.</p>
+    <div class="think">Estimate the area of a pond by throwing 1,000 pebbles at a square field and counting how many splash. Splash fraction × field area ≈ pond area.</div>
+    <div class="bench" data-w="montecarlo"></div>
+    <div class="ex2"><div><h5>Weighted sampling</h5>Probabilities [rice 0.5, roti 0.3, salad 0.2]. Draw a random number u in [0,1): u &lt; 0.5 → rice, &lt; 0.8 → roti, else salad.</div><div><h5>Error shrinks slowly</h5>Monte Carlo error falls like 1/√n: 100× more samples → only 10× more accurate.</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Simulate 10,000 random Friday nights to estimate how many riders are needed 95% of the time.</div><div class="ai"><h5>In AI</h5>LLM text generation (temperature, top-p), dropout, data shuffling, diffusion sampling, reinforcement learning rollouts.</div></div>
+    <p class="remember">Sampling turns probabilities into concrete outcomes. Average many samples to estimate anything.</p>
+    <div class="check" data-q="sample"></div>
+  </article>
+</section>
+
+<!-- ======================= MODULE 4 ======================= -->
+<section class="mod" id="m4" data-mod="4">
+  <div class="mod-head"><span class="mnum">Module 4</span><h2>Statistics: learning from real data</h2><p>Probability starts from a known model; statistics starts from messy data and works out what's true. You'll use it to clean data, prepare features, and decide whether a change really helped.</p><div class="lessons" data-lessons></div></div>
+
+  <article class="lesson" id="l-desc" data-l="desc" data-t="Mean, median, spread and outliers">
+    <div class="l-head"><span class="l-num">4.1</span><h3>Mean, median, mode, spread and outliers</h3><span class="l-time">10 min</span></div>
+    <p class="plain">The <b>mean</b> adds everything and divides by the count. The <b>median</b> is the middle value after sorting. The <b>mode</b> is the most common. To describe spread, use <b>variance</b>, <b>standard deviation</b>, <b>range</b> or <b>percentiles</b>. One crazy value (an <b>outlier</b>) drags the mean but barely moves the median.</p>
+    <div class="think">Ten friends' salaries, then a billionaire walks in. The mean salary jumps to a million; the median hardly changes. Which better describes the room?</div>
+    <div class="fx"><span data-s="m">x̄</span> = <span class="fr"><span>1</span><span data-s="n">n</span></span> Σ x<sub>i</sub> &nbsp;&nbsp;&nbsp; <span data-s="v">s²</span> = <span class="fr"><span>1</span><span>n − 1</span></span> Σ (x<sub>i</sub> − x̄)² &nbsp;&nbsp; <span data-s="s">s</span> = √s²</div>
+    <div class="dec"><span data-s="m"><b>x̄</b>sample mean ("x-bar")</span><span data-s="n"><b>n</b>number of values</span><span data-s="v"><b>s²</b>sample variance (n−1 corrects a small bias)</span><span data-s="s"><b>s</b>standard deviation, same units as data</span></div>
+    <div class="bench" data-w="desc"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Report the median delivery time to customers (robust), watch the 95th percentile for the worst experiences, flag outliers like a 400-minute order as data errors.</div><div class="ai"><h5>In AI</h5>Data cleaning, dataset summaries, latency SLOs (p50, p95, p99), and normalization layers that compute mean and variance.</div></div>
+    <p class="remember">Mean is sensitive, median is robust. Standard deviation = typical distance from the mean.</p>
+    <div class="check" data-q="desc"></div>
+  </article>
+
+  <article class="lesson" id="l-scale" data-l="scale" data-t="Scaling features: z-scores and min-max">
+    <div class="l-head"><span class="l-num">4.2</span><h3>Scaling features: z-scores and min-max</h3><span class="l-time">7 min</span></div>
+    <p class="plain">Features come in wildly different units: distance in km (0–15), order value in hundreds, rain as 0/1. Models learn faster and fairer when features are on similar scales. <b>Standardization</b> (z-score) says "how many standard deviations from average". <b>Min-max</b> squeezes values into 0–1.</p>
+    <div class="fx"><span data-s="z">z</span> = <span class="fr"><span>x − <span data-s="m">μ</span></span><span data-s="s">σ</span></span> &nbsp;&nbsp;&nbsp;&nbsp; x′ = <span class="fr"><span>x − min</span><span>max − min</span></span></div>
+    <div class="dec"><span data-s="z"><b>z</b>standard score: 0 = average, +2 = unusually high</span><span data-s="m"><b>μ</b>mean of the feature</span><span data-s="s"><b>σ</b>standard deviation of the feature</span></div>
+    <div class="bench" data-w="zscore"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>Distances: mean 5 km, σ 2 km. An order at 9 km: z = (9 − 5)/2 = <span class="ans">+2</span>, unusually far.</li><li>Min 1, max 15: x′ = (9 − 1)/14 = <span class="ans">0.57</span>.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Without scaling, "order value" (hundreds) would dominate "rain" (0/1) in the gradient and slow down learning.</div><div class="ai"><h5>In AI</h5>Image pixels scaled to [0,1] or [−1,1]; batch norm and layer norm standardize activations inside networks.</div></div>
+    <p class="remember">z = (value − mean) / std. Scale features before training.</p>
+    <div class="check" data-q="scale"></div>
+  </article>
+
+  <article class="lesson" id="l-corr" data-l="corr" data-t="Covariance and correlation">
+    <div class="l-head"><span class="l-num">4.3</span><h3>Covariance and correlation</h3><span class="l-time">8 min</span></div>
+    <p class="plain">Do two things move together? <b>Covariance</b> is positive when they rise together and negative when one rises as the other falls. <b>Correlation</b> (r) rescales it to −1…1 so you can compare. And the classic warning: correlation does not prove causation.</p>
+    <div class="think">Ice-cream sales and sunburns rise together. Ice cream doesn't cause sunburn; sunshine causes both.</div>
+    <div class="fx"><span data-s="c">cov(x, y)</span> = <span class="fr"><span>1</span><span>n − 1</span></span> Σ (x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ) &nbsp;&nbsp;&nbsp; <span data-s="r">r</span> = <span class="fr"><span>cov(x, y)</span><span>s<sub>x</sub> s<sub>y</sub></span></span></div>
+    <div class="dec"><span data-s="c"><b>cov</b>do they move together? (units mixed)</span><span data-s="r"><b>r</b>correlation, −1 to 1, unit-free</span></div>
+    <div class="bench" data-w="corr"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Distance vs delivery time: r ≈ 0.9, a strong feature. Rider app version vs time: r ≈ 0, drop it. Rainy days vs orders: correlated, but rain also changes traffic.</div><div class="ai"><h5>In AI</h5>Feature selection, the covariance matrix behind PCA, FID compares covariances of image features, and spotting data leakage.</div></div>
+    <p class="remember">r near ±1 = strong straight-line link; near 0 = no straight-line link. Not proof of cause.</p>
+    <div class="check" data-q="corr"></div>
+  </article>
+
+  <article class="lesson" id="l-clt" data-l="clt" data-t="Sampling, the central limit theorem, confidence intervals">
+    <div class="l-head"><span class="l-num">4.4</span><h3>The central limit theorem and confidence intervals</h3><span class="l-time">10 min</span></div>
+    <p class="plain">Take many samples and compute each one's average. However weird the original data looks, those averages form a bell curve, and it gets narrower as samples get bigger. That's the <b>central limit theorem</b>, and it lets us put an error bar (a <b>confidence interval</b>) on any average.</p>
+    <div class="think">One customer's rating is unpredictable. The average of 100 customers' ratings is very stable. Averages calm down.</div>
+    <div class="fx">standard error <span data-s="se">SE</span> = <span class="fr"><span data-s="s">s</span><span>√<span data-s="n">n</span></span></span> &nbsp;&nbsp;&nbsp; 95% CI ≈ x̄ ± <span data-s="z">1.96</span> · SE</div>
+    <div class="dec"><span data-s="s"><b>s</b>spread of individual values</span><span data-s="n"><b>n</b>sample size</span><span data-s="se"><b>SE</b>spread of the average</span><span data-s="z"><b>1.96</b>z for 95% of a bell curve</span></div>
+    <div class="bench" data-w="clt"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>400 delivery ratings: mean 4.2, s = 1.0.</li><li>SE = 1.0 / √400 = 1.0 / 20 = 0.05.</li><li>95% CI = 4.2 ± 1.96 × 0.05 = <span class="ans">4.10 to 4.30</span>.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>"Average rating 4.2 ± 0.1" is honest; "4.2" alone hides how sure we are.</div><div class="ai"><h5>In AI</h5>Error bars on benchmark scores, mini-batch gradients (an average of noisy per-example gradients), evaluation with enough test examples.</div></div>
+    <p class="remember">Averages are bell-shaped; their uncertainty shrinks like 1/√n.</p>
+    <div class="check" data-q="clt"></div>
+  </article>
+
+  <article class="lesson" id="l-ab" data-l="ab" data-t="Hypothesis tests and A/B testing">
+    <div class="l-head"><span class="l-num">4.5</span><h3>Hypothesis tests and A/B testing</h3><span class="l-time">10 min</span></div>
+    <p class="plain">Is a difference real or just luck? Assume "no difference" (the <b>null hypothesis</b>), then compute the <b>p-value</b>: the chance of seeing a gap this big by luck alone. A small p-value (commonly below 0.05) means luck is a poor explanation, so the change probably works.</p>
+    <div class="think">A coin lands heads 9 times out of 10. If it were fair that would happen about 1% of the time, so you start doubting the coin.</div>
+    <div class="fx"><span data-s="z">z</span> = <span class="fr"><span>p̂<sub>B</sub> − p̂<sub>A</sub></span><span>√( p̂(1 − p̂)(1/n<sub>A</sub> + 1/n<sub>B</sub>) )</span></span> &nbsp;&nbsp; → <span data-s="p">p-value</span></div>
+    <div class="dec"><span data-s="z"><b>z</b>gap measured in standard errors</span><span data-s="p"><b>p-value</b>chance of a gap this big if there's no real effect</span></div>
+    <div class="bench" data-w="abtest"></div>
+    <div class="ex2"><div><h5>Mistakes to avoid</h5>Peeking every hour and stopping when p &lt; 0.05; testing 20 variants and celebrating the lucky one; confusing "significant" with "big".</div><div><h5>p is not</h5>the probability your change works. It's how surprising the data would be if nothing changed.</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>New orange "Order again" button vs old grey one: 10,000 users each, conversion 5.0% vs 5.6%. Is that real? Try it above.</div><div class="ai"><h5>In AI</h5>Online evaluation of new models, comparing two LLMs on a benchmark, human preference studies.</div></div>
+    <p class="remember">Small p-value → the gap is unlikely to be luck. Decide sample size before you look.</p>
+    <div class="check" data-q="ab"></div>
+  </article>
+</section>
+
+<!-- ======================= MODULE 5 ======================= -->
+<section class="mod" id="m5" data-mod="5">
+  <div class="mod-head"><span class="mnum">Module 5</span><h2>Information theory: measuring surprise</h2><p>Three ideas, entropy, cross-entropy and KL divergence, are the loss functions behind nearly every classifier and language model. They all start from one simple question: how surprised are you?</p><div class="lessons" data-lessons></div></div>
+
+  <article class="lesson" id="l-entropy" data-l="entropy" data-t="Surprise and entropy">
+    <div class="l-head"><span class="l-num">5.1</span><h3>Surprise and entropy</h3><span class="l-time">9 min</span></div>
+    <p class="plain">A rare event is more surprising, and carries more information, than a common one. Surprise is −log₂(p) bits. <b>Entropy</b> is the average surprise of a distribution: high when outcomes are evenly mixed and unpredictable, zero when one outcome is certain.</p>
+    <div class="think">"The sun rose today" tells you nothing (surprise 0). "It snowed in the desert" tells you a lot.</div>
+    <div class="fx">surprise = −log₂ <span data-s="p">p</span> &nbsp;&nbsp;&nbsp; <span data-s="h">H(p)</span> = − Σ p<sub>i</sub> log₂ p<sub>i</sub></div>
+    <div class="dec"><span data-s="p"><b>p</b>probability of an outcome</span><span data-s="h"><b>H</b>entropy, in bits: average surprise</span></div>
+    <div class="bench" data-w="entropy"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>Fair coin: H = −(0.5 log₂ 0.5 + 0.5 log₂ 0.5) = <span class="ans">1 bit</span>.</li><li>Coin with 90% heads: −(0.9 × −0.152 + 0.1 × −3.32) = 0.137 + 0.332 = <span class="ans">0.47 bits</span>. More predictable, less entropy.</li><li>Four equally likely cuisines: log₂ 4 = <span class="ans">2 bits</span>.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>A customer who always orders biryani has low-entropy taste (easy to recommend); one who orders randomly has high entropy.</div><div class="ai"><h5>In AI</h5>Decision trees split on information gain; an LLM's output entropy shows how unsure it is; temperature changes entropy.</div></div>
+    <p class="remember">Entropy = average surprise. Even split = max entropy, certainty = 0.</p>
+    <div class="check" data-q="entropy"></div>
+  </article>
+
+  <article class="lesson" id="l-ce" data-l="ce" data-t="Cross-entropy and KL divergence">
+    <div class="l-head"><span class="l-num">5.2</span><h3 id="l-kl">Cross-entropy and KL divergence</h3><span class="l-time">11 min</span></div>
+    <p class="plain"><b>Cross-entropy</b> measures your average surprise when reality follows p but you predicted q. If the model gave the right answer high probability, surprise is low. <b>KL divergence</b> is the extra surprise caused by being wrong: cross-entropy minus the unavoidable entropy. It's a "distance" between two distributions (not symmetric).</p>
+    <div class="think">You pack for weather q (forecast) but the real weather is p. KL is how much worse your trip is because the forecast was off.</div>
+    <div class="fx"><span data-s="ce">H(p, q)</span> = − Σ p<sub>i</sub> log <span data-s="q">q<sub>i</sub></span> &nbsp;&nbsp;&nbsp; <span data-s="kl">KL(p ‖ q)</span> = Σ p<sub>i</sub> log <span class="fr"><span>p<sub>i</sub></span><span>q<sub>i</sub></span></span> = H(p, q) − H(p)</div>
+    <div class="dec"><span data-s="ce"><b>H(p,q)</b>cross-entropy: the loss you minimize</span><span data-s="q"><b>q</b>model's predicted probabilities</span><span data-s="kl"><b>KL</b>extra surprise from using q instead of p</span></div>
+    <div class="bench" data-w="cekl"></div>
+    <div class="worked"><h5>Worked example: one review, three classes</h5><ol class="steps"><li>True label "fake" → p = [fake 1, genuine 0, spam 0].</li><li>Model says q = [0.7, 0.2, 0.1]. Cross-entropy = −log(0.7) = <span class="ans">0.36</span>.</li><li>A worse model with q(fake) = 0.1: −log(0.1) = <span class="ans">2.30</span>. Loss punishes confident mistakes hard.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>The fake-review classifier and TiffinBot's next-word predictor are both trained by minimizing cross-entropy.</div><div class="ai"><h5>In AI</h5>Cross-entropy is the loss of every classifier and LLM. KL appears in VAEs, RLHF (stay close to the original model), distillation, and knowledge transfer.</div></div>
+    <p class="remember">Cross-entropy loss = −log(probability you gave the right answer).</p>
+    <div class="check" data-q="ce"></div>
+  </article>
+
+  <article class="lesson" id="l-softmax" data-l="softmax" data-t="Softmax, temperature and perplexity">
+    <div class="l-head"><span class="l-num">5.3</span><h3>Softmax, temperature and perplexity</h3><span class="l-time">10 min</span></div>
+    <p class="plain">A network outputs raw scores called <b>logits</b> (any numbers, even negative). <b>Softmax</b> turns them into probabilities: exponentiate each so it's positive, then divide by the total so they add to 1. <b>Temperature</b> divides the logits first: low T makes the top choice dominate, high T flattens everything. <b>Perplexity</b> = e<sup>cross-entropy</sup>: "how many words was the model choosing between, on average?"</p>
+    <div class="fx"><span data-s="p">p<sub>i</sub></span> = <span class="fr"><span>e<sup><span data-s="z">z<sub>i</sub></span> / <span data-s="T">T</span></sup></span><span>Σ<sub>j</sub> e<sup>z<sub>j</sub> / T</sup></span></span> &nbsp;&nbsp;&nbsp; <span data-s="ppl">PPL</span> = e<sup>(average −log p)</sup></div>
+    <div class="dec"><span data-s="z"><b>z</b>logits: raw scores</span><span data-s="T"><b>T</b>temperature</span><span data-s="p"><b>p</b>probabilities that sum to 1</span><span data-s="ppl"><b>PPL</b>perplexity: effective number of choices</span></div>
+    <div class="bench" data-w="softmax"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>Logits for next word after "your order is": [ready 2.0, late 1.0, cold 0.1].</li><li>eˣ: 7.39, 2.72, 1.11. Total 11.22.</li><li>Probabilities: <span class="ans">0.66, 0.24, 0.10</span>. If the true word was "ready", loss = −ln 0.66 = 0.42 and perplexity e<sup>0.42</sup> ≈ 1.5.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>TiffinBot uses low temperature (≈0.2) for order-status answers and higher (≈0.8) for writing fun dish descriptions.</div><div class="ai"><h5>In AI</h5>Final layer of every classifier and LLM; inside attention (lesson 7.5); temperature and top-p in sampling.</div></div>
+    <p class="remember">Softmax = exponentiate, then normalize. Temperature controls confidence.</p>
+    <div class="check" data-q="softmax"></div>
+  </article>
+</section>
+
+<!-- ======================= MODULE 6 ======================= -->
+<section class="mod" id="m6" data-mod="6">
+  <div class="mod-head"><span class="mnum">Module 6</span><h2>Optimization: making models learn</h2><p>Now combine calculus, statistics and probability into the actual learning loop: pick a loss, follow its gradient with a good optimizer, and avoid memorizing the training data.</p><div class="lessons" data-lessons></div></div>
+
+  <article class="lesson" id="l-mse" data-l="mse" data-t="Loss functions">
+    <div class="l-head"><span class="l-num">6.1</span><h3>Loss functions: scoring mistakes</h3><span class="l-time">9 min</span></div>
+    <p class="plain">A loss function turns "how wrong was the model?" into one number. Training tries to make it small. Different jobs need different losses: <b>MSE</b> squares errors (punishes big misses), <b>MAE</b> uses absolute errors (calmer about outliers), <b>cross-entropy</b> scores probabilities.</p>
+    <div class="fx"><span data-s="mse">MSE</span> = <span class="fr"><span>1</span><span>n</span></span> Σ (<span data-s="y">y<sub>i</sub></span> − <span data-s="yh">ŷ<sub>i</sub></span>)² &nbsp;&nbsp; <span data-s="mae">MAE</span> = <span class="fr"><span>1</span><span>n</span></span> Σ |y<sub>i</sub> − ŷ<sub>i</sub>| &nbsp;&nbsp; <span data-s="bce">BCE</span> = −[y log ŷ + (1 − y) log(1 − ŷ)]</div>
+    <div class="dec"><span data-s="y"><b>y</b>true value</span><span data-s="yh"><b>ŷ</b>prediction</span><span data-s="mse"><b>MSE</b>regression, outlier-sensitive</span><span data-s="mae"><b>MAE</b>regression, robust</span><span data-s="bce"><b>BCE</b>binary cross-entropy for yes/no</span></div>
+    <div class="bench" data-w="losses"></div>
+    <div class="worked"><h5>Worked example</h5><ol class="steps"><li>True times [30, 25, 40], predicted [28, 27, 31]. Errors: 2, −2, 9.</li><li>MSE = (4 + 4 + 81)/3 = <span class="ans">29.7</span>. MAE = (2 + 2 + 9)/3 = <span class="ans">4.3</span>.</li><li>The single 9-minute miss contributes 91% of MSE but 69% of MAE.</li></ol></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Customers hate very late food more than slightly late food, so MSE's harsh penalty on big misses fits the delivery model.</div><div class="ai"><h5>In AI</h5>MSE for diffusion noise prediction, cross-entropy for LLMs and classifiers, margin ranking for reward models, adversarial loss for GANs.</div></div>
+    <p class="remember">Choose the loss that matches what "a bad mistake" means for your users.</p>
+    <div class="check" data-q="mse"></div>
+  </article>
+
+  <article class="lesson" id="l-reg" data-l="reg" data-t="Linear regression, trained live">
+    <div class="l-head"><span class="l-num">6.2</span><h3>Linear regression, trained live</h3><span class="l-time">10 min</span></div>
+    <p class="plain">Here everything meets. Data: past orders. Model: ŷ = w·x + b. Loss: MSE. Learning: gradient descent on two knobs at once. The contour map is the loss landscape; each dot is one training step rolling downhill to the best line.</p>
+    <div class="fx"><span class="fr"><span>∂MSE</span><span>∂w</span></span> = <span class="fr"><span>2</span><span>n</span></span> Σ (ŷ<sub>i</sub> − y<sub>i</sub>) x<sub>i</sub> &nbsp;&nbsp; <span class="fr"><span>∂MSE</span><span>∂b</span></span> = <span class="fr"><span>2</span><span>n</span></span> Σ (ŷ<sub>i</sub> − y<sub>i</sub>)</div>
+    <div class="bench" data-w="regression"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>This is the delivery-time predictor: it learns "about 4.4 minutes per km plus about 11 minutes of prep" from ten past orders.</div><div class="ai"><h5>In AI</h5>Exactly the same loop trains billion-parameter networks; only the model and loss are bigger.</div></div>
+    <p class="remember">Model + loss + gradient + steps = learning.</p>
+    <div class="check" data-q="reg"></div>
+  </article>
+
+  <article class="lesson" id="l-optim" data-l="optim" data-t="SGD, momentum and Adam">
+    <div class="l-head"><span class="l-num">6.3</span><h3>Optimizers: SGD, mini-batches, momentum, Adam</h3><span class="l-time">10 min</span></div>
+    <p class="plain">Computing the gradient over millions of examples is slow, so we use a small random <b>mini-batch</b> each step (stochastic gradient descent, SGD). <b>Momentum</b> remembers past steps like a rolling ball, smoothing zig-zags. <b>Adam</b> also gives each knob its own step size based on how big its gradients usually are. Learning-rate <b>schedules</b> start larger and shrink over time.</p>
+    <div class="fx">momentum: <span data-s="v">v</span> ← β·v + ∇L, &nbsp; w ← w − η·v &nbsp;&nbsp;&nbsp; Adam: w ← w − η · <span class="fr"><span data-s="m">m̂</span><span>√<span data-s="s">ŝ</span> + ε</span></span></div>
+    <div class="dec"><span data-s="v"><b>v</b>velocity: running sum of gradients</span><span data-s="m"><b>m̂</b>average gradient (direction)</span><span data-s="s"><b>ŝ</b>average squared gradient (size)</span></div>
+    <div class="bench" data-w="race"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>With 50 million orders, each training step uses a mini-batch of 512 orders and Adam.</div><div class="ai"><h5>In AI</h5>AdamW with warm-up then cosine decay is the standard recipe for training Transformers and diffusion models.</div></div>
+    <p class="remember">Mini-batch = cheap noisy gradient. Momentum = smooth. Adam = per-knob step sizes.</p>
+    <div class="check" data-q="optim"></div>
+  </article>
+
+  <article class="lesson" id="l-overfit" data-l="overfit" data-t="Overfitting, bias-variance and regularization">
+    <div class="l-head"><span class="l-num">6.4</span><h3>Overfitting, bias–variance, regularization</h3><span class="l-time">10 min</span></div>
+    <p class="plain">A model that's too simple misses the pattern (<b>underfitting</b>, high bias). A model that's too flexible memorizes noise and fails on new data (<b>overfitting</b>, high variance). Always judge on held-out <b>test</b> data. <b>Regularization</b> adds a penalty for large weights to keep the model simpler.</p>
+    <div class="think">A student who memorizes last year's answers aces the practice test and fails the real exam. A student who learned the method does fine on both.</div>
+    <div class="fx">loss = <span data-s="d">MSE</span> + <span data-s="l">λ</span> Σ <span data-s="w">w<sub>j</sub>²</span> &nbsp;(L2 / ridge) &nbsp;&nbsp; or &nbsp; + λ Σ |w<sub>j</sub>| &nbsp;(L1 / lasso)</div>
+    <div class="dec"><span data-s="d"><b>MSE</b>fit the data</span><span data-s="l"><b>λ</b>how much you care about simplicity</span><span data-s="w"><b>w²</b>penalty for big weights</span></div>
+    <div class="bench" data-w="overfit"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>A model that perfectly memorizes last month's orders (including one rider's flat tyre) predicts badly next month. Train on Jan–Mar, test on April.</div><div class="ai"><h5>In AI</h5>Weight decay, dropout, early stopping, data augmentation, and train/validation/test splits everywhere.</div></div>
+    <p class="remember">Fit the pattern, not the noise. Test on data the model never saw.</p>
+    <div class="check" data-q="overfit"></div>
+  </article>
+</section>
+
+<!-- ======================= MODULE 7 ======================= -->
+<section class="mod" id="m7" data-mod="7">
+  <div class="mod-head"><span class="mnum">Module 7</span><h2>Putting it together: the math inside AI</h2><p>Every lesson so far now clicks into place: neurons, backpropagation, evaluation metrics, the attention formula of Transformers, and the noise math of diffusion image generators.</p><div class="lessons" data-lessons></div></div>
+
+  <article class="lesson" id="l-neuron" data-l="neuron" data-t="A neuron and logistic regression">
+    <div class="l-head"><span class="l-num">7.1</span><h3>A neuron (logistic regression)</h3><span class="l-time">9 min</span></div>
+    <p class="plain">A neuron does three things you already know: a <b>dot product</b> of inputs and weights, plus a <b>bias</b>, then an <b>activation</b>. With a sigmoid at the end it outputs a probability. That single neuron is logistic regression, the classic yes/no classifier.</p>
+    <div class="fx"><span data-s="p">ŷ</span> = <span data-s="s">σ</span>( <span data-s="w">w</span> · <span data-s="x">x</span> + <span data-s="b">b</span> ) = σ(w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + w<sub>3</sub>x<sub>3</sub> + b)</div>
+    <div class="dec"><span data-s="x"><b>x</b>input features</span><span data-s="w"><b>w</b>weights: importance of each feature</span><span data-s="b"><b>b</b>bias</span><span data-s="s"><b>σ</b>sigmoid squashes to 0–1</span><span data-s="p"><b>ŷ</b>probability</span></div>
+    <div class="bench" data-w="neuron"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>"Will this order be late?" from distance, rain and kitchen queue. Above 0.5 → warn the customer early.</div><div class="ai"><h5>In AI</h5>Neural networks are layers of these neurons. GPT's feed-forward blocks are thousands of them in parallel (a matrix multiply).</div></div>
+    <p class="remember">Neuron = activation(weights · inputs + bias).</p>
+    <div class="check" data-q="neuron"></div>
+  </article>
+
+  <article class="lesson" id="l-backprop" data-l="backprop" data-t="Backpropagation step by step">
+    <div class="l-head"><span class="l-num">7.2</span><h3>Backpropagation, step by step</h3><span class="l-time">11 min</span></div>
+    <p class="plain">Forward pass: compute the prediction and loss, saving every middle value. Backward pass: start from the loss and use the <b>chain rule</b> to pass "blame" backward, one step at a time, until every weight knows its gradient. Then gradient descent updates them.</p>
+    <div class="bench" data-w="backprop"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Each training step of the late-order neuron runs exactly this graph for a batch of orders.</div><div class="ai"><h5>In AI</h5>PyTorch's loss.backward() does this automatically for graphs with billions of nodes.</div></div>
+    <p class="remember">Forward to get the loss, backward with the chain rule to get gradients.</p>
+    <div class="check" data-q="backprop"></div>
+  </article>
+
+  <article class="lesson" id="l-train" data-l="train" data-t="Training a classifier, live">
+    <div class="l-head"><span class="l-num">7.3</span><h3>Training a classifier, live</h3><span class="l-time">8 min</span></div>
+    <p class="plain">Watch a neuron learn to separate late (orange) from on-time (blue) orders. The line is where the model says 50/50. Each step uses cross-entropy loss and gradient descent. Click to add your own orders and see the boundary adapt.</p>
+    <div class="bench" data-w="train"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Features: distance and kitchen queue length. The learned boundary is a rule like "far + busy → probably late".</div><div class="ai"><h5>In AI</h5>Add hidden layers and the straight boundary can bend into any shape: that's a deep network.</div></div>
+    <p class="remember">Learning = the boundary moving to reduce cross-entropy.</p>
+    <div class="check" data-q="train"></div>
+  </article>
+
+  <article class="lesson" id="l-prf" data-l="prf" data-t="Confusion matrix, precision, recall, F1">
+    <div class="l-head"><span class="l-num">7.4</span><h3>Precision, recall, F1 and the threshold</h3><span class="l-time">10 min</span></div>
+    <p class="plain">Accuracy can lie when one class is rare. Count four boxes instead: true positives, false positives, false negatives, true negatives. <b>Precision</b> = of everything flagged, how much was right. <b>Recall</b> = of everything real, how much was caught. Moving the threshold trades one for the other. <b>F1</b> balances both.</p>
+    <div class="fx"><span data-s="p">Precision</span> = <span class="fr"><span>TP</span><span>TP + FP</span></span> &nbsp;&nbsp; <span data-s="r">Recall</span> = <span class="fr"><span>TP</span><span>TP + FN</span></span> &nbsp;&nbsp; <span data-s="f">F1</span> = <span class="fr"><span>2 · P · R</span><span>P + R</span></span></div>
+    <div class="dec"><span data-s="p"><b>Precision</b>"when I say fake, am I right?"</span><span data-s="r"><b>Recall</b>"did I find all the fakes?"</span><span data-s="f"><b>F1</b>harmonic mean of the two</span></div>
+    <div class="bench" data-w="prf"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>Auto-hiding reviews needs high precision (don't hide honest ones). Sending to human review can favour recall.</div><div class="ai"><h5>In AI</h5>Safety filters, medical models, fraud detection, retrieval (Precision@k, Recall@k), and AUC-ROC.</div></div>
+    <p class="remember">Precision guards against false alarms; recall guards against misses.</p>
+    <div class="check" data-q="prf"></div>
+  </article>
+
+  <article class="lesson" id="l-attn" data-l="attn" data-t="The attention formula, decoded">
+    <div class="l-head"><span class="l-num">7.5</span><h3>The attention formula, decoded</h3><span class="l-time">12 min</span></div>
+    <p class="plain">Attention, the heart of every Transformer and LLM, uses only lessons you've done. Each word makes a <b>query</b> ("what am I looking for?"), a <b>key</b> ("what do I contain?") and a <b>value</b> ("what I'll pass on"). Dot products of queries and keys give scores, softmax turns scores into weights, and the output is a weighted average of values.</p>
+    <div class="fx">Attention(Q, K, V) = <span data-s="sm">softmax</span>( <span class="fr"><span><span data-s="q">Q</span><span data-s="k">K<sup>T</sup></span></span><span data-s="d">√d<sub>k</sub></span></span> ) <span data-s="v">V</span></div>
+    <div class="dec"><span data-s="q"><b>Q</b>queries: matrix of question vectors</span><span data-s="k"><b>Kᵀ</b>keys, transposed so Q·Kᵀ = all dot products</span><span data-s="d"><b>√d_k</b>shrinks scores so softmax doesn't saturate</span><span data-s="sm"><b>softmax</b>scores → weights that sum to 1 (per row)</span><span data-s="v"><b>V</b>values to average</span></div>
+    <div class="bench" data-w="attention"></div>
+    <div class="ex2"><div><h5>Lessons used</h5>Vectors 1.2 · dot product 1.3 · matrix multiply and transpose 1.4 · square roots · softmax 5.3 · weighted average 3.3</div><div><h5>Why "it" knows</h5>In "The rider picked up the order because it was ready", the query for "it" scores highest against the key for "order".</div></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>TiffinBot reads "my order from the second restaurant is late" and attention links "late" to "order" and "second restaurant".</div><div class="ai"><h5>In AI</h5>GPT, Claude, Llama, BERT, Vision Transformers, diffusion Transformers, speech models. Multi-head attention runs this several times in parallel.</div></div>
+    <p class="remember">Attention = softmax of query·key scores, used to average values.</p>
+    <div class="check" data-q="attn"></div>
+  </article>
+
+  <article class="lesson" id="l-diff" data-l="diff" data-t="The math of diffusion image generation">
+    <div class="l-head"><span class="l-num">7.6</span><h3>The math of image generation (diffusion)</h3><span class="l-time">10 min</span></div>
+    <p class="plain">A diffusion model learns to remove Gaussian noise. Training: take a real photo, mix it with random normal noise at a random strength, and train a network (with MSE loss) to guess the noise. Generating: start from pure noise and subtract the predicted noise a little at a time. A weighted sum, a normal distribution and a loss function: that's the core.</p>
+    <div class="fx"><span data-s="xt">x<sub>t</sub></span> = <span data-s="a">√ᾱ<sub>t</sub></span> · <span data-s="x0">x<sub>0</sub></span> + √(1 − ᾱ<sub>t</sub>) · <span data-s="e">ε</span>, &nbsp; ε ~ N(0, 1) &nbsp;&nbsp;&nbsp; loss = ‖ε − ε̂‖²</div>
+    <div class="dec"><span data-s="x0"><b>x₀</b>clean image (pixels scaled to −1..1)</span><span data-s="e"><b>ε</b>Gaussian noise, same size as the image</span><span data-s="a"><b>√ᾱ_t</b>how much image survives at step t (1 → 0)</span><span data-s="xt"><b>x_t</b>noisy image the network sees</span></div>
+    <div class="bench" data-w="noise"></div>
+    <div class="where"><div class="tb"><h5>At TiffinBox</h5>The menu-photo generator starts from noise and, guided by "steaming bowl of dal with rice", denoises into a picture.</div><div class="ai"><h5>In AI</h5>Stable Diffusion, DALL·E, Imagen, video models like Sora. The KL divergence and Gaussian math from modules 3 and 5 justify the training loss.</div></div>
+    <p class="remember">Diffusion = learn to predict noise, then subtract it step by step.</p>
+    <div class="check" data-q="diff"></div>
+  </article>
+</section>
+
+<!-- ======================= FINALE ======================= -->
+<section class="mod" id="finale" data-mod="8">
+  <div class="mod-head"><span class="mnum">Finale</span><h2>Cheat sheet and boss challenge</h2><p>Every formula on one page, colour-coded by module, then one challenge that uses most of what you learned.</p></div>
+  <div class="bench" data-w="boss" style="--c:var(--m7)"></div>
+  <h3 style="margin-top:30px">Formula cheat sheet</h3>
+  <div class="row" style="margin:12px 0"><label class="ctl" style="max-width:380px">Search formulas<input type="text" id="sheetq" placeholder="e.g. softmax, variance, chain"></label></div>
+  <div class="sheet" id="sheet"></div>
+  <h3 style="margin-top:30px">Where to go next</h3>
+  <div class="ex2"><div><h5>Practice</h5>Re-do each worked example on paper without looking. Then change one number and predict the answer before using the tool.</div><div><h5>Code it</h5>Write lessons 6.2 and 7.3 in 30 lines of Python with NumPy. If you can code it, you understand it.</div><div><h5>Read</h5>Go back to the GenAI System Design Atlas: softmax, cross-entropy, attention, KL, FID and diffusion will now read like plain sentences.</div></div>
+</section>
+
+<footer>Math for AI, Made Friendly · a companion course. TiffinBox is a fictional company; all numbers in examples are invented for teaching. Progress, XP and "I've got this" ticks are saved in this browser only.</footer>
+</div>
+
+<!--TFL:FOOTER-->
+<footer class="tfl-foot">
+  <div class="tfl-foot-inner">
+    <div class="tfl-foot-grid">
+      <div>
+        <a class="tfl-foot-brand" href="https://thefinalleap.top/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" class="tfl-foot-mark" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1E4EC4"/><path d="M12 28L20 18L28 24L34 14" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polygon points="34,14 34,20 28,14" fill="#ED9010"/><circle cx="20" cy="18" r="2.5" fill="#ED9010"/><circle cx="28" cy="24" r="2.5" fill="#ED9010"/></svg><span>The Final Leap</span></a>
+        <p class="tfl-foot-blurb">Precision enterprise consulting, forward-deployed engineering, and verifiable outcome delivery for global software teams.</p>
+        <ul class="tfl-contact">
+          <li><span class="tfl-ms" aria-hidden="true">mail</span><a href="mailto:support@thefinalleap.top">support@thefinalleap.top</a></li>
+          <li><span class="tfl-ms" aria-hidden="true">call</span><a href="tel:+912035027964">+91 20 3502 7964</a></li>
+          <li><span class="tfl-ms" aria-hidden="true">schedule</span><span>Mon–Sat, 9 AM – 7 PM IST</span></li>
+        </ul>
+        <a class="tfl-foot-call" href="https://thefinalleap.top/contact/#booking-form">Book a Discovery Call<span class="tfl-ms" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="https://thefinalleap.top/about-us/">About Us</a></li>
+          <li><a href="https://thefinalleap.top/consulting/">Consulting</a></li>
+          <li><a href="https://thefinalleap.top/training/">Training</a></li>
+          <li><a href="https://thefinalleap.top/case-studies/">Case Studies</a></li>
+          <li><a href="https://thefinalleap.top/insights/">Insights</a></li>
+          <li><a href="https://thefinalleap.top/start/">Start Free (Students)</a></li>
+          <li><a href="https://thefinalleap.top/free/">Free Courses</a></li>
+          <li><a href="https://thefinalleap.top/extensions/">Extensions</a></li>
+          <li><a href="https://thefinalleap.top/careers/">Careers</a></li>
+          <li><a href="https://thefinalleap.top/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="https://thefinalleap.top/training/fde-launchpad/">FDE Launchpad</a></li>
+          <li><a href="https://thefinalleap.top/training/ai-specialist/">AI Specialist</a></li>
+          <li><a href="https://thefinalleap.top/training/10x-engineer/">10x Engineer</a></li>
+          <li><a href="https://thefinalleap.top/training/leadership-track/">Leadership Track</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://thefinalleap.top/consulting/ai-adoption-value-consulting/">AI Adoption &amp; Value Consulting</a></li>
+          <li><a href="https://thefinalleap.top/consulting/engineering-excellence-consulting/">Engineering Excellence Consulting</a></li>
+          <li><a href="https://thefinalleap.top/methodology/">Our Methodology</a></li>
+          <li><a href="https://thefinalleap.top/careers/#open-roles">Open Roles</a></li>
+          <li><a href="https://thefinalleap.top/legal/#security">Security &amp; Compliance</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tfl-offices">
+      <span>Global Operational Presence</span>
+      <div class="tfl-office-grid">
+        <div class="tfl-office"><div class="tfl-office-head"><span class="tfl-ms" aria-hidden="true">location_on</span><span>India</span><span class="tag">HQ</span></div><p>RH 25, Phase 3, Manjri Greens, Manjri BK, Pune, MH, India – 412307</p></div>
+        <div class="tfl-office"><div class="tfl-office-head"><span class="tfl-ms" aria-hidden="true">location_on</span><span>United States</span><span class="tag">AMER</span></div><p>100 Montgomery St, Suite 1800, San Francisco, CA 94104, USA</p></div>
+        <div class="tfl-office"><div class="tfl-office-head"><span class="tfl-ms" aria-hidden="true">location_on</span><span>Germany</span><span class="tag">EMEA</span></div><p>Taunusanlage 8, 60329 Frankfurt am Main, Germany</p></div>
+        <div class="tfl-office"><div class="tfl-office-head"><span class="tfl-ms" aria-hidden="true">location_on</span><span>New Zealand</span><span class="tag">APAC</span></div><p>188 Quay Street, Auckland CBD, Auckland 1010, New Zealand</p></div>
+      </div>
+    </div>
+    <div class="tfl-foot-legal">
+      <div>© <span data-year>2026</span> The Final Leap. All rights reserved.</div>
+      <nav aria-label="Legal">
+        <a href="https://thefinalleap.top/legal/#privacy">Privacy Policy</a>
+        <a href="https://thefinalleap.top/legal/#terms">Terms of Service</a>
+        <a href="https://thefinalleap.top/legal/#security">Security</a>
+        <a href="https://thefinalleap.top/legal/#compliance">Compliance</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"><span class="tfl-ms" style="font-size:16px;color:inherit" aria-hidden="true">public</span> LinkedIn</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!--/TFL:FOOTER-->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script>
+<script src="widgets2.js"></script>
+
+<!--TFL:SCRIPTS-->
+<script src="/shared/v1/chrome.js" defer></script>
+<!--/TFL:SCRIPTS-->
+<script>
+(function(){
+  var btn=document.getElementById('tocToggle'), panel=document.getElementById('contentsPanel');
+  if(!btn||!panel) return;
+  var KEY='tfl_contents_open';
+  function set(open,save){
+    panel.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+    var i=btn.querySelector('.ms'); if(i) i.textContent=open?'expand_less':'list';
+    if(save){ try{ localStorage.setItem(KEY,open?'1':'0'); }catch(e){} }
+  }
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  set(saved==='1',false);
+  btn.addEventListener('click',function(){ set(!panel.classList.contains('open'),true); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,43 @@
+# The Final Leap — extensions section
+# Drop this inside public_html/extensions/. It affects this folder only and
+# cannot change anything elsewhere on the site.
+
+# Serve index.html for /extensions/<slug>/ and /extensions/<slug>/privacy/
+DirectoryIndex index.html
+
+# Add the trailing slash when a directory is requested without one, so that
+# /extensions/sessiondesk/privacy reaches /extensions/sessiondesk/privacy/.
+# This is on by default in Apache; stated here so it survives a host that
+# turned it off, which would 404 the privacy URL the Web Store checks.
+<IfModule mod_dir.c>
+  DirectorySlash On
+</IfModule>
+
+# Make sure nothing here is ever behind auth or blocked to a crawler. The
+# Chrome Web Store reviewer must be able to open the privacy URL anonymously.
+<IfModule mod_authz_core.c>
+  Require all granted
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Pages are static and public: let them be cached, but revalidate daily.
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # Do NOT set X-Frame-Options here; these pages are opened in a normal tab
+  # from the extensions, and a restrictive value adds no protection.
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css image/svg+xml
+</IfModule>
+
+AddType image/svg+xml .svg
+
+# Optional: if you ever published the older /privacy/<slug>/ addresses, add the
+# matching redirects to the ROOT .htaccess instead (see README, step 6).

@@ -1,0 +1,142 @@
+
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{overflow-x:clip}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;line-height:1;width:1em;height:1em;overflow:hidden;white-space:nowrap;flex-shrink:0}
+/* the icon box is reserved before the icon font arrives, so icons never shift the layout (CLS) or flash their ligature names */
+.metric-grid-pattern{background-size:32px 32px;background-image:linear-gradient(to right,rgba(29,26,78,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(29,26,78,.04) 1px,transparent 1px)}
+img{max-width:100%;height:auto}
+/* crisp rendering for infographic / dashboard images */
+img.tfl-img{image-rendering:auto;-webkit-font-smoothing:antialiased}
+/* article typography */
+.prose-tfl{color:#3b3f4a;font-size:1.0625rem;line-height:1.85}
+.prose-tfl>*+*{margin-top:1.25rem}
+.prose-tfl h2{font-family:'Plus Jakarta Sans',sans-serif;color:#1D1A4E;font-size:1.5rem;line-height:2rem;font-weight:700;letter-spacing:-.01em;margin-top:2.5rem;scroll-margin-top:6.5rem}
+.prose-tfl p strong,.prose-tfl li strong{color:#1D1A4E}
+.prose-tfl ul,.prose-tfl ol{padding-left:1.5rem}
+.prose-tfl ul{list-style:disc}.prose-tfl ol{list-style:decimal}
+.prose-tfl li{margin-top:.6rem;padding-left:.25rem}
+.prose-tfl li::marker{color:#1E4EC4;font-weight:700}
+.prose-tfl h3{font-family:'Plus Jakarta Sans',sans-serif;color:#1D1A4E;font-size:1.2rem;line-height:1.75rem;font-weight:700;margin-top:2rem;scroll-margin-top:6.5rem}
+.tfl-cover-left{object-position:left center}
+.prose-tfl figure{margin-top:2rem;margin-bottom:.5rem}.prose-tfl figure img,.prose-tfl p img{width:100%;height:auto;border:1px solid #E5E7EB}
+.prose-tfl blockquote{border-left:4px solid #ED9010;background:#F5F8FE;padding:1.25rem 1.5rem;border-radius:0 .5rem .5rem 0;color:#1D1A4E;font-size:1.2rem;line-height:1.7;font-weight:600}
+.line-clamp-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tfl-hidden{display:none!important}
+
+.prose-invert-tfl{color:#cfd3ea}.prose-invert-tfl h2,.prose-invert-tfl h3,.prose-invert-tfl strong{color:#fff}.prose-invert-tfl a{color:#ED9010}
+.prose-tfl.text-center ul,.prose-tfl.text-center ol{text-align:left;display:inline-block}
+details>summary::-webkit-details-marker{display:none}
+
+/* ---- accessibility ---- */
+.tfl-skip{position:absolute;left:-9999px;top:0;z-index:100;background:#1D1A4E;color:#fff;padding:.75rem 1.1rem;border-radius:0 0 .5rem 0;font-weight:600;text-decoration:none}
+.tfl-skip:focus{left:0}
+:focus-visible{outline:2px solid #1E4EC4;outline-offset:2px}
+main:focus{outline:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---- forms: honeypot, status line, file field ---- */
+.tfl-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.tfl-msg:empty{display:none}
+.tfl-msg{margin-top:.75rem;font-weight:500}
+.tfl-msg.ok{color:#0F7A43}.tfl-msg.err{color:#B3261E}
+form [aria-busy="true"]{opacity:.7;cursor:progress}
+.tfl-file{display:block;font-size:.875rem;color:#3b3f4a}
+.tfl-file::file-selector-button{margin-right:.75rem;padding:.55rem 1rem;border:1px solid #D5DBE9;border-radius:.5rem;background:#fff;color:#1D1A4E;font-weight:600;cursor:pointer}
+.tfl-file::file-selector-button:hover{background:#F5F8FE}
+
+/* ---- enquiry dialog (cohort + portfolio), opened by JS only ---- */
+dialog.tfl-dialog{border:0;border-radius:1rem;padding:0;width:min(32rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);box-shadow:0 30px 80px -20px rgba(29,26,78,.45);color:#1D1A4E}
+dialog.tfl-dialog::backdrop{background:rgba(29,26,78,.55)}
+.tfl-dialog form{padding:1.5rem;display:grid;gap:1rem}
+.tfl-dialog h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.25rem;font-weight:800;margin:0}
+.tfl-dialog .tfl-sub{font-size:.875rem;color:#616670;margin:-.5rem 0 0}
+.tfl-dialog label{display:block;font-size:.875rem;font-weight:600}
+.tfl-dialog input,.tfl-dialog textarea{margin-top:.35rem;width:100%;border:1px solid #D5DBE9;border-radius:.5rem;padding:.65rem .8rem;font:inherit;font-weight:400;background:#fff}
+.tfl-dialog input:focus,.tfl-dialog textarea:focus{border-color:#1E4EC4;outline:2px solid rgba(30,78,196,.2)}
+.tfl-dialog .tfl-row{display:flex;gap:.75rem;justify-content:flex-end;flex-wrap:wrap}
+.tfl-dialog button{font:inherit;font-weight:600;border-radius:.5rem;padding:.7rem 1.3rem;cursor:pointer;border:1px solid #1E4EC4}
+.tfl-dialog .tfl-go{background:#1E4EC4;color:#fff}.tfl-dialog .tfl-go:hover{background:#163CA0}
+.tfl-dialog .tfl-cancel{background:#fff;color:#1E4EC4}
+
+/* ============================================================================
+   TFL v5 components — hand-written, no Tailwind JIT dependency.
+   Added for: evidence bands, inline diagrams, comparison columns, diagnostic
+   checklists and metric matrices. Safe to keep even if tailwind.css is rebuilt.
+   ========================================================================== */
+.tfl-wrap{max-width:80rem;margin:0 auto;padding:0 1.5rem}
+@media(min-width:1024px){.tfl-wrap{padding:0 3rem}}
+
+/* --- evidence band: a statistic that carries its source ------------------- */
+.tfl-ev{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.tfl-ev-card{position:relative;background:#fff;border:1px solid #D5DBE9;border-radius:.9rem;padding:1.5rem 1.5rem 1.25rem;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
+.tfl-ev-card:hover{border-color:#1E4EC4;box-shadow:0 10px 30px -12px rgba(30,78,196,.25)}
+.tfl-ev-fig{font-family:'Plus Jakarta Sans',sans-serif;font-size:2.35rem;line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#1D1A4E}
+.tfl-ev-card.is-accent .tfl-ev-fig{color:#ED9010}
+.tfl-ev-claim{margin-top:.6rem;font-size:.95rem;line-height:1.5;color:#3b3f4a;font-weight:500}
+.tfl-ev-src{margin-top:auto;padding-top:.9rem;font-size:.75rem;color:#616670;border-top:1px dashed #D5DBE9;margin-top:1rem}
+.tfl-ev-src a{color:#1E4EC4;text-decoration:none;font-weight:600}
+.tfl-ev-src a:hover{text-decoration:underline}
+.tfl-ev-note{margin-top:1.25rem;font-size:.85rem;color:#616670;line-height:1.6}
+.tfl-ev-dark .tfl-ev-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.tfl-ev-dark .tfl-ev-fig{color:#ED9010}
+.tfl-ev-dark .tfl-ev-claim{color:#e7e9f5}
+.tfl-ev-dark .tfl-ev-src{color:#aab0cc;border-top-color:rgba(255,255,255,.14)}
+.tfl-ev-dark .tfl-ev-src a{color:#8aa5ff}
+.tfl-ev-dark .tfl-ev-note{color:#aab0cc}
+
+/* --- inline diagram figure ------------------------------------------------ */
+.tfl-fig{background:#fff;border:1px solid #D5DBE9;border-radius:1rem;padding:1.25rem;box-shadow:0 24px 60px -24px rgba(29,26,78,.28)}
+.tfl-fig svg{display:block;width:100%;height:auto}
+.tfl-fig-cap{margin-top:1rem;font-size:.85rem;color:#616670;line-height:1.6}
+.tfl-legend{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1rem}
+.tfl-legend li{display:flex;align-items:flex-start;gap:.5rem;font-size:.85rem;color:#3b3f4a;max-width:22rem}
+.tfl-legend .dot{width:.7rem;height:.7rem;border-radius:999px;margin-top:.35rem;flex:none;background:#1E4EC4}
+.tfl-legend li:nth-child(2) .dot{background:#ED9010}
+.tfl-legend li:nth-child(3) .dot{background:#0F7A43}
+.tfl-legend li:nth-child(4) .dot{background:#616670}
+
+/* --- comparison columns --------------------------------------------------- */
+.tfl-cmp{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:768px){.tfl-cmp{grid-template-columns:1fr 1fr}}
+.tfl-cmp-col{border:1px solid #D5DBE9;border-radius:1rem;padding:1.75rem;background:#fff}
+.tfl-cmp-col.is-good{background:#F5F8FE}
+.tfl-cmp-col.is-bad{background:#FFFBF4;border-color:#F2D9AE}
+.tfl-cmp-h{display:flex;align-items:center;gap:.6rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.1rem}
+.tfl-cmp-col.is-good .tfl-cmp-h{color:#0F7A43}
+.tfl-cmp-col.is-bad .tfl-cmp-h{color:#B3341F}
+.tfl-cmp-list{display:flex;flex-direction:column;gap:.85rem}
+.tfl-cmp-list li{display:flex;gap:.7rem;font-size:.95rem;line-height:1.55;color:#3b3f4a}
+.tfl-cmp-list .mk{flex:none;width:1.35rem;height:1.35rem;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800;margin-top:.1rem}
+.tfl-cmp-col.is-good .mk{background:rgba(15,122,67,.12);color:#0F7A43}
+.tfl-cmp-col.is-bad .mk{background:rgba(179,52,31,.1);color:#B3341F}
+
+/* --- diagnostic checklist ------------------------------------------------- */
+.tfl-check{display:grid;gap:1rem;counter-reset:q}
+.tfl-check-item{display:flex;gap:1.1rem;background:#fff;border:1px solid #D5DBE9;border-radius:.9rem;padding:1.35rem 1.5rem;transition:border-color .2s}
+.tfl-check-item:hover{border-color:#1E4EC4}
+.tfl-check-n{flex:none;width:2.25rem;height:2.25rem;border-radius:999px;background:#1D1A4E;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.tfl-check-q{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#1D1A4E;font-size:1.05rem;line-height:1.45}
+.tfl-check-why{margin-top:.4rem;font-size:.9rem;color:#616670;line-height:1.6}
+.tfl-check-foot{margin-top:1.5rem;background:#1D1A4E;color:#fff;border-radius:1rem;padding:1.5rem 1.75rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.tfl-check-foot p{margin:0;font-size:1rem;font-weight:600;max-width:42rem}
+.tfl-check-foot a{display:inline-flex;align-items:center;gap:.5rem;background:#ED9010;color:#1D1A4E;font-weight:700;padding:.8rem 1.4rem;border-radius:.6rem;text-decoration:none;white-space:nowrap}
+.tfl-check-foot a:hover{background:#ffa726}
+
+/* --- metric matrix table --------------------------------------------------- */
+.tfl-matrix{overflow-x:auto;border:1px solid #D5DBE9;border-radius:1rem;background:#fff}
+.tfl-matrix table{width:100%;border-collapse:collapse;min-width:44rem}
+.tfl-matrix th{background:#1D1A4E;color:#fff;text-align:left;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.9rem 1rem;font-weight:700}
+.tfl-matrix td{padding:.9rem 1rem;border-top:1px solid #D5DBE9;font-size:.92rem;color:#3b3f4a;vertical-align:top;line-height:1.55}
+.tfl-matrix tr:hover td{background:#F5F8FE}
+.tfl-matrix td:first-child{font-weight:700;color:#1D1A4E;white-space:nowrap}
+.tfl-matrix-note{margin-top:.9rem;font-size:.8rem;color:#616670}
+
+/* --- small shared bits ------------------------------------------------------ */
+.tfl-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#1E4EC4}
+.tfl-kicker .bar{width:1.75rem;height:2px;background:#ED9010;border-radius:2px}
+.tfl-sec-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.015em;color:#1D1A4E;font-size:1.9rem;line-height:1.2;margin-top:.6rem}
+@media(min-width:768px){.tfl-sec-title{font-size:2.25rem}}
+.tfl-sec-intro{margin-top:.9rem;font-size:1.0625rem;line-height:1.7;color:#616670;max-width:46rem}
+.tfl-sec-dark .tfl-sec-title{color:#fff}
+.tfl-sec-dark .tfl-sec-intro{color:#c9cee6}
+.tfl-sec-dark .tfl-kicker{color:#ED9010}

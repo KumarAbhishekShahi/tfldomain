@@ -1,0 +1,12 @@
+Options -Indexes
+# The admin must never be cached (its scripts are not versioned): override the site-wide long-cache rules.
+# (Apache evaluates <FilesMatch> after plain directives, so the override has to live in a <FilesMatch> too.)
+<IfModule mod_expires.c>
+ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Frame-Options "DENY"
+<FilesMatch ".*">
+Header set Cache-Control "no-store"
+</FilesMatch>
+</IfModule>
